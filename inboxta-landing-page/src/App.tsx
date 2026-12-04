@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Mail,
+  ListChecks,
   CheckCircle2,
   Clock,
   AlertCircle,
@@ -183,6 +184,53 @@ const GlobalStyles = () => (
       transform: translateY(-2px);
     }
 
+    .workflow-step-card {
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .workflow-step-card:hover:not(.is-selected) {
+      border-color: var(--accent-soft);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .workflow-step-card.is-selected {
+      transform: translateY(-2px);
+    }
+
+    .workflow-step-marker {
+      transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+    }
+
+    .workflow-progress-fill {
+      transition: width 0.32s ease, height 0.32s ease;
+    }
+
+    .workflow-detail-content {
+      animation: workflow-detail-in 0.24s ease both;
+    }
+
+    .security-card {
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .security-card:hover {
+      border-color: var(--accent-soft) !important;
+      box-shadow: var(--shadow-md) !important;
+      transform: translateY(-2px);
+    }
+
+    @keyframes workflow-detail-in {
+      from {
+        opacity: 0.55;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .capability-card:hover .capability-icon {
       background-color: var(--accent-tint-strong);
       transform: translateY(-2px);
@@ -238,6 +286,24 @@ const GlobalStyles = () => (
       }
       .problem-card.is-visible:hover .problem-card-visual {
         transform: none !important;
+      }
+      .workflow-step-card,
+      .workflow-step-marker,
+      .workflow-progress-fill {
+        transition: none !important;
+      }
+      .security-card {
+        transition: none !important;
+      }
+      .security-card:hover {
+        transform: none !important;
+      }
+      .workflow-step-card:hover,
+      .workflow-step-card.is-selected {
+        transform: none !important;
+      }
+      .workflow-detail-content {
+        animation: none !important;
       }
       .capability-icon,
       .capability-chevron,
@@ -887,182 +953,265 @@ const HowItWorks = () => {
 
   const steps = [
     {
-      num: 'STEP 01',
+      num: '01',
       title: 'Connect Your Inbox',
-      desc: 'Connect your Gmail account securely via scoped OAuth. Your mailbox stays strictly private to you — admins and other team members never gain access to your email body content.',
-      detailTitle: 'Gmail OAuth 2.0 Scoped Sync',
-      detailPoints: [
-        'One-click secure Gmail connection (Outlook planned next)',
-        'Encrypted OAuth tokens at rest and in transit',
-        'Zero changes to your existing Gmail folders or labels unless approved',
-      ],
+      desc: 'The planned connection could bring email conversations into one organized workspace, keeping important communication accessible in one place.',
       icon: Mail,
+      detailTitle: 'A shared starting point',
+      detailDesc: 'A future version could connect an email account and organize conversations alongside the work they relate to.',
+      detailPoints: [
+        'Bring conversations together in one workspace',
+        'Keep important communication accessible',
+        'No mailbox is connected in this preview',
+      ],
+      illustrationLabel: 'EMAIL CONVERSATIONS',
     },
     {
-      num: 'STEP 02',
-      title: 'AI Understands Your Work',
-      desc: 'InBoxta scans incoming and ongoing threads to detect explicit requests, implicit commitments, deadlines, blockers, and follow-up obligations — grouping related threads into projects.',
-      detailTitle: 'Contextual Work Extraction Engine',
-      detailPoints: [
-        'Separates noise & notifications from true action items',
-        'Extracts hard dates ("by Thursday 4 PM") into a deadline timeline',
-        'Links multi-thread conversations into unified project & decision logs',
-      ],
+      num: '02',
+      title: 'AI Understands Your Emails',
+      desc: 'The proposed AI experience could identify important messages, understand requests, recognize deadlines, and surface follow-up opportunities and priorities.',
       icon: Sparkles,
+      detailTitle: 'Find the signal in conversations',
+      detailDesc: 'The envisioned AI step would turn message context into useful signals for a person to review.',
+      detailPoints: [
+        'Surface important messages and requests',
+        'Recognize deadline context',
+        'Highlight possible follow-ups for review',
+      ],
+      illustrationLabel: 'MESSAGE SIGNALS',
     },
     {
-      num: 'STEP 03',
-      title: 'Take Control',
-      desc: 'Work from a single Pending Work Zero dashboard. Review AI reply drafts verified by the Reply Completeness Checker, approve sending with one click, and track follow-ups to completion.',
-      detailTitle: 'Human-Approved Execution',
+      num: '03',
+      title: 'Review Suggested Actions',
+      desc: 'See how suggested tasks, contextual reply drafts, and follow-up recommendations could be reviewed, edited, and chosen before taking action.',
+      icon: ListChecks,
+      detailTitle: 'Review before choosing what happens next',
+      detailDesc: 'Suggestions are designed to stay editable, so each person can decide which actions make sense.',
       detailPoints: [
-        'AI prepares context-aware reply drafts; you approve before sending',
-        'Completeness Checker ensures every question asked is answered',
-        'Automated follow-up tracking when awaiting external responses',
+        'Review suggested tasks',
+        'Edit contextual reply drafts',
+        'Choose which recommendations to keep',
       ],
-      icon: CheckCircle2,
+      illustrationLabel: 'SUGGESTED ACTIONS',
+    },
+    {
+      num: '04',
+      title: 'Stay in Control',
+      desc: 'In the proposed workflow, you would review and approve suggested actions before proceeding, then track pending work, important commitments, and follow-ups in one workspace.',
+      icon: ShieldCheck,
+      detailTitle: 'Keep decisions in your hands',
+      detailDesc: "The intended experience keeps each suggested action under the user's control before they proceed.",
+      detailPoints: [
+        'Review and approve proposed actions',
+        'Track pending work and commitments',
+        'Keep follow-ups visible in one view',
+      ],
+      illustrationLabel: 'HUMAN REVIEW',
     },
   ];
 
-  const ActiveIcon = steps[activeStep].icon;
+  const selectedStep = steps[activeStep];
+  const ActiveIcon = selectedStep.icon;
+  const progress = `${(activeStep / (steps.length - 1)) * 100}%`;
 
   return (
     <section
       id="how-it-works"
-      className="py-20 lg:py-28 border-t border-b"
+      className="border-t border-b py-20 lg:py-28"
       style={{
         backgroundColor: 'var(--surface-secondary)',
         borderColor: 'var(--border-subtle)',
       }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
           <span
-            className="text-xs font-mono-code uppercase tracking-widest font-semibold"
+            className="text-xs font-mono-code font-semibold uppercase tracking-widest"
             style={{ color: 'var(--accent-primary)' }}
           >
-            How It Works
+            HOW IT WORKS
           </span>
           <h2
-            className="font-display font-bold text-3xl sm:text-4xl mt-2"
+            className="font-display mt-2 text-3xl font-bold leading-tight sm:text-4xl lg:text-[2.6rem]"
             style={{ color: 'var(--text-primary)' }}
           >
-            From raw emails to Pending Work Zero in three steps
+            From inbox overload to organized action in four steps.
           </h2>
-          <p className="mt-3 text-base" style={{ color: 'var(--text-secondary)' }}>
-            Designed to fit seamlessly over your existing Gmail workflow without forcing you to
-            change how others email you.
+          <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            Discover how InBoxta is designed to transform everyday email conversations into organized priorities, actionable work, and smarter follow-ups.
+          </p>
+          <p className="mt-3 text-xs" style={{ color: 'var(--text-secondary)' }}>
+            Conceptual workflow preview - this page does not connect to an email account.
           </p>
         </div>
 
-        {/* 3 Step Interactive Cards */}
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+        <div className="relative mt-14 grid grid-cols-1 gap-4 pl-9 md:grid-cols-2 md:gap-5 md:pl-0 md:pt-5 xl:grid-cols-4">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 left-6 top-0 z-0 w-px bg-[var(--border-subtle)] md:hidden"
+          >
+            <span
+              className="workflow-progress-fill block w-full bg-[var(--accent-primary)]"
+              style={{ height: progress }}
+            />
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-5 z-0 hidden h-px bg-[var(--border-subtle)] xl:block"
+          >
+            <span
+              className="workflow-progress-fill block h-full bg-[var(--accent-primary)]"
+              style={{ width: progress }}
+            />
+          </div>
+
           {steps.map((step, index) => {
             const Icon = step.icon;
             const isSelected = activeStep === index;
+
             return (
               <button
                 key={step.num}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() => setActiveStep(index)}
-                className="text-left surface-transition rounded-2xl border p-6 flex flex-col justify-between cursor-pointer relative"
+                className={`workflow-step-card group relative z-10 flex h-full min-h-[245px] flex-col rounded-2xl border p-5 pt-8 text-left focus:outline-none focus-visible:ring-2 ${
+                  isSelected ? 'is-selected' : ''
+                }`}
                 style={{
                   backgroundColor: 'var(--surface-primary)',
                   borderColor: isSelected ? 'var(--accent-primary)' : 'var(--border-subtle)',
                   boxShadow: isSelected ? 'var(--shadow-md)' : 'var(--shadow-sm)',
-                  transform: isSelected ? 'translateY(-3px)' : 'none',
                 }}
               >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span
-                      className="text-xs font-mono-code font-semibold px-2.5 py-1 rounded-md"
-                      style={{
-                        backgroundColor: isSelected ? 'var(--accent-primary)' : 'var(--accent-tint)',
-                        color: isSelected ? '#FFFFFF' : 'var(--accent-primary)',
-                      }}
-                    >
-                      {step.num}
-                    </span>
-                    <Icon
-                      className="w-5 h-5"
-                      style={{ color: isSelected ? 'var(--accent-primary)' : 'var(--text-secondary)' }}
-                    />
-                  </div>
-                  <h3 className="font-display font-bold text-lg" style={{ color: 'var(--text-primary)' }}>
-                    {step.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed mt-2.5" style={{ color: 'var(--text-secondary)' }}>
-                    {step.desc}
-                  </p>
-                </div>
-
-                <div
-                  className="mt-5 pt-4 border-t flex items-center justify-between text-xs font-semibold"
+                <span
+                  className="workflow-step-marker absolute -left-8 top-5 z-20 flex h-10 w-10 items-center justify-center rounded-full border text-xs font-mono-code font-bold md:left-1/2 md:-top-5 md:-translate-x-1/2"
                   style={{
-                    borderColor: 'var(--border-subtle)',
-                    color: isSelected ? 'var(--accent-primary)' : 'var(--text-secondary)',
+                    backgroundColor: isSelected ? 'var(--accent-primary)' : 'var(--surface-primary)',
+                    borderColor: isSelected ? 'var(--accent-primary)' : 'var(--border-subtle)',
+                    color: isSelected ? '#FFFFFF' : 'var(--text-secondary)',
                   }}
                 >
-                  <span>{isSelected ? 'Viewing workflow details' : 'Inspect step'}</span>
-                  <ChevronRight className="w-4 h-4" />
+                  {step.num}
+                </span>
+
+                <div className="flex items-center justify-between gap-3">
+                  <span
+                    className="text-[10px] font-mono-code font-semibold uppercase tracking-widest"
+                    style={{ color: isSelected ? 'var(--accent-primary)' : 'var(--text-secondary)' }}
+                  >
+                    Workflow step
+                  </span>
+                  <div
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                    style={{ backgroundColor: 'var(--accent-tint)', color: 'var(--accent-primary)' }}
+                  >
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                </div>
+
+                <h3 className="font-display mt-5 text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  {step.desc}
+                </p>
+                <div
+                  className="mt-auto flex items-center justify-between gap-2 pt-5 text-xs font-semibold"
+                  style={{ color: isSelected ? 'var(--accent-primary)' : 'var(--text-secondary)' }}
+                >
+                  <span>{isSelected ? 'Selected step' : 'View step details'}</span>
+                  <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
                 </div>
               </button>
             );
           })}
         </div>
 
-        {/* Active Step Detail Inspector */}
         <div
-          className="mt-6 rounded-2xl border p-6 sm:p-8 surface-transition"
+          className="mt-6 rounded-2xl border p-5 sm:p-7"
           style={{
             backgroundColor: 'var(--surface-primary)',
             borderColor: 'var(--border-subtle)',
             boxShadow: 'var(--shadow-sm)',
           }}
         >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="flex items-start gap-4">
+          <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(220px,0.65fr)] md:items-stretch">
+            <div key={activeStep} className="workflow-detail-content flex items-start gap-4">
               <div
-                className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-                style={{
-                  backgroundColor: 'var(--accent-tint)',
-                  color: 'var(--accent-primary)',
-                }}
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
+                style={{ backgroundColor: 'var(--accent-tint)', color: 'var(--accent-primary)' }}
               >
-                <ActiveIcon className="w-5 h-5" />
+                <ActiveIcon className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <div className="text-xs font-mono-code uppercase" style={{ color: 'var(--accent-primary)' }}>
-                  {steps[activeStep].num} • Architecture Detail
-                </div>
-                <h4 className="font-display font-bold text-lg mt-0.5" style={{ color: 'var(--text-primary)' }}>
-                  {steps[activeStep].detailTitle}
-                </h4>
-                <ul className="mt-3 space-y-2">
-                  {steps[activeStep].detailPoints.map((pt, idx) => (
-                    <li key={idx} className="flex items-center gap-2.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                      <Check className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-primary)' }} />
-                      <span>{pt}</span>
+                <span className="text-[10px] font-mono-code font-semibold uppercase tracking-widest"
+                  style={{ color: 'var(--accent-primary)' }}
+                >
+                  Selected workflow step
+                </span>
+                <h3 className="font-display mt-1 text-lg font-bold sm:text-xl" style={{ color: 'var(--text-primary)' }}>
+                  {selectedStep.detailTitle}
+                </h3>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  {selectedStep.detailDesc}
+                </p>
+                <ul className="mt-4 space-y-2">
+                  {selectedStep.detailPoints.map((point) => (
+                    <li key={point} className="flex items-start gap-2.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                      <Check className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />
+                      <span>{point}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 self-end md:self-center shrink-0">
-              {steps.map((_, idx) => (
+            <div
+              className="flex min-h-[160px] flex-col items-center justify-center rounded-xl border p-5 text-center"
+              style={{ backgroundColor: 'var(--surface-secondary)', borderColor: 'var(--border-subtle)' }}
+            >
+              <div
+                className="flex h-14 w-14 items-center justify-center rounded-2xl"
+                style={{ backgroundColor: 'var(--accent-tint)', color: 'var(--accent-primary)' }}
+              >
+                <ActiveIcon className="h-7 w-7" aria-hidden="true" />
+              </div>
+              <span className="mt-3 text-[10px] font-mono-code font-semibold uppercase tracking-widest"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                {selectedStep.illustrationLabel}
+              </span>
+              <span className="mt-1 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                Conceptual stage preview
+              </span>
+            </div>
+          </div>
+
+          <div
+            className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t pt-4"
+            style={{ borderColor: 'var(--border-subtle)' }}
+          >
+            <span className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
+              Explore a workflow step
+            </span>
+            <div className="flex items-center gap-2" role="group" aria-label="Select workflow step details">
+              {steps.map((step, index) => (
                 <button
-                  key={idx}
+                  key={step.num}
                   type="button"
-                  aria-label={`Select step ${idx + 1}`}
-                  onClick={() => setActiveStep(idx)}
-                  className="h-2 rounded-full transition-all cursor-pointer"
+                  aria-label={`Show details for step ${step.num}`}
+                  aria-pressed={activeStep === index}
+                  onClick={() => setActiveStep(index)}
+                  className="flex h-8 min-w-8 items-center justify-center rounded-lg border px-2 text-xs font-mono-code font-semibold transition-colors focus:outline-none focus-visible:ring-2"
                   style={{
-                    width: activeStep === idx ? '28px' : '8px',
-                    backgroundColor: activeStep === idx ? 'var(--accent-primary)' : 'var(--border-subtle)',
+                    backgroundColor: activeStep === index ? 'var(--accent-primary)' : 'var(--surface-secondary)',
+                    borderColor: activeStep === index ? 'var(--accent-primary)' : 'var(--border-subtle)',
+                    color: activeStep === index ? '#FFFFFF' : 'var(--text-secondary)',
                   }}
-                />
+                >
+                  {step.num}
+                </button>
               ))}
             </div>
           </div>
@@ -2055,32 +2204,32 @@ const SecuritySection = () => {
   const pillars = [
     {
       title: 'Mailbox Ownership',
-      desc: 'Every connected email mailbox belongs strictly to its individual owner. Your personal or work inbox is never pooled into a shared organization inbox.',
+      desc: 'In the intended model, your connected inbox stays under your control, with access shaped by the permissions you grant.',
       icon: UserCheck,
     },
     {
       title: 'Human-Approved Sending',
-      desc: 'AI prepares reply drafts and recommends actions, but never sends an email automatically. Every outgoing message requires your explicit click.',
+      desc: 'The intended workflow puts you in the loop: review AI-generated replies and suggested actions before approving anything to be sent or executed.',
       icon: Send,
     },
     {
       title: 'Role-Based Access',
-      desc: 'Workspace Admins cannot read other users’ email content. Super Admins only access high-level platform metadata — never user email bodies.',
+      desc: 'The intended access model separates role-based workspace administration from private mailbox information.',
       icon: EyeOff,
     },
     {
-      title: 'Organisation Isolation',
-      desc: 'Strict tenant and workspace isolation ensures organization configurations, projects, and metadata remain cleanly separated.',
+      title: 'Organization Isolation',
+      desc: 'The intended architecture keeps workspace settings, projects, and organizational data separate across workspaces.',
       icon: Building2,
     },
     {
-      title: 'Encrypted Credentials',
-      desc: 'OAuth tokens, API keys (including BYOK keys), and authentication credentials are encrypted at rest and protected over TLS in transit.',
+      title: 'Protected Credentials',
+      desc: 'The design calls for appropriate safeguards for email connection credentials and API keys.',
       icon: Lock,
     },
     {
-      title: 'Privacy-First AI Processing',
-      desc: 'Scoped AI processing focused exclusively on extracting your actionable tasks, deadlines, and drafts — never exposing private mailbox content to peers.',
+      title: 'Privacy-Conscious AI',
+      desc: 'The intended AI experience uses relevant email context to prepare actionable suggestions while respecting defined data-access boundaries.',
       icon: Shield,
     },
   ];
@@ -2114,69 +2263,74 @@ const SecuritySection = () => {
                 }}
               >
                 <ShieldCheck className="w-4 h-4" />
-                Privacy & Control Architecture
+                PRIVACY & CONTROL
               </div>
               <h2
                 className="font-display font-bold text-3xl sm:text-4xl"
                 style={{ color: 'var(--text-primary)' }}
               >
-                Your inbox stays yours. Always.
+                Your inbox. Your data. Your control.
               </h2>
-              <p className="mt-3 text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                Trust is foundational when connecting an email account. InBoxta is engineered so AI
-                prepares and recommends, while you — the mailbox owner — remain in complete control
-                of your data and every outgoing message.
+              <p className="mt-3 max-w-2xl text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                Email conversations contain important information. InBoxta is designed around clear
+                access boundaries, human oversight, and responsible handling of email data.
               </p>
             </div>
 
             {/* Access Boundary Matrix Card */}
             <div
-              className="lg:col-span-5 rounded-xl border p-4 sm:p-5 space-y-3"
+              className="lg:col-span-5 rounded-xl border p-4 sm:p-5"
               style={{
                 backgroundColor: 'var(--surface-secondary)',
                 borderColor: 'var(--border-subtle)',
               }}
             >
-              <div className="text-xs font-mono-code uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
-                Data Visibility Boundary
+              <div className="text-[10px] font-semibold font-mono-code uppercase tracking-widest" style={{ color: 'var(--accent-primary)' }}>
+                CONCEPTUAL ACCESS MODEL
               </div>
-              {[
-                { role: 'Mailbox Owner (You)', access: 'Full mailbox, tasks & send approval', allowed: true },
-                { role: 'Workspace Admin', access: 'Team seats & billing only — zero email content', allowed: false },
-                { role: 'Super Admin', access: 'Platform telemetry only — zero email content', allowed: false },
-                { role: 'InBoxta AI', access: 'Drafts & extracts — zero autonomous sending', allowed: false },
-              ].map((row, idx) => (
-                <div
-                  key={idx}
-                  className="p-2.5 rounded-lg border flex items-center justify-between gap-2 text-xs"
-                  style={{
-                    backgroundColor: 'var(--surface-primary)',
-                    borderColor: 'var(--border-subtle)',
-                  }}
-                >
-                  <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
-                    {row.role}
-                  </span>
-                  <span
-                    className="text-[11px] font-mono-code text-right"
-                    style={{ color: row.allowed ? '#10B981' : 'var(--text-secondary)' }}
+              <h3 className="mt-1 text-base font-semibold" style={{ color: 'var(--text-primary)' }}>
+                Data Visibility Boundary
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                Illustrative architecture only. The application and backend are not yet built; these
+                permissions are not verified live security controls.
+              </p>
+              <div className="mt-4 space-y-2.5">
+                {[
+                  { role: 'Mailbox Owner', access: 'Personal mailbox and approval authority' },
+                  { role: 'Workspace Admin', access: 'Workspace configuration and team administration' },
+                  { role: 'Super Admin', access: 'Platform-level administration' },
+                  { role: 'InBoxta AI', access: 'Processes permitted email context to prepare suggestions and drafts' },
+                ].map((row, idx) => (
+                  <div
+                    key={idx}
+                    className="p-3 rounded-lg border text-sm"
+                    style={{
+                      backgroundColor: 'var(--surface-primary)',
+                      borderColor: 'var(--border-subtle)',
+                    }}
                   >
-                    {row.access}
-                  </span>
-                </div>
-              ))}
+                    <div className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                      {row.role}
+                    </div>
+                    <p className="mt-0.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                      {row.access}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
         {/* 6 Security Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-5">
           {pillars.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
               <div
                 key={idx}
-                className="surface-transition rounded-2xl border p-6"
+                className="security-card surface-transition h-full rounded-2xl border p-6"
                 style={{
                   backgroundColor: 'var(--surface-primary)',
                   borderColor: 'var(--border-subtle)',
@@ -2192,9 +2346,14 @@ const SecuritySection = () => {
                 >
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-display font-bold text-base" style={{ color: 'var(--text-primary)' }}>
-                  {pillar.title}
-                </h3>
+                <div className="flex items-start gap-3">
+                  <span className="pt-0.5 text-[10px] font-semibold font-mono-code tracking-wider" style={{ color: 'var(--accent-primary)' }}>
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="font-display font-bold text-base leading-snug" style={{ color: 'var(--text-primary)' }}>
+                    {pillar.title}
+                  </h3>
+                </div>
                 <p className="text-sm leading-relaxed mt-2" style={{ color: 'var(--text-secondary)' }}>
                   {pillar.desc}
                 </p>
