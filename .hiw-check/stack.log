@@ -1,0 +1,70 @@
+desktop no-preference 
+  2:ok f=none play=1 pX=0 peek=-54
+  3:ok f=none play=1 pX=0 peek=-54
+  4:ok f=none play=1 pX=0 peek=-54
+  1:ok f=none play=1 pX=0 peek=-54
+  3:ok f=none play=1 pX=0 peek=-54
+  1:ok f=none play=1 pX=0 peek=-44
+desktop reduce 
+  2:ok f=none play=1 pX=0 peek=-54
+  3:ok f=none play=1 pX=0 peek=-54
+  4:ok f=none play=1 pX=0 peek=-54
+  1:ok f=none play=1 pX=0 peek=-54
+  3:ok f=none play=1 pX=0 peek=-54
+  1:ok f=none play=1 pX=0 peek=-54
+laptop no-preference 
+  2:ok f=none play=1 pX=0 peek=-54
+  3:ok f=none play=1 pX=0 peek=-54
+  4:ok f=none play=1 pX=0 peek=-54
+  1:ok f=none play=1 pX=0 peek=-54
+  3:ok f=none play=1 pX=0 peek=-54
+  1:ok f=none play=1 pX=0 peek=-54
+laptop reduce 
+  2:ok f=none play=1 pX=0 peek=-54
+  3:ok f=none play=1 pX=0 peek=-54
+  4:ok f=none play=1 pX=0 peek=-54
+  1:ok f=none play=1 pX=0 peek=-54
+  3:ok f=none play=1 pX=0 peek=-54
+  1:ok f=none play=1 pX=0 peek=-54
+tablet no-preference 
+  2:ok f=none play=1 pX=0 peek=-54
+  3:ok f=none play=1 pX=0 peek=-54
+  4:ok f=none play=1 pX=0 peek=-54
+  1:ok f=none play=1 pX=0 peek=-54
+  3:ok f=none play=1 pX=0 peek=-54
+  1:ok f=none play=1 pX=0 peek=-54
+tablet reduce 
+  2:ok f=none play=1 pX=0 peek=-54
+  3:ok f=none play=1 pX=0 peek=-54
+  4:ok f=none play=1 pX=0 peek=-54
+  1:ok f=none play=1 pX=0 peek=-54
+  3:ok f=none play=1 pX=0 peek=-54
+  1:ok f=none play=1 pX=0 peek=-54
+mobile no-preference 
+  2:ok f=none play=1 pX=0 peek=-36
+  3:ok f=none play=1 pX=0 peek=-36
+  4:ok f=none play=1 pX=0 peek=-36
+  1:ok f=none play=1 pX=0 peek=-36
+  3:ok f=none play=1 pX=0 peek=-36
+  1:ok f=none play=1 pX=0 peek=-36
+mobile reduce 
+  2:ok f=none play=1 pX=0 peek=-36
+  3:ok f=none play=1 pX=0 peek=-36
+  4:ok f=none play=1 pX=0 peek=-36
+  1:ok f=none play=1 pX=0 peek=-36
+  3:ok f=none play=1 pX=0 peek=-36
+  1:ok f=none play=1 pX=0 peek=-36
+tiny no-preference 
+  2:ok f=none play=1 pX=0 peek=-36
+  3:ok f=none play=1 pX=0 peek=-36
+  4:ok f=none play=1 pX=0 peek=-36
+  1:ok f=none play=1 pX=0 peek=-36
+  3:ok f=none play=1 pX=0 peek=-36
+  1:ok f=none play=1 pX=0 peek=-36
+tiny reduce 
+  2:ok f=none play=1 pX=0 peek=-36
+  3:ok f=none play=1 pX=0 peek=-36
+  4:ok f=none play=1 pX=0 peek=-36
+  1:ok f=none play=1 pX=0 peek=-36
+  3:ok f=none play=1 pX=0 peek=-36
+  1:ok f=none play=1 pX=0 peek=-36

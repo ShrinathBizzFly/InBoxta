@@ -57,6 +57,34 @@ import InBoxtaLogo from './InBoxtaLogo';
  */
 
 // --- DESIGN TOKENS & GLOBAL STYLES ---
+
+/** Resting pose of a How It Works card at a given depth (0 = foreground). */
+const HIW_CARD_POSE = (d: string) =>
+  `translate3d(0, calc(${d} * var(--peek) * -1), calc(${d} * -60px)) rotateY(0deg) scale(calc(1 - ${d} * 0.04))`;
+
+/**
+ * 3D flip for the card coming forward (enter) and the card going back (leave). The two
+ * swing apart around the Y axis and swap stacking order at the midpoint, so the selected
+ * card always ends on top. Emitted twice (-a / -b) so consecutive flips restart cleanly.
+ */
+const HIW_CARD_KEYFRAMES = ['a', 'b']
+  .map(
+    (v) => `
+    @keyframes hiw-card-enter-${v} {
+      0% { transform: ${HIW_CARD_POSE('var(--d-from)')}; z-index: calc(10 - var(--d-from)); }
+      49% { z-index: calc(10 - var(--d-from)); }
+      50% { transform: translate3d(10%, -8px, 60px) rotateY(-26deg) scale(0.98); z-index: 12; }
+      100% { transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); z-index: 12; }
+    }
+    @keyframes hiw-card-leave-${v} {
+      0% { transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); z-index: 12; }
+      49% { z-index: 12; }
+      50% { transform: translate3d(-10%, 4px, -90px) rotateY(24deg) scale(0.95); z-index: calc(10 - var(--d)); }
+      100% { transform: ${HIW_CARD_POSE('var(--d)')}; z-index: calc(10 - var(--d)); }
+    }`
+  )
+  .join('\n');
+
 const GlobalStyles = () => (
   <style>{`
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
@@ -184,31 +212,229 @@ const GlobalStyles = () => (
       transform: translateY(-2px);
     }
 
-    .workflow-step-card {
-      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    /* How It Works — minimal navigation + open presentation area */
+    .hiw-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .workflow-step-card:hover:not(.is-selected) {
+    .hiw-reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .hiw-reveal-delay-1 { transition-delay: 0.12s; }
+    .hiw-reveal-delay-2 { transition-delay: 0.22s; }
+
+    .hiw-step-label {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hiw-step:hover:not(.is-active) .hiw-step-label {
+      transform: translateX(4px);
+    }
+
+    .hiw-step-num {
+      color: var(--text-secondary);
+      transition: color 0.24s ease;
+    }
+
+    .hiw-step-title {
+      color: var(--text-secondary);
+      transition: color 0.24s ease;
+    }
+
+    .hiw-step:hover .hiw-step-title {
+      color: var(--text-primary);
+    }
+
+    .hiw-step.is-active .hiw-step-num {
+      color: var(--accent-primary);
+    }
+
+    .hiw-step.is-active .hiw-step-title {
+      color: var(--text-primary);
+    }
+
+    .hiw-dot {
+      background-color: var(--surface-secondary);
+      border-color: var(--border-subtle);
+      transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+    }
+
+    .hiw-step:hover .hiw-dot {
       border-color: var(--accent-soft);
+    }
+
+    .hiw-step.is-active .hiw-dot {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 5px var(--accent-tint-strong);
+      transform: scale(1.05);
+    }
+
+    .hiw-progress-fill {
+      transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* How It Works — stacked 3D cards. --d is a card's depth (0 = foreground). */
+    .hiw-stack {
+      --peek: 12px;
+      display: grid;
+      padding-top: calc(var(--peek) * 3);
+      perspective: 1800px;
+      perspective-origin: 50% 0%;
+    }
+
+    @media (min-width: 768px) {
+      .hiw-stack { --peek: 18px; }
+    }
+
+    .hiw-card {
+      grid-area: 1 / 1;
+      transform-origin: 50% 0%;
+      transform: ${HIW_CARD_POSE('var(--d)')};
+      filter: blur(calc(var(--d) * 1.2px));
+      opacity: calc(1 - var(--d) * 0.2);
+      z-index: calc(10 - var(--d));
+      pointer-events: none;
+      user-select: none;
+      box-shadow: var(--shadow-sm);
+      backface-visibility: hidden;
+      will-change: transform;
+      transition:
+        transform 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+        filter 0.7s ease-in-out,
+        opacity 0.7s ease-in-out,
+        box-shadow 0.7s ease-in-out;
+      animation-duration: 0.72s;
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+      animation-fill-mode: both;
+    }
+
+    /* A card going back stays solid while it swings out, then softens into the stack. */
+    .hiw-card:not(.is-active) {
+      transition-delay: 0s, 0.25s, 0.25s, 0s;
+    }
+
+    .hiw-card.is-active {
+      transform: none;
+      filter: none;
+      opacity: 1;
+      pointer-events: auto;
+      user-select: auto;
       box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
+      /* The card coming forward turns solid and sharp early, so nothing shows through it. */
+      transition:
+        transform 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+        filter 0.3s ease-out,
+        opacity 0.25s ease-out,
+        box-shadow 0.7s ease-in-out;
     }
 
-    .workflow-step-card.is-selected {
-      transform: translateY(-2px);
+    /* Background cards show their scene's finished frame; only the foreground card animates. */
+    .hiw-static .hiw-anim {
+      animation: none !important;
     }
 
-    .workflow-step-marker {
-      transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+    .hiw-stage {
+      background:
+        radial-gradient(ellipse 70% 45% at 25% 10%, var(--accent-tint-strong), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 85% 55%, var(--accent-tint), transparent 70%),
+        var(--surface-primary);
     }
 
-    .workflow-progress-fill {
-      transition: width 0.32s ease, height 0.32s ease;
+    .hiw-visual-grid {
+      -webkit-mask-image: radial-gradient(ellipse at 50% 55%, #000 25%, transparent 70%);
+      mask-image: radial-gradient(ellipse at 50% 55%, #000 25%, transparent 70%);
     }
 
-    .workflow-detail-content {
-      animation: workflow-detail-in 0.24s ease both;
+    /* How It Works — step animations. Each element's resting style is its final state;
+       keyframes only describe how it gets there, so disabling animation shows the end result. */
+    .hiw-anim {
+      animation-duration: 0.6s;
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      animation-fill-mode: both;
     }
+    .hiw-a-fade { animation-name: hiw-fade; }
+    .hiw-a-fade-up { animation-name: hiw-fade-up; }
+    .hiw-a-pop { animation-name: hiw-pop; }
+    .hiw-a-extract { animation-name: hiw-extract; }
+    .hiw-a-grow-x { animation-name: hiw-grow-x; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+    .hiw-a-travel { animation-name: hiw-travel; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); opacity: 0; }
+    .hiw-a-ring { animation-name: hiw-ring; animation-timing-function: ease-out; opacity: 0; }
+    .hiw-a-scan { animation-name: hiw-scan; animation-timing-function: ease-in-out; opacity: 0; }
+    .hiw-a-mark { animation-name: hiw-mark; background-size: 100% 100%; }
+    .hiw-a-type { animation-name: hiw-type; animation-timing-function: steps(32, end); }
+    .hiw-a-out { animation-name: hiw-out; animation-timing-function: ease; opacity: 0; }
+    .hiw-a-press { animation-name: hiw-press; animation-timing-function: ease-in-out; }
+    .hiw-a-draw { animation-name: hiw-draw; stroke-dasharray: 16; stroke-dashoffset: 0; }
+    .hiw-a-cursor { animation-name: hiw-cursor; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); opacity: 0; }
+    .hiw-a-glow {
+      animation-name: hiw-pop, hiw-glow;
+      animation-duration: 0.6s, 1.6s;
+      animation-iteration-count: 1, 2;
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1), ease-out;
+    }
+    .hiw-a-shield { animation-name: hiw-glow; animation-timing-function: ease-out; animation-iteration-count: 3; }
+
+    /* Scenes are sized for the desktop media area; when the tablet layout makes that area
+       narrow, scale the whole scene down proportionally instead of letting it reflow. */
+    .hiw-media {
+      container: hiw-media / inline-size;
+    }
+    @media (min-width: 640px) {
+      @container hiw-media (max-width: 500px) {
+        .hiw-scene > * { zoom: 0.76; }
+      }
+    }
+    @container hiw-media (max-width: 300px) {
+      .hiw-scene > * { zoom: 0.84; }
+    }
+
+    @keyframes hiw-fade { from { opacity: 0; } }
+    @keyframes hiw-fade-up { from { opacity: 0; transform: translateY(10px); } }
+    @keyframes hiw-pop {
+      0% { opacity: 0; transform: scale(0.7); }
+      70% { opacity: 1; transform: scale(1.04); }
+    }
+    @keyframes hiw-extract { from { opacity: 0; transform: translateY(-12px) scale(0.97); } }
+    @keyframes hiw-grow-x { from { transform: scaleX(0); } }
+    @keyframes hiw-travel {
+      0% { left: 0; opacity: 1; }
+      85% { opacity: 1; }
+      100% { left: 100%; opacity: 0; }
+    }
+    @keyframes hiw-ring {
+      from { opacity: 0.8; transform: scale(1); }
+      to { opacity: 0; transform: scale(1.35); }
+    }
+    @keyframes hiw-scan {
+      0% { top: 0; opacity: 0; }
+      12% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+    @keyframes hiw-mark { from { background-size: 0% 100%; } }
+    @keyframes hiw-type { from { clip-path: inset(0 100% 0 0); } }
+    @keyframes hiw-out { from { opacity: 1; } to { opacity: 0; } }
+    @keyframes hiw-press { 50% { transform: scale(0.92); } }
+    @keyframes hiw-draw { from { stroke-dashoffset: 16; } }
+    @keyframes hiw-cursor {
+      0% { opacity: 0; transform: translate(56px, 34px); }
+      20% { opacity: 1; }
+      70% { opacity: 1; transform: translate(0, 0) scale(1); }
+      78% { transform: translate(0, 0) scale(0.85); }
+      86% { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(0, 0); }
+    }
+    @keyframes hiw-glow {
+      0% { box-shadow: 0 0 0 0 var(--accent-tint-strong); }
+      100% { box-shadow: 0 0 0 12px rgba(0, 0, 0, 0); }
+    }
+
+    ${HIW_CARD_KEYFRAMES}
 
     .security-card {
       transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
@@ -218,17 +444,6 @@ const GlobalStyles = () => (
       border-color: var(--accent-soft) !important;
       box-shadow: var(--shadow-md) !important;
       transform: translateY(-2px);
-    }
-
-    @keyframes workflow-detail-in {
-      from {
-        opacity: 0.55;
-        transform: translateY(5px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
     }
 
     .capability-card:hover .capability-icon {
@@ -287,23 +502,37 @@ const GlobalStyles = () => (
       .problem-card.is-visible:hover .problem-card-visual {
         transform: none !important;
       }
-      .workflow-step-card,
-      .workflow-step-marker,
-      .workflow-progress-fill {
+      .hiw-reveal {
+        opacity: 1;
+        transform: none !important;
         transition: none !important;
+      }
+      .hiw-step-label,
+      .hiw-step-num,
+      .hiw-step-title,
+      .hiw-dot,
+      .hiw-progress-fill {
+        transition: none !important;
+      }
+      .hiw-step:hover:not(.is-active) .hiw-step-label,
+      .hiw-step.is-active .hiw-dot {
+        transform: none !important;
+      }
+      .hiw-anim,
+      .hiw-card {
+        animation: none !important;
+      }
+      .hiw-card {
+        transition: none !important;
+      }
+      .hiw-replay {
+        display: none;
       }
       .security-card {
         transition: none !important;
       }
       .security-card:hover {
         transform: none !important;
-      }
-      .workflow-step-card:hover,
-      .workflow-step-card.is-selected {
-        transform: none !important;
-      }
-      .workflow-detail-content {
-        animation: none !important;
       }
       .capability-icon,
       .capability-chevron,
@@ -948,83 +1177,605 @@ const ProblemSection = () => {
 };
 
 // --- HOW IT WORKS SECTION ---
+type WorkflowVisual = {
+  /** Path to a product screenshot or illustration, e.g. '/screenshots/connect-inbox.png'. */
+  src: string;
+  alt: string;
+};
+
+type WorkflowStep = {
+  num: string;
+  title: string;
+  status: string;
+  desc: string;
+  icon: React.ElementType;
+  points: string[];
+  visualDirection: string;
+  /** Add a screenshot here once the product is available; the reserved frame is used until then. */
+  visual?: WorkflowVisual;
+};
+
+const WORKFLOW_STEPS: WorkflowStep[] = [
+  {
+    num: '01',
+    title: 'Connect Your Inbox',
+    status: 'Setup',
+    desc: 'Bring your email conversations into one organized workspace. Connect your mailbox and bring your email communication together in one place.',
+    icon: Mail,
+    points: ['One organized workspace', 'Communication in one place', 'Your mailbox stays under your control'],
+    visualDirection: 'Email connection interface',
+  },
+  {
+    num: '02',
+    title: 'AI Understands Your Emails',
+    status: 'AI analysis',
+    desc: 'Inboxta AI analyzes your email conversations to identify important messages, requests, deadlines and follow-up opportunities.',
+    icon: Sparkles,
+    points: ['Important messages', 'Requests and deadlines', 'Follow-up opportunities'],
+    visualDirection: 'AI email analysis and insights',
+  },
+  {
+    num: '03',
+    title: 'Review Suggested Actions',
+    status: 'Your review',
+    desc: 'Review AI-generated task suggestions, contextual reply drafts and follow-up recommendations before taking action.',
+    icon: ListChecks,
+    points: ['Suggested tasks', 'Contextual reply drafts', 'Follow-up recommendations'],
+    visualDirection: 'Suggested tasks and reply drafts',
+  },
+  {
+    num: '04',
+    title: 'Stay in Control',
+    status: 'Human approval',
+    desc: 'You remain in control of your inbox. Review and approve suggested actions before anything proceeds.',
+    icon: ShieldCheck,
+    points: ['Approve before anything proceeds', 'Human-in-the-loop by design', 'Nothing is sent automatically'],
+    visualDirection: 'Approval and human-review workflow',
+  },
+];
+
+// --- How It Works: step animations ---
+// Conceptual, illustrative scenes only — nothing here connects to, reads or sends real email.
+// Each scene is mounted only while its step is active, so switching steps restarts the
+// new scene and fully stops the previous one. Timing is driven by CSS animation delays.
+
+/** Animation timing helper: delay (and optional duration) in ms. */
+const at = (delay: number, duration?: number): React.CSSProperties => ({
+  animationDelay: `${delay}ms`,
+  ...(duration ? { animationDuration: `${duration}ms` } : {}),
+});
+
+const sceneSurface: React.CSSProperties = {
+  backgroundColor: 'var(--surface-primary)',
+  borderColor: 'var(--border-subtle)',
+  boxShadow: 'var(--shadow-sm)',
+};
+
+const SceneAvatar = ({ initials }: { initials: string }) => (
+  <span
+    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold"
+    style={{ backgroundColor: 'var(--accent-tint-strong)', color: 'var(--accent-primary)' }}
+  >
+    {initials}
+  </span>
+);
+
+const SceneChip = ({ icon: Icon, children, delay }: { icon: React.ElementType; children: React.ReactNode; delay: number }) => (
+  <span
+    className="hiw-anim hiw-a-pop inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-medium sm:text-xs"
+    style={{ backgroundColor: 'var(--accent-tint)', color: 'var(--text-primary)', ...at(delay) }}
+  >
+    <Icon className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />
+    {children}
+  </span>
+);
+
+const SceneHighlight = ({ children, delay, tone = 'primary' }: { children: React.ReactNode; delay: number; tone?: 'primary' | 'secondary' }) => {
+  const tint = tone === 'primary' ? 'var(--accent-tint-strong)' : 'rgba(131, 169, 217, 0.24)';
+  return (
+    <span
+      className="hiw-anim hiw-a-mark rounded px-0.5 font-medium"
+      style={{
+        backgroundImage: `linear-gradient(${tint}, ${tint})`,
+        backgroundRepeat: 'no-repeat',
+        color: 'var(--text-primary)',
+        ...at(delay, 700),
+      }}
+    >
+      {children}
+    </span>
+  );
+};
+
+/** Step 01 — email → connection line → inbox → connected state. */
+const ConnectInboxScene = () => (
+  <div className="flex w-full max-w-[500px] flex-col items-center gap-5 sm:gap-8">
+    <div className="flex w-full items-start justify-center">
+      <div className="hiw-anim hiw-a-pop flex w-20 flex-col items-center gap-2 sm:w-28" style={at(0)}>
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border sm:h-20 sm:w-20" style={sceneSurface}>
+          <Mail className="h-6 w-6 sm:h-8 sm:w-8" style={{ color: 'var(--accent-primary)' }} strokeWidth={1.7} aria-hidden="true" />
+        </div>
+        <span className="text-[10px] font-medium sm:text-xs" style={{ color: 'var(--text-secondary)' }}>Your email</span>
+      </div>
+
+      <div className="relative mx-1 mt-7 h-0.5 flex-1 rounded-full sm:mx-3 sm:mt-10" style={{ backgroundColor: 'var(--border-subtle)' }}>
+        <span
+          className="hiw-anim hiw-a-grow-x absolute inset-0 origin-left rounded-full"
+          style={{ background: 'linear-gradient(90deg, var(--accent-soft), var(--accent-primary))', ...at(500, 900) }}
+        />
+        <span
+          className="hiw-anim hiw-a-travel absolute top-1/2 -ml-1.5 h-3 w-3 -translate-y-1/2 rounded-full"
+          style={{ backgroundColor: 'var(--accent-primary)', boxShadow: '0 0 0 4px var(--accent-tint-strong)', ...at(500, 900) }}
+        />
+      </div>
+
+      <div className="hiw-anim hiw-a-pop flex w-20 flex-col items-center gap-2 sm:w-28" style={at(250)}>
+        <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border sm:h-20 sm:w-20" style={sceneSurface}>
+          <Inbox className="h-6 w-6 sm:h-8 sm:w-8" style={{ color: 'var(--accent-primary)' }} strokeWidth={1.7} aria-hidden="true" />
+          <span
+            className="hiw-anim hiw-a-fade absolute -inset-px rounded-2xl border-2"
+            style={{ borderColor: 'var(--accent-primary)', ...at(1400, 300) }}
+          />
+          <span
+            className="hiw-anim hiw-a-ring absolute -inset-px rounded-2xl border-2"
+            style={{ borderColor: 'var(--accent-primary)', ...at(1400, 900) }}
+          />
+          <span
+            className="hiw-anim hiw-a-pop absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full sm:h-6 sm:w-6"
+            style={{ backgroundColor: 'var(--accent-primary)', color: '#FFFFFF', ...at(1550) }}
+          >
+            <Check className="h-3 w-3 sm:h-3.5 sm:w-3.5" strokeWidth={3} aria-hidden="true" />
+          </span>
+        </div>
+        <span className="text-[10px] font-medium sm:text-xs" style={{ color: 'var(--text-secondary)' }}>InBoxta inbox</span>
+      </div>
+    </div>
+
+    <span
+      className="hiw-anim hiw-a-fade-up inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold sm:text-sm"
+      style={{ backgroundColor: 'var(--accent-tint)', color: 'var(--accent-primary)', ...at(1800) }}
+    >
+      <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--accent-primary)' }} />
+      Inbox connected
+    </span>
+  </div>
+);
+
+/** Step 02 — sample email → scan → highlights → priority → insights. */
+const AnalyzeEmailScene = () => (
+  <div className="flex w-full max-w-[540px] flex-col items-center gap-3 sm:gap-4">
+    <div className="hiw-anim hiw-a-fade-up relative w-full overflow-hidden rounded-xl border px-3.5 py-3 sm:px-5 sm:py-4" style={{ ...sceneSurface, ...at(0) }}>
+      <div className="flex items-center gap-2.5">
+        <SceneAvatar initials="AL" />
+        <div className="min-w-0 flex-1">
+          <div className="truncate text-[11px] font-semibold sm:text-xs" style={{ color: 'var(--text-primary)' }}>Alex Lee</div>
+          <div className="truncate text-[10px] sm:text-[11px]" style={{ color: 'var(--text-secondary)' }}>Re: Q3 proposal</div>
+        </div>
+        <span
+          className="hiw-anim hiw-a-pop inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
+          style={{ backgroundColor: 'var(--accent-primary)', color: '#FFFFFF', ...at(1900) }}
+        >
+          <AlertCircle className="h-3 w-3" aria-hidden="true" />
+          High priority
+        </span>
+      </div>
+      <p className="mt-2.5 text-[11px] leading-relaxed sm:mt-3 sm:text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+        Thanks for the call today.{' '}
+        <SceneHighlight delay={950}>Could you send the revised proposal</SceneHighlight>{' '}
+        <SceneHighlight delay={1350} tone="secondary">by Friday at 4 PM</SceneHighlight>? Happy to review it together after.
+      </p>
+      <div className="mt-2.5 hidden space-y-1.5 sm:block" aria-hidden="true">
+        <span className="block h-1.5 w-11/12 rounded-full" style={{ backgroundColor: 'var(--border-subtle)' }} />
+        <span className="block h-1.5 w-7/12 rounded-full" style={{ backgroundColor: 'var(--border-subtle)' }} />
+      </div>
+      <span
+        className="hiw-anim hiw-a-scan pointer-events-none absolute inset-x-0 h-10 -translate-y-full"
+        style={{
+          background: 'linear-gradient(180deg, transparent, var(--accent-tint-strong))',
+          borderBottom: '2px solid var(--accent-primary)',
+          ...at(350, 1500),
+        }}
+      />
+    </div>
+    <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+      <SceneChip icon={MessageSquare} delay={2150}>Request: revised proposal</SceneChip>
+      <SceneChip icon={Clock} delay={2400}>Deadline: Fri, 4 PM</SceneChip>
+      <SceneChip icon={BellRing} delay={2650}>Follow-up suggested</SceneChip>
+    </div>
+  </div>
+);
+
+const SuggestionRow = ({
+  icon: Icon,
+  label,
+  delay,
+  children,
+}: {
+  icon: React.ElementType;
+  label: string;
+  delay: number;
+  children: React.ReactNode;
+}) => (
+  <div className="hiw-anim hiw-a-extract flex items-center gap-2.5 sm:gap-3" style={at(delay)}>
+    <span
+      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg sm:h-8 sm:w-8"
+      style={{ backgroundColor: 'var(--accent-tint)', color: 'var(--accent-primary)' }}
+    >
+      <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
+    </span>
+    <div className="min-w-0 flex-1">
+      <div className="text-[9px] font-mono-code font-semibold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
+        {label}
+      </div>
+      <div className="truncate text-[11px] sm:text-[13px]" style={{ color: 'var(--text-primary)' }}>{children}</div>
+    </div>
+  </div>
+);
+
+/** Step 03 — analyzed email → task → typed reply draft → follow-up → review. */
+const SuggestedActionsScene = () => (
+  <div className="hiw-anim hiw-a-fade-up w-full max-w-[540px] overflow-hidden rounded-xl border" style={{ ...sceneSurface, ...at(0) }}>
+    <div className="flex items-center gap-2.5 border-b px-3.5 py-2 sm:px-5 sm:py-3" style={{ borderColor: 'var(--border-subtle)' }}>
+      <SceneAvatar initials="AL" />
+      <p className="min-w-0 flex-1 truncate text-[11px] sm:text-xs" style={{ color: 'var(--text-secondary)' }}>
+        <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>Alex Lee</span> · Could you send the revised proposal by Friday?
+      </p>
+      <span
+        className="hiw-anim hiw-a-pop inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
+        style={{ backgroundColor: 'var(--accent-tint)', color: 'var(--accent-primary)', ...at(400) }}
+      >
+        <Sparkles className="h-3 w-3" aria-hidden="true" />
+        <span className="hidden sm:inline">Analyzed</span>
+      </span>
+    </div>
+
+    <div className="space-y-1.5 px-3.5 py-2 sm:space-y-3 sm:px-5 sm:py-4">
+      <SuggestionRow icon={ListChecks} label="Suggested task" delay={750}>
+        Send the revised proposal · <span style={{ color: 'var(--text-secondary)' }}>due Fri</span>
+      </SuggestionRow>
+      <SuggestionRow icon={Send} label="Reply draft" delay={1300}>
+        <span className="hiw-anim hiw-a-type inline-block" style={at(1500, 1300)}>
+          Hi Alex, I'll share the revised proposal by Friday.
+        </span>
+      </SuggestionRow>
+      <SuggestionRow icon={BellRing} label="Follow-up" delay={2400}>
+        Check in Thursday if there's no reply
+      </SuggestionRow>
+    </div>
+
+    <div className="flex items-center justify-between gap-3 border-t px-3.5 py-2 sm:px-5 sm:py-3" style={{ borderColor: 'var(--border-subtle)' }}>
+      <span className="hiw-anim hiw-a-fade truncate text-[10px] sm:text-xs" style={{ color: 'var(--text-secondary)', ...at(2800) }}>
+        3 suggestions · awaiting your review
+      </span>
+      <span
+        className="hiw-anim hiw-a-pop hiw-a-glow inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold sm:text-xs"
+        style={{ backgroundColor: 'var(--accent-primary)', color: '#FFFFFF', ...at(2950) }}
+      >
+        <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
+        Review
+      </span>
+    </div>
+  </div>
+);
+
+/** Step 04 — pending request → human review → approve click → checkmark → approved. */
+const ApprovalScene = () => (
+  <div className="flex w-full max-w-[460px] flex-col items-center gap-3 sm:gap-5">
+    <span
+      className="hiw-anim hiw-a-pop flex h-11 w-11 items-center justify-center rounded-2xl sm:h-14 sm:w-14"
+      style={{ backgroundColor: 'var(--accent-tint-strong)', color: 'var(--accent-primary)', ...at(0) }}
+    >
+      <span className="hiw-anim hiw-a-shield flex h-full w-full items-center justify-center rounded-2xl" style={at(2500, 1600)}>
+        <ShieldCheck className="h-5 w-5 sm:h-7 sm:w-7" strokeWidth={1.8} aria-hidden="true" />
+      </span>
+    </span>
+
+    <div className="hiw-anim hiw-a-fade-up w-full rounded-xl border px-3.5 py-3 sm:px-5 sm:py-4" style={{ ...sceneSurface, ...at(200) }}>
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-[9px] font-mono-code font-semibold uppercase tracking-wider sm:text-[10px]" style={{ color: 'var(--text-secondary)' }}>
+          Approval request
+        </span>
+        <span className="relative inline-flex h-5 items-center">
+          <span
+            className="hiw-anim hiw-a-out inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
+            style={{ backgroundColor: 'var(--surface-secondary)', color: 'var(--text-secondary)', ...at(1950, 250) }}
+          >
+            <Clock className="h-3 w-3" aria-hidden="true" />
+            Pending
+          </span>
+          <span
+            className="hiw-anim hiw-a-pop absolute right-0 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
+            style={{ backgroundColor: 'var(--accent-tint-strong)', color: 'var(--accent-primary)', ...at(2100) }}
+          >
+            <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
+            Approved
+          </span>
+        </span>
+      </div>
+      <div className="mt-1.5 text-xs font-semibold sm:mt-2 sm:text-sm" style={{ color: 'var(--text-primary)' }}>
+        Send reply draft to Alex Lee
+      </div>
+      <div className="mt-0.5 text-[10px] sm:text-xs" style={{ color: 'var(--text-secondary)' }}>
+        Nothing proceeds until you approve it.
+      </div>
+
+      <div className="mt-3 flex items-center justify-between gap-3 sm:mt-4">
+        <span className="hiw-anim hiw-a-fade inline-flex items-center gap-2 text-[10px] sm:text-xs" style={{ color: 'var(--text-secondary)', ...at(650) }}>
+          <span
+            className="relative flex h-6 w-6 items-center justify-center rounded-full sm:h-7 sm:w-7"
+            style={{ backgroundColor: 'var(--accent-tint)', color: 'var(--accent-primary)' }}
+          >
+            <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
+          </span>
+          You're reviewing
+        </span>
+
+        <span className="flex items-center gap-2">
+          <span
+            className="rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold sm:px-3 sm:text-xs"
+            style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
+          >
+            Decline
+          </span>
+          <span className="hiw-anim hiw-a-press relative inline-flex" style={at(1650, 300)}>
+            <span
+              className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold sm:px-3 sm:text-xs"
+              style={{ borderColor: 'var(--accent-primary)', color: 'var(--accent-primary)' }}
+            >
+              <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
+              Approve
+            </span>
+            <span
+              className="hiw-anim hiw-a-fade absolute inset-0 inline-flex items-center justify-center gap-1.5 rounded-lg text-[11px] font-semibold sm:text-xs"
+              style={{ backgroundColor: 'var(--accent-primary)', color: '#FFFFFF', ...at(1800, 250) }}
+            >
+              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" aria-hidden="true">
+                <path
+                  d="M3.5 8.5l3 3 6-7"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="hiw-anim hiw-a-draw"
+                  style={at(1900, 450)}
+                />
+              </svg>
+              Done
+            </span>
+            <svg
+              viewBox="0 0 20 20"
+              className="hiw-anim hiw-a-cursor pointer-events-none absolute left-1/2 top-1/2 h-4 w-4 sm:h-5 sm:w-5"
+              style={at(800, 1100)}
+              aria-hidden="true"
+            >
+              <path d="M3 2l13 7-6 1.5L7 17z" fill="var(--text-primary)" stroke="#FFFFFF" strokeWidth="1.2" strokeLinejoin="round" />
+            </svg>
+          </span>
+        </span>
+      </div>
+    </div>
+  </div>
+);
+
+const WORKFLOW_SCENES: Record<string, React.ComponentType> = {
+  '01': ConnectInboxScene,
+  '02': AnalyzeEmailScene,
+  '03': SuggestedActionsScene,
+  '04': ApprovalScene,
+};
+
+/**
+ * Media area at the top of the presentation container. Keeps a fixed aspect ratio so
+ * future screenshots or animations drop in without shifting the layout. Plays the
+ * step's illustrative animation until `step.visual` (a real screenshot) is provided.
+ */
+const WorkflowStepMedia = ({ step, isActive }: { step: WorkflowStep; isActive: boolean }) => {
+  const [runId, setRunId] = useState(0);
+  const Scene = WORKFLOW_SCENES[step.num];
+
+  return (
+    <div className="hiw-media relative aspect-[4/3] w-full sm:aspect-[16/9]">
+      {step.visual ? (
+        <img
+          src={step.visual.src}
+          alt={step.visual.alt}
+          className="absolute inset-0 h-full w-full rounded-2xl object-cover object-top"
+          style={{ boxShadow: 'var(--shadow-md)' }}
+          loading="lazy"
+        />
+      ) : (
+        <>
+          <div aria-hidden="true" className="hiw-visual-grid subtle-grid-bg absolute inset-0" />
+          <div
+            key={isActive ? `play-${runId}` : 'static'}
+            role="img"
+            aria-label={`Illustrative animation: ${step.visualDirection}`}
+            className={`hiw-scene absolute inset-0 flex items-center justify-center px-1 pb-7 sm:px-8 sm:pb-8 ${isActive ? '' : 'hiw-static'}`}
+          >
+            {Scene && <Scene />}
+          </div>
+          <div className="absolute inset-x-0 bottom-0 flex items-center justify-end gap-2 px-1">
+            <span className="text-[10px] font-mono-code uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
+              Illustrative demo
+            </span>
+            {isActive && (
+              <button
+                type="button"
+                onClick={() => setRunId((id) => id + 1)}
+                className="hiw-replay flex h-6 w-6 items-center justify-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-soft)]"
+                style={{ color: 'var(--text-secondary)' }}
+                aria-label="Replay animation"
+                title="Replay animation"
+              >
+                <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
+type CardMotion = 'enter' | 'leave' | null;
+
+/**
+ * One step as a card in the 3D stack. `depth` 0 is the foreground card; higher depths sit
+ * further back. Resting poses come from CSS (driven by --d); the card that comes forward
+ * and the one that goes back additionally run a one-off 3D keyframe flip.
+ */
+const WorkflowCard = ({
+  step,
+  depth,
+  fromDepth,
+  motion,
+  flip,
+}: {
+  step: WorkflowStep;
+  depth: number;
+  fromDepth: number;
+  motion: CardMotion;
+  flip: number;
+}) => {
+  const isActive = depth === 0;
+  const Icon = step.icon;
+
+  return (
+    <article
+      id={isActive ? 'hiw-panel' : undefined}
+      role={isActive ? 'tabpanel' : undefined}
+      aria-labelledby={isActive ? `hiw-tab-${step.num}` : undefined}
+      aria-hidden={isActive ? undefined : true}
+      className={`hiw-card hiw-stage overflow-hidden rounded-3xl border ${isActive ? 'is-active' : ''}`}
+      style={
+        {
+          '--d': depth,
+          '--d-from': fromDepth,
+          borderColor: 'var(--border-subtle)',
+          // Alternate between two identical keyframe sets so a new flip always restarts.
+          animationName: motion ? `hiw-card-${motion}-${flip % 2 ? 'b' : 'a'}` : undefined,
+        } as React.CSSProperties
+      }
+    >
+      <div className="flex items-center justify-between gap-4 px-5 pt-5 sm:px-8 sm:pt-7">
+        <div className="flex items-center gap-3">
+          <div
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+            style={{ backgroundColor: 'var(--accent-tint-strong)', color: 'var(--accent-primary)' }}
+          >
+            <Icon className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <span
+            className="text-[11px] font-mono-code font-semibold uppercase tracking-widest"
+            style={{ color: 'var(--accent-primary)' }}
+          >
+            Step {step.num} · {step.status}
+          </span>
+        </div>
+        <span className="text-xs font-mono-code" style={{ color: 'var(--text-secondary)' }}>
+          {step.num} / {String(WORKFLOW_STEPS.length).padStart(2, '0')}
+        </span>
+      </div>
+
+      {/* TOP — media area */}
+      <div className="mt-4 px-5 sm:mt-5 sm:px-8">
+        <WorkflowStepMedia step={step} isActive={isActive} />
+      </div>
+
+      {/* BOTTOM — step information */}
+      <div className="min-h-[310px] px-5 pb-8 pt-7 sm:min-h-[245px] sm:px-8 sm:pb-10 sm:pt-8 md:min-h-[300px] lg:min-h-[270px] xl:min-h-[245px]">
+        <h3 className="font-display text-2xl font-bold leading-tight sm:text-3xl" style={{ color: 'var(--text-primary)' }}>
+          {step.title}
+        </h3>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          {step.desc}
+        </p>
+        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2.5">
+          {step.points.map((point) => (
+            <li key={point} className="flex items-center gap-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
+              <Check className="h-4 w-4 shrink-0" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  );
+};
+
 const HowItWorks = () => {
-  const [activeStep, setActiveStep] = useState(0);
+  const [stack, setStack] = useState({ active: 0, prev: -1, flips: 0 });
+  const activeStep = stack.active;
+  const [isRevealed, setIsRevealed] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const steps = [
-    {
-      num: '01',
-      title: 'Connect Your Inbox',
-      desc: 'The planned connection could bring email conversations into one organized workspace, keeping important communication accessible in one place.',
-      icon: Mail,
-      detailTitle: 'A shared starting point',
-      detailDesc: 'A future version could connect an email account and organize conversations alongside the work they relate to.',
-      detailPoints: [
-        'Bring conversations together in one workspace',
-        'Keep important communication accessible',
-        'No mailbox is connected in this preview',
-      ],
-      illustrationLabel: 'EMAIL CONVERSATIONS',
-    },
-    {
-      num: '02',
-      title: 'AI Understands Your Emails',
-      desc: 'The proposed AI experience could identify important messages, understand requests, recognize deadlines, and surface follow-up opportunities and priorities.',
-      icon: Sparkles,
-      detailTitle: 'Find the signal in conversations',
-      detailDesc: 'The envisioned AI step would turn message context into useful signals for a person to review.',
-      detailPoints: [
-        'Surface important messages and requests',
-        'Recognize deadline context',
-        'Highlight possible follow-ups for review',
-      ],
-      illustrationLabel: 'MESSAGE SIGNALS',
-    },
-    {
-      num: '03',
-      title: 'Review Suggested Actions',
-      desc: 'See how suggested tasks, contextual reply drafts, and follow-up recommendations could be reviewed, edited, and chosen before taking action.',
-      icon: ListChecks,
-      detailTitle: 'Review before choosing what happens next',
-      detailDesc: 'Suggestions are designed to stay editable, so each person can decide which actions make sense.',
-      detailPoints: [
-        'Review suggested tasks',
-        'Edit contextual reply drafts',
-        'Choose which recommendations to keep',
-      ],
-      illustrationLabel: 'SUGGESTED ACTIONS',
-    },
-    {
-      num: '04',
-      title: 'Stay in Control',
-      desc: 'In the proposed workflow, you would review and approve suggested actions before proceeding, then track pending work, important commitments, and follow-ups in one workspace.',
-      icon: ShieldCheck,
-      detailTitle: 'Keep decisions in your hands',
-      detailDesc: "The intended experience keeps each suggested action under the user's control before they proceed.",
-      detailPoints: [
-        'Review and approve proposed actions',
-        'Track pending work and commitments',
-        'Keep follow-ups visible in one view',
-      ],
-      illustrationLabel: 'HUMAN REVIEW',
-    },
-  ];
+  useEffect(() => {
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setIsRevealed(true);
+      return;
+    }
 
-  const selectedStep = steps[activeStep];
-  const ActiveIcon = selectedStep.icon;
-  const progress = `${(activeStep / (steps.length - 1)) * 100}%`;
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  const selectStep = (index: number, moveFocus = false) => {
+    const count = WORKFLOW_STEPS.length;
+    const next = (index + count) % count;
+    setStack((current) =>
+      current.active === next ? current : { active: next, prev: current.active, flips: current.flips + 1 }
+    );
+    if (moveFocus) tabRefs.current[next]?.focus();
+  };
+
+  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      selectStep(index + 1, true);
+    } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      selectStep(index - 1, true);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      selectStep(0, true);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      selectStep(WORKFLOW_STEPS.length - 1, true);
+    }
+  };
+
+  // Fill reaches the centre of the active step's marker.
+  const progress = `${((activeStep + 0.5) / WORKFLOW_STEPS.length) * 100}%`;
 
   return (
     <section
       id="how-it-works"
-      className="border-t border-b py-20 lg:py-28"
+      ref={sectionRef}
+      className="overflow-x-clip border-t border-b py-20 lg:py-28"
       style={{
         backgroundColor: 'var(--surface-secondary)',
         borderColor: 'var(--border-subtle)',
       }}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
+        <div className={`hiw-reveal mx-auto max-w-3xl text-center ${isRevealed ? 'is-visible' : ''}`}>
           <span
             className="text-xs font-mono-code font-semibold uppercase tracking-widest"
             style={{ color: 'var(--accent-primary)' }}
@@ -1045,174 +1796,80 @@ const HowItWorks = () => {
           </p>
         </div>
 
-        <div className="relative mt-14 grid grid-cols-1 gap-4 pl-9 md:grid-cols-2 md:gap-5 md:pl-0 md:pt-5 xl:grid-cols-4">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 left-6 top-0 z-0 w-px bg-[var(--border-subtle)] md:hidden"
-          >
-            <span
-              className="workflow-progress-fill block w-full bg-[var(--accent-primary)]"
-              style={{ height: progress }}
-            />
-          </div>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-5 z-0 hidden h-px bg-[var(--border-subtle)] xl:block"
-          >
-            <span
-              className="workflow-progress-fill block h-full bg-[var(--accent-primary)]"
-              style={{ width: progress }}
-            />
-          </div>
-
-          {steps.map((step, index) => {
-            const Icon = step.icon;
-            const isSelected = activeStep === index;
-
-            return (
-              <button
-                key={step.num}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => setActiveStep(index)}
-                className={`workflow-step-card group relative z-10 flex h-full min-h-[245px] flex-col rounded-2xl border p-5 pt-8 text-left focus:outline-none focus-visible:ring-2 ${
-                  isSelected ? 'is-selected' : ''
-                }`}
-                style={{
-                  backgroundColor: 'var(--surface-primary)',
-                  borderColor: isSelected ? 'var(--accent-primary)' : 'var(--border-subtle)',
-                  boxShadow: isSelected ? 'var(--shadow-md)' : 'var(--shadow-sm)',
-                }}
+        <div className="mt-14 grid grid-cols-1 gap-12 md:mt-20 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] md:gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.6fr)] lg:gap-20">
+          {/* LEFT — minimal step navigation */}
+          <div className={`hiw-reveal hiw-reveal-delay-1 md:sticky md:top-28 md:self-start md:pt-2 ${isRevealed ? 'is-visible' : ''}`}>
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 left-[7px] top-0 w-px"
+                style={{ backgroundColor: 'var(--border-subtle)' }}
               >
                 <span
-                  className="workflow-step-marker absolute -left-8 top-5 z-20 flex h-10 w-10 items-center justify-center rounded-full border text-xs font-mono-code font-bold md:left-1/2 md:-top-5 md:-translate-x-1/2"
-                  style={{
-                    backgroundColor: isSelected ? 'var(--accent-primary)' : 'var(--surface-primary)',
-                    borderColor: isSelected ? 'var(--accent-primary)' : 'var(--border-subtle)',
-                    color: isSelected ? '#FFFFFF' : 'var(--text-secondary)',
-                  }}
-                >
-                  {step.num}
-                </span>
-
-                <div className="flex items-center justify-between gap-3">
-                  <span
-                    className="text-[10px] font-mono-code font-semibold uppercase tracking-widest"
-                    style={{ color: isSelected ? 'var(--accent-primary)' : 'var(--text-secondary)' }}
-                  >
-                    Workflow step
-                  </span>
-                  <div
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-                    style={{ backgroundColor: 'var(--accent-tint)', color: 'var(--accent-primary)' }}
-                  >
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                </div>
-
-                <h3 className="font-display mt-5 text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  {step.desc}
-                </p>
-                <div
-                  className="mt-auto flex items-center justify-between gap-2 pt-5 text-xs font-semibold"
-                  style={{ color: isSelected ? 'var(--accent-primary)' : 'var(--text-secondary)' }}
-                >
-                  <span>{isSelected ? 'Selected step' : 'View step details'}</span>
-                  <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        <div
-          className="mt-6 rounded-2xl border p-5 sm:p-7"
-          style={{
-            backgroundColor: 'var(--surface-primary)',
-            borderColor: 'var(--border-subtle)',
-            boxShadow: 'var(--shadow-sm)',
-          }}
-        >
-          <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(220px,0.65fr)] md:items-stretch">
-            <div key={activeStep} className="workflow-detail-content flex items-start gap-4">
-              <div
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
-                style={{ backgroundColor: 'var(--accent-tint)', color: 'var(--accent-primary)' }}
-              >
-                <ActiveIcon className="h-5 w-5" aria-hidden="true" />
+                  className="hiw-progress-fill block w-full"
+                  style={{ height: progress, backgroundColor: 'var(--accent-primary)' }}
+                />
               </div>
-              <div>
-                <span className="text-[10px] font-mono-code font-semibold uppercase tracking-widest"
-                  style={{ color: 'var(--accent-primary)' }}
-                >
-                  Selected workflow step
-                </span>
-                <h3 className="font-display mt-1 text-lg font-bold sm:text-xl" style={{ color: 'var(--text-primary)' }}>
-                  {selectedStep.detailTitle}
-                </h3>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  {selectedStep.detailDesc}
-                </p>
-                <ul className="mt-4 space-y-2">
-                  {selectedStep.detailPoints.map((point) => (
-                    <li key={point} className="flex items-start gap-2.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                      <Check className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
 
-            <div
-              className="flex min-h-[160px] flex-col items-center justify-center rounded-xl border p-5 text-center"
-              style={{ backgroundColor: 'var(--surface-secondary)', borderColor: 'var(--border-subtle)' }}
-            >
-              <div
-                className="flex h-14 w-14 items-center justify-center rounded-2xl"
-                style={{ backgroundColor: 'var(--accent-tint)', color: 'var(--accent-primary)' }}
-              >
-                <ActiveIcon className="h-7 w-7" aria-hidden="true" />
+              <div role="tablist" aria-orientation="vertical" aria-label="How InBoxta works" className="relative flex flex-col">
+                {WORKFLOW_STEPS.map((step, index) => {
+                  const isActive = activeStep === index;
+
+                  return (
+                    <button
+                      key={step.num}
+                      ref={(el) => {
+                        tabRefs.current[index] = el;
+                      }}
+                      id={`hiw-tab-${step.num}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-controls="hiw-panel"
+                      tabIndex={isActive ? 0 : -1}
+                      onClick={() => selectStep(index)}
+                      onKeyDown={(event) => handleTabKeyDown(event, index)}
+                      className={`hiw-step group flex items-center gap-5 rounded-lg py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-soft)] md:py-6 lg:py-7 ${
+                        isActive ? 'is-active' : ''
+                      }`}
+                    >
+                      <span aria-hidden="true" className="hiw-dot relative z-10 h-[15px] w-[15px] shrink-0 rounded-full border-2" />
+                      <span className="hiw-step-label flex min-w-0 items-baseline gap-4">
+                        <span className="hiw-step-num text-xs font-mono-code font-semibold tracking-wider">
+                          {step.num}
+                        </span>
+                        <span className="hiw-step-title font-display text-base font-semibold leading-snug sm:text-lg lg:text-xl">
+                          {step.title}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
-              <span className="mt-3 text-[10px] font-mono-code font-semibold uppercase tracking-widest"
-                style={{ color: 'var(--text-secondary)' }}
-              >
-                {selectedStep.illustrationLabel}
-              </span>
-              <span className="mt-1 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                Conceptual stage preview
-              </span>
             </div>
           </div>
 
-          <div
-            className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t pt-4"
-            style={{ borderColor: 'var(--border-subtle)' }}
-          >
-            <span className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
-              Explore a workflow step
-            </span>
-            <div className="flex items-center gap-2" role="group" aria-label="Select workflow step details">
-              {steps.map((step, index) => (
-                <button
-                  key={step.num}
-                  type="button"
-                  aria-label={`Show details for step ${step.num}`}
-                  aria-pressed={activeStep === index}
-                  onClick={() => setActiveStep(index)}
-                  className="flex h-8 min-w-8 items-center justify-center rounded-lg border px-2 text-xs font-mono-code font-semibold transition-colors focus:outline-none focus-visible:ring-2"
-                  style={{
-                    backgroundColor: activeStep === index ? 'var(--accent-primary)' : 'var(--surface-secondary)',
-                    borderColor: activeStep === index ? 'var(--accent-primary)' : 'var(--border-subtle)',
-                    color: activeStep === index ? '#FFFFFF' : 'var(--text-secondary)',
-                  }}
-                >
-                  {step.num}
-                </button>
-              ))}
+          {/* RIGHT — stacked 3D cards, one per step; the selected step is the foreground card */}
+          <div className={`hiw-reveal hiw-reveal-delay-2 min-w-0 ${isRevealed ? 'is-visible' : ''}`}>
+            <div className="hiw-stack">
+              {WORKFLOW_STEPS.map((step, index) => {
+                const count = WORKFLOW_STEPS.length;
+                const depth = (index - stack.active + count) % count;
+                const fromDepth = stack.prev < 0 ? depth : (index - stack.prev + count) % count;
+                const motion: CardMotion =
+                  stack.prev < 0 ? null : depth === 0 && fromDepth !== 0 ? 'enter' : fromDepth === 0 && depth !== 0 ? 'leave' : null;
+
+                return (
+                  <WorkflowCard
+                    key={step.num}
+                    step={step}
+                    depth={depth}
+                    fromDepth={fromDepth}
+                    motion={motion}
+                    flip={stack.flips}
+                  />
+                );
+              })}
             </div>
           </div>
         </div>
