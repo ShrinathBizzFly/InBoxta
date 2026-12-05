@@ -1,0 +1,480 @@
+Product
+How It Works
+Features
+Security
+Pricing
+Log In
+Start Free
+Works with Gmail
+•
+Outlook coming soon
+•
+Pending Work Zero
+Your inbox is full.
+Your work shouldn’t be.
+
+InBoxta turns your emails into organized actions, intelligent follow-ups, and clear priorities — so you always know what needs to get done.
+
+Start Free
+Explore How It Works
+
+AI prepares. You approve. Nothing is sent without your explicit click.
+
+Pending Work Zero
+Tracks commitments, not unread badges
+Strict Mailbox Privacy
+Admins never see user email content
+Human-in-the-Loop AI
+Full control over every outgoing reply
+THE PROBLEM WITH EMAIL
+Your inbox creates work. InBoxta brings order to it.
+
+Important requests, forgotten follow-ups, and scattered conversations shouldn't slow down your day.
+
+01
+Important Emails Get Buried
+
+Critical conversations disappear among hundreds of incoming messages.
+
+Inbox
+128 messages
+Weekly digest
+Your product updates
+Approval request
+Needs your review
+Automated receipt
+Payment processed
+INBOXTA SOLUTION
+Smart Email Categorization
+
+InBoxta helps identify important conversations so you can focus on what matters.
+
+02
+Follow-ups Get Forgotten
+
+Remembering every promise, deadline, and pending response becomes difficult.
+
+DUE
+Waiting on a reply
+Sent 3 days ago
+Reminder missed
+INBOXTA SOLUTION
+Follow-up Intelligence
+
+Keep pending conversations visible and stay aware of follow-ups that need attention.
+
+03
+Emails Turn Into Hidden Tasks
+
+Important requests stay trapped inside conversations instead of becoming actionable work.
+
+Project thread
+
+Please send the revised proposal by Friday.
+
+Create task - Due Friday
+INBOXTA SOLUTION
+Request and Action Detection
+
+Turn requests and commitments hidden inside emails into structured, trackable actions.
+
+HOW IT WORKS
+From inbox overload to organized action in four steps.
+
+Discover how InBoxta is designed to transform everyday email conversations into organized priorities, actionable work, and smarter follow-ups.
+
+Conceptual workflow preview - this page does not connect to an email account.
+
+01
+Connect Your Inbox
+02
+AI Understands Your Emails
+03
+Review Suggested Actions
+04
+Stay in Control
+STEP 01 · SETUP
+01 / 04
+Your email
+InBoxta inbox
+Inbox connected
+ILLUSTRATIVE DEMO
+Connect Your Inbox
+
+Bring your email conversations into one organized workspace. Connect your mailbox and bring your email communication together in one place.
+
+One organized workspace
+Communication in one place
+Your mailbox stays under your control
+STEP 02 · AI ANALYSIS
+02 / 04
+AL
+Alex Lee
+Re: Q3 proposal
+High priority
+
+Thanks for the call today. Could you send the revised proposal by Friday at 4 PM? Happy to review it together after.
+
+Request: revised proposal
+Deadline: Fri, 4 PM
+Follow-up suggested
+ILLUSTRATIVE DEMO
+AI Understands Your Emails
+
+Inboxta AI analyzes your email conversations to identify important messages, requests, deadlines and follow-up opportunities.
+
+Important messages
+Requests and deadlines
+Follow-up opportunities
+STEP 03 · YOUR REVIEW
+03 / 04
+AL
+
+Alex Lee · Could you send the revised proposal by Friday?
+
+Analyzed
+SUGGESTED TASK
+Send the revised proposal · due Fri
+REPLY DRAFT
+Hi Alex, I'll share the revised proposal by Friday.
+FOLLOW-UP
+Check in Thursday if there's no reply
+3 suggestions · awaiting your review
+Review
+ILLUSTRATIVE DEMO
+Review Suggested Actions
+
+Review AI-generated task suggestions, contextual reply drafts and follow-up recommendations before taking action.
+
+Suggested tasks
+Contextual reply drafts
+Follow-up recommendations
+STEP 04 · HUMAN APPROVAL
+04 / 04
+APPROVAL REQUEST
+Pending
+Approved
+Send reply draft to Alex Lee
+Nothing proceeds until you approve it.
+You're reviewing
+Decline
+Approve
+Done
+ILLUSTRATIVE DEMO
+Stay in Control
+
+You remain in control of your inbox. Review and approve suggested actions before anything proceeds.
+
+Approve before anything proceeds
+Human-in-the-loop by design
+Nothing is sent automatically
+INTERACTIVE PRODUCT PREVIEW
+Manage pending work, not unread counts.
+
+Explore a live interactive preview of the InBoxta workspace. Switch views, inspect extracted deadlines, verify AI reply completeness, and approve drafts.
+
+InBoxta Command Center
+alex@company.com (Gmail Synced)
+Interactive Demo Mode
+Reset Demo
+WORK QUEUES
+Overview
+14
+Critical Emails
+2
+Overdue & Due Today
+7
+AI Drafts Ready
+4
+Follow-ups & Waiting
+7
+Projects & Decisions
+4
+Ask AI Assistant
+RECENT DECISIONS
+
+Adopted human-only send approval policy across all Workspace roles
+
+Thread: "Security Architecture Sign-off" • Yesterday
+
+Locked Thursday 4:00 PM cutoff for Q4 Board Deck metrics
+
+Thread: "Q4 Board Deck & Security Review" • Today
+
+Pending Actions
+14
+Overdue
+2
+Due Today
+5
+AI Drafts Ready
+4
+Waiting Response
+7
+Extracted Deadline Timeline
+Synced from email commitments
+11:30 AM
+Overdue
+Acme Security Sec. 4
+04:00 PM
+Due Today
+Q4 ARR Board Metrics
+05:30 PM
+Follow-up
+Marcus MSA Follow-up
+Tomorrow
+Scheduled
+Client Staging Sign-off
+Actionable Queue (4)
+ALL
+CRITICAL
+OVERDUE
+
+Confirm final Q4 ARR retention metrics & loop in Legal
+
+From Elena Chen • Q4 Board Prep
+
+Due Today, 4:00 PM
+
+Complete Section 4 of Enterprise Security Questionnaire
+
+From Priya Nair • Acme Corp Deal
+
+Overdue by 3h
+
+Follow up with Marcus Vance on vendor MSA redlines
+
+From Marcus Vance • Vendor Operations
+
+Follow-up Due Today
+
+Awaiting staging environment sign-off from David Kim
+
+From David Kim • Client Launch
+
+Waiting • Due Tomorrow
+SELECTED WORK ITEM • Q4 BOARD PREP
+Q4 Board Deck & Security Review Sign-off
+Waiting on Legal review sign-off before final lock
+Reply Completeness Checker
+Confirmed Q4 net ARR retention metric (118.4%)
+Confirmed Legal team CC’d for board packet sign-off
+AI Prepared Reply Draft
+Human approval required
+Hi Elena,
+
+Confirmed — our final Q4 net ARR retention stands at 118.4%, verified against the finance ledger. I have also looped in Legal on this thread so they can complete their sign-off ahead of Thursday’s 4:00 PM board packet lock.
+
+Best,
+Alex
+Sends via your connected Gmail
+Approve & Send Reply
+INTELLIGENCE THAT GETS WORK DONE
+More than an inbox. Your intelligent work assistant.
+
+From understanding conversations to tracking commitments, InBoxta turns email intelligence into organized action — with you always in control.
+
+Signal vs. Noise
+01
+Smart Email Categorization
+
+Automatically organize important emails, approvals, and decisions so you can focus on what matters.
+
+Core Intelligence
+02
+Request and Action Detection
+
+Turn requests and commitments hidden in emails into structured, trackable actions.
+
+Time Intelligence
+03
+Intelligent Deadline Detection
+
+Recognize deadlines and convert relative dates into actionable timelines.
+
+Human-in-the-Loop
+04
+AI Reply Drafts
+
+Generate contextual email responses tailored to conversations, ready for your review and approval.
+
+Follow-up Tracking
+05
+Follow-up Intelligence
+
+Track pending replies and surface conversations that need your attention.
+
+Private Assistant
+06
+Ask AI Assistant
+
+Ask questions about your mailbox and quickly find relevant information.
+
+Advanced Intelligence
+
+Go deeper with intelligent capabilities that help you manage complex email workflows.
+
+Explore all 10 capabilities
+PRIVACY & CONTROL
+Your inbox. Your data. Your control.
+
+Email conversations contain important information. InBoxta is designed around clear access boundaries, human oversight, and responsible handling of email data.
+
+CONCEPTUAL ACCESS MODEL
+Data Visibility Boundary
+
+Illustrative architecture only. The application and backend are not yet built; these permissions are not verified live security controls.
+
+Mailbox Owner
+
+Personal mailbox and approval authority
+
+Workspace Admin
+
+Workspace configuration and team administration
+
+Super Admin
+
+Platform-level administration
+
+InBoxta AI
+
+Processes permitted email context to prepare suggestions and drafts
+
+01
+Mailbox Ownership
+
+The intended design keeps your connected inbox under your control, with access governed by the permissions you grant.
+
+02
+Human-Approved Sending
+
+In the intended workflow, review AI-generated replies and suggested actions before approving anything to be sent or executed.
+
+03
+Role-Based Access
+
+The intended model lets teams define access by user role, keeping private mailbox information separate from workspace administration.
+
+04
+Organization Isolation
+
+The intended architecture keeps workspace settings, projects, and organizational data separate across workspaces.
+
+05
+Protected Credentials
+
+The design calls for appropriate safeguards to protect email connection credentials and API keys.
+
+06
+Privacy-Conscious AI
+
+The intended AI experience uses relevant email context to generate actionable suggestions while respecting defined data-access boundaries.
+
+PLANS & ARCHITECTURE
+Flexible plans for individuals and teams
+
+Choose managed AI quotas or bring your own API key. Commercial pricing tiers are configurable per workspace deployment.
+
+Individual Free
+
+Start moving from inbox noise to structured actions.
+
+$0 / Free Tier
+Configurable starter allowance
+Mailbox limits
+1 Gmail mailbox
+AI analysis limits
+Starter monthly quota
+AI reply drafts
+Standard reply drafts
+AI capabilities
+Categorization, Action & Deadline detection
+Team features
+Individual workspace
+BYOK availability
+Not included
+Start Free
+Most Popular
+Individual Pro
+
+Full Pending Work Zero intelligence for busy professionals.
+
+$[Configurable] / mo
+Managed AI quota included
+Mailbox limits
+1 Gmail mailbox
+AI analysis limits
+Expanded high-volume quota
+AI reply drafts
+Full drafts + Reply Completeness Checker
+AI capabilities
+Full suite: Follow-ups, Commitments, Ask AI
+Team features
+Individual workspace
+BYOK availability
+Not included (Managed AI)
+Start Pro Trial
+Individual BYOK
+
+Bring Your Own API Key for direct model billing & control.
+
+$[Configurable] / mo
+Platform license + your API key
+Mailbox limits
+1 Gmail mailbox
+AI analysis limits
+Governed by your own API key limits
+AI reply drafts
+Full drafts + Reply Completeness Checker
+AI capabilities
+Full AI work & project suite
+Team features
+Individual workspace
+BYOK availability
+Included (Encrypted key storage)
+Select BYOK
+Business
+
+Shared project alignment with strict private mailbox isolation.
+
+Custom / Per Seat
+Configurable workspace limits
+Mailbox limits
+Multi-mailbox team seats
+AI analysis limits
+Organization-wide configurable pools
+AI reply drafts
+Full drafts + Completeness Checker
+AI capabilities
+Full suite + Blocker & Decision tracking
+Team features
+Role-based admin controls (zero email reading)
+BYOK availability
+Optional (Managed or Org BYOK)
+Contact Sales
+Pending Work Zero, not Inbox Zero
+Make every email move work forward.
+
+Connect your Gmail inbox in seconds, extract your real commitments, and stay in complete control of every reply.
+
+Start Free
+
+Gmail supported today • Outlook coming soon • AI never sends without your approval
+
+AI-powered email and work management built for Pending Work Zero. Turn inbox conversations into clear actions while keeping complete human control.
+
+Gmail Integration Available • Outlook Planned
+PRODUCT
+Product
+Features
+Security
+Pricing
+RESOURCES
+Documentation
+Contact
+LEGAL
+Privacy Policy
+Terms of Service
+© 2026 InBoxta. All rights reserved.
+Pending Work Zero • Human-Approved AI Execution
