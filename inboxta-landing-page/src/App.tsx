@@ -2204,17 +2204,17 @@ const SecuritySection = () => {
   const pillars = [
     {
       title: 'Mailbox Ownership',
-      desc: 'In the intended model, your connected inbox stays under your control, with access shaped by the permissions you grant.',
+      desc: 'The intended design keeps your connected inbox under your control, with access governed by the permissions you grant.',
       icon: UserCheck,
     },
     {
       title: 'Human-Approved Sending',
-      desc: 'The intended workflow puts you in the loop: review AI-generated replies and suggested actions before approving anything to be sent or executed.',
+      desc: 'In the intended workflow, review AI-generated replies and suggested actions before approving anything to be sent or executed.',
       icon: Send,
     },
     {
       title: 'Role-Based Access',
-      desc: 'The intended access model separates role-based workspace administration from private mailbox information.',
+      desc: 'The intended model lets teams define access by user role, keeping private mailbox information separate from workspace administration.',
       icon: EyeOff,
     },
     {
@@ -2224,12 +2224,12 @@ const SecuritySection = () => {
     },
     {
       title: 'Protected Credentials',
-      desc: 'The design calls for appropriate safeguards for email connection credentials and API keys.',
+      desc: 'The design calls for appropriate safeguards to protect email connection credentials and API keys.',
       icon: Lock,
     },
     {
       title: 'Privacy-Conscious AI',
-      desc: 'The intended AI experience uses relevant email context to prepare actionable suggestions while respecting defined data-access boundaries.',
+      desc: 'The intended AI experience uses relevant email context to generate actionable suggestions while respecting defined data-access boundaries.',
       icon: Shield,
     },
   ];
