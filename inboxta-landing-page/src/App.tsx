@@ -280,7 +280,7 @@ const GlobalStyles = () => (
 
     /* How It Works — stacked 3D cards. --d is a card's depth (0 = foreground). */
     .hiw-stack {
-      --peek: 12px;
+      --peek: 9px;
       display: grid;
       padding-top: calc(var(--peek) * 3);
       perspective: 1800px;
@@ -288,7 +288,7 @@ const GlobalStyles = () => (
     }
 
     @media (min-width: 768px) {
-      .hiw-stack { --peek: 18px; }
+      .hiw-stack { --peek: 14px; }
     }
 
     .hiw-card {
@@ -382,7 +382,7 @@ const GlobalStyles = () => (
     /* Scenes are sized for the desktop media area; when the tablet layout makes that area
        narrow, scale the whole scene down proportionally instead of letting it reflow. */
     .hiw-media {
-      container: hiw-media / inline-size;
+      container: hiw-media / size;
     }
     @media (min-width: 640px) {
       @container hiw-media (max-width: 500px) {
@@ -391,6 +391,19 @@ const GlobalStyles = () => (
     }
     @container hiw-media (max-width: 300px) {
       .hiw-scene > * { zoom: 0.84; }
+    }
+    /* On short screens the media area is height-capped; shrink desktop-sized scenes to match. */
+    @container hiw-media (min-width: 501px) and (max-height: 300px) {
+      .hiw-scene > * { zoom: 0.88; }
+    }
+    @container hiw-media (min-width: 501px) and (max-height: 266px) {
+      .hiw-scene > * { zoom: 0.78; }
+    }
+    @container hiw-media (min-width: 501px) and (max-height: 240px) {
+      .hiw-scene > * { zoom: 0.68; }
+    }
+    @container hiw-media (min-width: 501px) and (max-height: 214px) {
+      .hiw-scene > * { zoom: 0.6; }
     }
 
     @keyframes hiw-fade { from { opacity: 0; } }
@@ -981,7 +994,7 @@ const ProblemSection = () => {
     <section
       id="product"
       ref={sectionRef}
-      className="border-b py-20 lg:py-28"
+      className="border-b py-14 lg:py-20"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -993,20 +1006,20 @@ const ProblemSection = () => {
             THE PROBLEM WITH EMAIL
           </span>
           <h2
-            className="font-display mt-2 text-3xl font-bold leading-tight sm:text-4xl lg:text-[2.6rem]"
+            className="font-display mt-2 text-balance text-2xl font-bold leading-tight sm:text-3xl lg:text-[2.125rem]"
             style={{ color: 'var(--text-primary)' }}
           >
             Your inbox creates work. InBoxta brings order to it.
           </h2>
           <p
-            className="mx-auto mt-4 max-w-2xl text-base leading-relaxed sm:text-lg"
+            className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed sm:text-base"
             style={{ color: 'var(--text-secondary)' }}
           >
             Important requests, forgotten follow-ups, and scattered conversations shouldn't slow down your day.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {problems.map((problem) => {
             const Icon = problem.icon;
 
@@ -1049,7 +1062,7 @@ const ProblemSection = () => {
 
                 <div
                   aria-hidden="true"
-                  className="problem-card-visual mt-5 min-h-[138px] rounded-xl border p-3"
+                  className="problem-card-visual mt-4 min-h-[138px] rounded-xl border p-3"
                   style={{
                     backgroundColor: 'var(--surface-secondary)',
                     borderColor: 'var(--border-subtle)',
@@ -1144,7 +1157,7 @@ const ProblemSection = () => {
                   )}
                 </div>
 
-                <div className="my-4 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider"
+                <div className="my-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider"
                   style={{ color: 'var(--accent-primary)' }}
                 >
                   <span className="h-px flex-1" style={{ backgroundColor: 'var(--border-subtle)' }} />
@@ -1574,7 +1587,7 @@ const WorkflowStepMedia = ({ step, isActive }: { step: WorkflowStep; isActive: b
   const Scene = WORKFLOW_SCENES[step.num];
 
   return (
-    <div className="hiw-media relative aspect-[4/3] w-full sm:aspect-[16/9]">
+    <div className="hiw-media relative aspect-[4/3] max-h-[max(200px,calc(100svh_-_440px))] w-full sm:aspect-[16/9] xl:aspect-[2/1]">
       {step.visual ? (
         <img
           src={step.visual.src}
@@ -1657,7 +1670,7 @@ const WorkflowCard = ({
         } as React.CSSProperties
       }
     >
-      <div className="flex items-center justify-between gap-4 px-5 pt-5 sm:px-8 sm:pt-7">
+      <div className="flex items-center justify-between gap-4 px-5 pt-5 sm:px-8 sm:pt-6">
         <div className="flex items-center gap-3">
           <div
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
@@ -1683,14 +1696,14 @@ const WorkflowCard = ({
       </div>
 
       {/* BOTTOM — step information */}
-      <div className="min-h-[310px] px-5 pb-8 pt-7 sm:min-h-[245px] sm:px-8 sm:pb-10 sm:pt-8 md:min-h-[300px] lg:min-h-[270px] xl:min-h-[245px]">
-        <h3 className="font-display text-2xl font-bold leading-tight sm:text-3xl" style={{ color: 'var(--text-primary)' }}>
+      <div className="hiw-card-info px-5 pb-7 pt-6 sm:px-8 sm:pb-8 sm:pt-6">
+        <h3 className="font-display text-xl font-bold leading-tight sm:text-2xl" style={{ color: 'var(--text-primary)' }}>
           {step.title}
         </h3>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
           {step.desc}
         </p>
-        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2.5">
+        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
           {step.points.map((point) => (
             <li key={point} className="flex items-center gap-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
               <Check className="h-4 w-4 shrink-0" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />
@@ -1768,7 +1781,7 @@ const HowItWorks = () => {
     <section
       id="how-it-works"
       ref={sectionRef}
-      className="overflow-x-clip border-t border-b py-20 lg:py-28"
+      className="overflow-x-clip border-t border-b py-14 lg:py-20"
       style={{
         backgroundColor: 'var(--surface-secondary)',
         borderColor: 'var(--border-subtle)',
@@ -1783,12 +1796,12 @@ const HowItWorks = () => {
             HOW IT WORKS
           </span>
           <h2
-            className="font-display mt-2 text-3xl font-bold leading-tight sm:text-4xl lg:text-[2.6rem]"
+            className="font-display mt-2 text-balance text-2xl font-bold leading-tight sm:text-3xl lg:text-[2.125rem]"
             style={{ color: 'var(--text-primary)' }}
           >
             From inbox overload to organized action in four steps.
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
             Discover how InBoxta is designed to transform everyday email conversations into organized priorities, actionable work, and smarter follow-ups.
           </p>
           <p className="mt-3 text-xs" style={{ color: 'var(--text-secondary)' }}>
@@ -1796,7 +1809,7 @@ const HowItWorks = () => {
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-12 md:mt-20 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] md:gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.6fr)] lg:gap-20">
+        <div className="mt-8 grid grid-cols-1 gap-8 md:mt-12 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] md:gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.6fr)] lg:gap-14">
           {/* LEFT — minimal step navigation */}
           <div className={`hiw-reveal hiw-reveal-delay-1 md:sticky md:top-28 md:self-start md:pt-2 ${isRevealed ? 'is-visible' : ''}`}>
             <div className="relative">
@@ -1829,7 +1842,7 @@ const HowItWorks = () => {
                       tabIndex={isActive ? 0 : -1}
                       onClick={() => selectStep(index)}
                       onKeyDown={(event) => handleTabKeyDown(event, index)}
-                      className={`hiw-step group flex items-center gap-5 rounded-lg py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-soft)] md:py-6 lg:py-7 ${
+                      className={`hiw-step group flex items-center gap-5 rounded-lg py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-soft)] md:py-5 ${
                         isActive ? 'is-active' : ''
                       }`}
                     >
@@ -1838,7 +1851,7 @@ const HowItWorks = () => {
                         <span className="hiw-step-num text-xs font-mono-code font-semibold tracking-wider">
                           {step.num}
                         </span>
-                        <span className="hiw-step-title font-display text-base font-semibold leading-snug sm:text-lg lg:text-xl">
+                        <span className="hiw-step-title font-display text-base font-semibold leading-snug lg:text-lg">
                           {step.title}
                         </span>
                       </span>
@@ -2064,10 +2077,10 @@ const ProductShowcase = () => {
   ];
 
   return (
-    <section className="py-20 lg:py-28">
+    <section className="py-14 lg:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Title */}
-        <div className="max-w-3xl mb-12">
+        <div className="max-w-3xl mb-8">
           <span
             className="text-xs font-mono-code uppercase tracking-widest font-semibold"
             style={{ color: 'var(--accent-primary)' }}
@@ -2075,12 +2088,12 @@ const ProductShowcase = () => {
             Interactive Product Preview
           </span>
           <h2
-            className="font-display font-bold text-3xl sm:text-4xl mt-2"
+            className="font-display font-bold text-balance text-2xl leading-tight sm:text-3xl lg:text-[2.125rem] mt-2"
             style={{ color: 'var(--text-primary)' }}
           >
             Manage pending work, not unread counts.
           </h2>
-          <p className="mt-3 text-base" style={{ color: 'var(--text-secondary)' }}>
+          <p className="mt-3 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
             Explore a live interactive preview of the InBoxta workspace. Switch views, inspect
             extracted deadlines, verify AI reply completeness, and approve drafts.
           </p>
@@ -2150,7 +2163,7 @@ const ProductShowcase = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Sidebar Navigation */}
             <aside
-              className="lg:col-span-3 border-b lg:border-b-0 lg:border-r p-3 sm:p-4"
+              className="lg:col-span-3 border-b lg:border-b-0 lg:border-r p-3 sm:p-4 lg:max-h-[calc(100svh_-_140px)] lg:overflow-y-auto"
               style={{
                 backgroundColor: 'var(--surface-secondary)',
                 borderColor: 'var(--border-subtle)',
@@ -2196,7 +2209,7 @@ const ProductShowcase = () => {
 
               {/* Recent Important Decisions Mini-Widget */}
               <div
-                className="hidden lg:block mt-6 pt-5 border-t"
+                className="hidden lg:block mt-5 pt-4 border-t"
                 style={{ borderColor: 'var(--border-subtle)' }}
               >
                 <div className="text-[11px] font-mono-code uppercase tracking-wider px-1 mb-2.5 flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
@@ -2226,7 +2239,7 @@ const ProductShowcase = () => {
             </aside>
 
             {/* Main Workspace Content */}
-            <div className="lg:col-span-9 p-4 sm:p-6 space-y-6">
+            <div className="lg:col-span-9 p-4 sm:p-5 space-y-4 lg:max-h-[calc(100svh_-_140px)] lg:overflow-y-auto">
               {/* Top Pending Work Statistics Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                 {[
@@ -2238,7 +2251,7 @@ const ProductShowcase = () => {
                 ].map((stat, i) => (
                   <div
                     key={i}
-                    className="p-3.5 rounded-xl border"
+                    className="p-3 rounded-xl border"
                     style={{
                       backgroundColor: 'var(--surface-secondary)',
                       borderColor: 'var(--border-subtle)',
@@ -2248,7 +2261,7 @@ const ProductShowcase = () => {
                       {stat.label}
                     </div>
                     <div
-                      className="font-display font-bold text-2xl mt-1"
+                      className="font-display font-bold text-xl mt-0.5"
                       style={{ color: stat.accent }}
                     >
                       {stat.value}
@@ -2259,7 +2272,7 @@ const ProductShowcase = () => {
 
               {/* Deadline Timeline Strip */}
               <div
-                className="p-3.5 rounded-xl border"
+                className="p-3 rounded-xl border"
                 style={{
                   backgroundColor: 'var(--surface-secondary)',
                   borderColor: 'var(--border-subtle)',
@@ -2278,7 +2291,7 @@ const ProductShowcase = () => {
                   {timelineMilestones.map((m, idx) => (
                     <div
                       key={idx}
-                      className="p-2.5 rounded-lg border flex flex-col justify-between"
+                      className="p-2 rounded-lg border flex flex-col justify-between"
                       style={{
                         backgroundColor: 'var(--surface-primary)',
                         borderColor: 'var(--border-subtle)',
@@ -2372,7 +2385,7 @@ const ProductShowcase = () => {
                   </div>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
                   {/* Left: Actionable Work Queue */}
                   <div className="xl:col-span-6 space-y-3">
                     <div className="flex items-center justify-between gap-2">
@@ -2408,7 +2421,7 @@ const ProductShowcase = () => {
                           <div
                             key={item.id}
                             onClick={() => setSelectedItemId(item.id)}
-                            className="p-3.5 rounded-xl border transition-all cursor-pointer"
+                            className="p-3 rounded-xl border transition-all cursor-pointer"
                             style={{
                               backgroundColor: isSelected
                                 ? 'var(--accent-tint)'
@@ -2475,7 +2488,7 @@ const ProductShowcase = () => {
 
                   {/* Right: Selected Work & Reply Completeness Inspector */}
                   <div
-                    className="xl:col-span-6 rounded-xl border p-4 flex flex-col justify-between"
+                    className="xl:col-span-6 rounded-xl border p-3.5 flex flex-col justify-between"
                     style={{
                       backgroundColor: 'var(--surface-secondary)',
                       borderColor: 'var(--border-subtle)',
@@ -2725,7 +2738,7 @@ const FeaturesSection = () => {
     return (
       <article
         key={feature.num}
-        className={`capability-card rounded-2xl border p-6 sm:p-7 flex h-full min-h-[220px] flex-col ${
+        className={`capability-card rounded-2xl border p-5 sm:p-6 flex h-full min-h-[190px] flex-col ${
           isVisible ? 'is-visible' : ''
         }`}
       >
@@ -2766,7 +2779,7 @@ const FeaturesSection = () => {
     <section
       id="features"
       ref={sectionRef}
-      className="border-t py-20 lg:py-28"
+      className="border-t py-14 lg:py-20"
       style={{
         backgroundColor: 'var(--surface-secondary)',
         borderColor: 'var(--border-subtle)',
@@ -2781,23 +2794,23 @@ const FeaturesSection = () => {
             INTELLIGENCE THAT GETS WORK DONE
           </span>
           <h2
-            className="font-display font-bold text-3xl sm:text-4xl mt-2"
+            className="font-display font-bold text-balance text-2xl leading-tight sm:text-3xl lg:text-[2.125rem] mt-2"
             style={{ color: 'var(--text-primary)' }}
           >
             More than an inbox. Your intelligent work assistant.
           </h2>
-          <p className="mt-3 text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          <p className="mt-3 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
             From understanding conversations to tracking commitments, InBoxta turns email
             intelligence into organized action — with you always in control.
           </p>
         </div>
 
-        <div className="mt-10 grid auto-rows-fr grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {primaryFeatures.map((feature) => renderCapabilityCard(feature, isRevealed))}
         </div>
 
         <div
-          className="mt-10 rounded-3xl border p-5 sm:p-7"
+          className="mt-6 rounded-3xl border p-5 sm:p-6"
           style={{
             backgroundColor: 'var(--surface-primary)',
             borderColor: 'var(--border-subtle)',
@@ -2894,7 +2907,7 @@ const SecuritySection = () => {
   return (
     <section
       id="security"
-      className="py-20 lg:py-28 border-t"
+      className="py-14 lg:py-20 border-t"
       style={{
         backgroundColor: 'var(--bg-canvas)',
         borderColor: 'var(--border-subtle)',
@@ -2903,7 +2916,7 @@ const SecuritySection = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Banner */}
         <div
-          className="rounded-2xl border p-6 sm:p-10 mb-10 surface-transition"
+          className="rounded-2xl border p-5 sm:p-8 mb-6 surface-transition"
           style={{
             backgroundColor: 'var(--surface-primary)',
             borderColor: 'var(--border-subtle)',
@@ -2923,12 +2936,12 @@ const SecuritySection = () => {
                 PRIVACY & CONTROL
               </div>
               <h2
-                className="font-display font-bold text-3xl sm:text-4xl"
+                className="font-display font-bold text-balance text-2xl leading-tight sm:text-3xl lg:text-[2.125rem]"
                 style={{ color: 'var(--text-primary)' }}
               >
                 Your inbox. Your data. Your control.
               </h2>
-              <p className="mt-3 max-w-2xl text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
                 Email conversations contain important information. InBoxta is designed around clear
                 access boundaries, human oversight, and responsible handling of email data.
               </p>
@@ -2952,7 +2965,7 @@ const SecuritySection = () => {
                 Illustrative architecture only. The application and backend are not yet built; these
                 permissions are not verified live security controls.
               </p>
-              <div className="mt-4 space-y-2.5">
+              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {[
                   { role: 'Mailbox Owner', access: 'Personal mailbox and approval authority' },
                   { role: 'Workspace Admin', access: 'Workspace configuration and team administration' },
@@ -2987,7 +3000,7 @@ const SecuritySection = () => {
             return (
               <div
                 key={idx}
-                className="security-card surface-transition h-full rounded-2xl border p-6"
+                className="security-card surface-transition h-full rounded-2xl border p-5"
                 style={{
                   backgroundColor: 'var(--surface-primary)',
                   borderColor: 'var(--border-subtle)',
@@ -3096,7 +3109,7 @@ const PricingSection = ({ onOpenModal }) => {
   return (
     <section
       id="pricing"
-      className="py-20 lg:py-28 border-t"
+      className="py-14 lg:py-20 border-t"
       style={{
         backgroundColor: 'var(--surface-secondary)',
         borderColor: 'var(--border-subtle)',
@@ -3111,23 +3124,23 @@ const PricingSection = ({ onOpenModal }) => {
             Plans & Architecture
           </span>
           <h2
-            className="font-display font-bold text-3xl sm:text-4xl mt-2"
+            className="font-display font-bold text-balance text-2xl leading-tight sm:text-3xl lg:text-[2.125rem] mt-2"
             style={{ color: 'var(--text-primary)' }}
           >
             Flexible plans for individuals and teams
           </h2>
-          <p className="mt-3 text-base" style={{ color: 'var(--text-secondary)' }}>
+          <p className="mt-3 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
             Choose managed AI quotas or bring your own API key. Commercial pricing tiers are
             configurable per workspace deployment.
           </p>
         </div>
 
         {/* 4 Plan Cards */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-5 items-stretch">
           {plans.map((plan) => (
             <div
               key={plan.name}
-              className="surface-transition rounded-2xl border p-6 flex flex-col justify-between relative"
+              className="surface-transition rounded-2xl border p-5 flex flex-col justify-between relative"
               style={{
                 backgroundColor: 'var(--surface-primary)',
                 borderColor: plan.highlighted ? 'var(--accent-primary)' : 'var(--border-subtle)',
@@ -3165,7 +3178,7 @@ const PricingSection = ({ onOpenModal }) => {
                 </div>
 
                 {/* Spec Comparison List */}
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-4 space-y-2.5">
                   {plan.specs.map((spec, idx) => (
                     <li key={idx} className="text-xs">
                       <div className="font-medium" style={{ color: 'var(--text-secondary)' }}>
@@ -3182,7 +3195,7 @@ const PricingSection = ({ onOpenModal }) => {
               <button
                 type="button"
                 onClick={() => onOpenModal(plan.name === 'Business' ? 'contact' : 'signup', plan.name)}
-                className="mt-7 w-full py-2.5 px-4 rounded-xl text-xs font-semibold transition-all cursor-pointer border"
+                className="mt-6 w-full py-2.5 px-4 rounded-xl text-xs font-semibold transition-all cursor-pointer border"
                 style={{
                   backgroundColor: plan.highlighted ? 'var(--accent-primary)' : 'var(--surface-secondary)',
                   borderColor: plan.highlighted ? 'var(--accent-primary)' : 'var(--border-subtle)',
@@ -3201,10 +3214,10 @@ const PricingSection = ({ onOpenModal }) => {
 
 // --- FINAL CTA SECTION ---
 const FinalCTA = ({ onOpenModal }) => (
-  <section className="py-20 lg:py-24 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+  <section className="py-12 lg:py-16 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div
-        className="rounded-3xl border p-8 sm:p-14 text-center relative overflow-hidden"
+        className="rounded-3xl border p-7 sm:p-10 text-center relative overflow-hidden"
         style={{
           backgroundColor: 'var(--surface-primary)',
           borderColor: 'var(--border-subtle)',
@@ -3212,7 +3225,7 @@ const FinalCTA = ({ onOpenModal }) => (
         }}
       >
         <div
-          className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono-code mb-5"
+          className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono-code mb-4"
           style={{
             backgroundColor: 'var(--accent-tint)',
             color: 'var(--accent-primary)',
@@ -3222,25 +3235,25 @@ const FinalCTA = ({ onOpenModal }) => (
         </div>
 
         <h2
-          className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight max-w-2xl mx-auto"
+          className="font-display font-extrabold text-balance text-2xl leading-tight sm:text-4xl tracking-tight max-w-2xl mx-auto"
           style={{ color: 'var(--text-primary)' }}
         >
           Make every email move work forward.
         </h2>
 
         <p
-          className="mt-4 text-base sm:text-lg max-w-xl mx-auto"
+          className="mt-3 text-sm sm:text-base max-w-xl mx-auto"
           style={{ color: 'var(--text-secondary)' }}
         >
           Connect your Gmail inbox in seconds, extract your real commitments, and stay in complete
           control of every reply.
         </p>
 
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3.5">
           <button
             type="button"
             onClick={() => onOpenModal('signup')}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-white shadow-md hover:opacity-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto px-7 py-3 rounded-xl text-sm sm:text-base font-semibold text-white shadow-md hover:opacity-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
             style={{ backgroundColor: 'var(--accent-primary)' }}
           >
             Start Free
@@ -3277,14 +3290,14 @@ const Footer = ({ onOpenInfoModal }) => {
 
   return (
     <footer
-      className="border-t py-14"
+      className="border-t py-10"
       style={{
         backgroundColor: 'var(--surface-primary)',
         borderColor: 'var(--border-subtle)',
       }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
           {/* Brand Column */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-2.5">
