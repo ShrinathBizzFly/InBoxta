@@ -288,6 +288,52 @@ const GlobalStyles = () => (
     .pj-tag-followup { background-color: rgba(244, 63, 94, 0.1); color: #E11D48; }
     [data-theme="dark"] .pj-tag-important { background-color: rgba(251, 146, 60, 0.16); color: #FDBA74; }
     [data-theme="dark"] .pj-tag-followup { background-color: rgba(251, 113, 133, 0.16); color: #FDA4AF; }
+    .pj-tag-accent { background-color: var(--accent-tint-strong); color: var(--accent-primary); }
+
+    /* Hover / tap detail: the preview lifts and a popup emerges from its top edge. --pj-out is how
+       far the popup reaches above the preview's resting top; it stays inside the free space between
+       the problem text and its preview at every breakpoint, so no other content is covered. */
+    .pj-stage { --pj-out: 16px; --pj-lift: 4px; }
+    .pj-lift {
+      position: relative;
+      transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .pj-stage[data-active] .pj-lift { transform: translateY(calc(-1 * var(--pj-lift))); }
+    .pj-lift .pj-window {
+      transition: box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease;
+    }
+    .pj-stage[data-active] .pj-lift .pj-window {
+      border-color: var(--accent-soft) !important;
+      box-shadow: 0 30px 56px -22px rgba(119, 117, 216, 0.5), 0 12px 26px -14px rgba(37, 42, 58, 0.18);
+    }
+    [data-theme="dark"] .pj-stage[data-active] .pj-lift .pj-window {
+      box-shadow: 0 30px 56px -20px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(150, 147, 240, 0.12);
+    }
+    .pj-popup {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      top: calc(var(--pj-lift) - var(--pj-out));
+      width: max-content;
+      max-width: calc(100% - 12px);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 10px) scale(0.9);
+      transform-origin: 50% 100%;
+      box-shadow: 0 18px 36px -16px rgba(119, 117, 216, 0.45), 0 4px 12px -6px rgba(37, 42, 58, 0.12);
+      transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    [data-theme="dark"] .pj-popup { box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.7); }
+    .pj-stage[data-active] .pj-popup {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+      transition: opacity 0.3s ease 0.06s, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.06s;
+    }
+    .pj-connector-h { pointer-events: none; }
+
+    @media (min-width: 768px) { .pj-stage { --pj-out: 24px; --pj-lift: 6px; } }
+    /* Wide screens have room for the popup to sit fully above the lifted preview. */
+    @media (min-width: 1280px) { .pj-stage { --pj-out: 56px; } }
 
     .pj-twinkle {
       position: absolute;
@@ -414,36 +460,76 @@ const GlobalStyles = () => (
       .pj-dots { width: 6rem; height: 4.5rem; right: 1rem; top: 1.5rem; }
     }
 
-    /* Entrance (plays once) — resting styles are the final state. */
+    /* Entrance — each [data-pj-reveal] zone (header, each column, benefits) plays once when it
+       scrolls into view. Only opacity and transform change, so nothing shifts the layout; resting
+       styles are the final state, which is what reduced motion shows. */
     .pj-pop { transform-box: fill-box; transform-origin: center; }
     .pj-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
     .pj-ping { opacity: 0; }
+    .pj-trail {
+      stroke-dasharray: 0.16 1.2;
+      stroke-dashoffset: -1;
+      opacity: 0;
+      filter: drop-shadow(0 0 3px var(--accent-soft));
+    }
 
-    .pj:not(.is-revealed) .pj-in,
-    .pj:not(.is-revealed) .pj-pop {
+    /* Heading lines rise out of a mask; the padding keeps descenders from being clipped. */
+    .pj-mask { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+    .pj-line-in { display: block; }
+    .pj-sheen {
+      background-image: linear-gradient(100deg, var(--accent-primary) 0 40%, var(--accent-secondary) 50%, var(--accent-primary) 60% 100%);
+      background-size: 260% 100%;
+      background-position: 0% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .pj-grow-l { transform-origin: right center; }
+    .pj-grow-r { transform-origin: left center; }
+
+    .pj-zone:not(.is-in) .pj-in,
+    .pj-zone:not(.is-in) .pj-pop,
+    .pj-zone:not(.is-in) .pj-spin-in {
       opacity: 0;
     }
+    .pj-zone:not(.is-in) .pj-draw { stroke-dashoffset: 1; }
+    .pj-zone:not(.is-in) .pj-line-in { transform: translateY(105%); }
+    .pj-zone:not(.is-in) .pj-grow-l,
+    .pj-zone:not(.is-in) .pj-grow-r { transform: scaleX(0); }
 
-    .pj:not(.is-revealed) .pj-draw {
-      stroke-dashoffset: 1;
-    }
-
-    .pj.is-revealed .pj-in {
+    .pj-zone.is-in .pj-in {
       animation: pj-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--pj-base, 0s) + var(--d, 0s)) both;
     }
-
-    .pj.is-revealed .pj-hl {
+    .pj-zone.is-in .pj-window.pj-in {
+      animation-name: pj-scale-in;
+      animation-duration: 0.8s;
+    }
+    .pj-zone.is-in .pj-hl {
       animation:
         pj-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--pj-base, 0s) + var(--d, 0s)) both,
         pj-hl 0.7s ease calc(var(--pj-base, 0s) + 1s) both;
     }
-
-    .pj.is-revealed .pj-pop {
+    .pj-zone.is-in .pj-pop {
       animation: pj-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--pj-base, 0s) + var(--d, 0s)) both;
     }
-
-    .pj.is-revealed .pj-draw {
-      animation: pj-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--pj-base, 0s) + var(--d, 0s)) both;
+    .pj-zone.is-in .pj-draw {
+      animation: pj-draw 1s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--pj-base, 0s) + var(--d, 0s)) both;
+    }
+    .pj-zone.is-in .pj-trail {
+      animation: pj-trail 0.9s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--pj-base, 0s) + var(--d, 0s)) both;
+    }
+    .pj-zone.is-in .pj-line-in {
+      animation: pj-line 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both;
+    }
+    .pj-zone.is-in .pj-sheen {
+      animation: pj-sheen 1.6s cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0s) both;
+    }
+    .pj-zone.is-in .pj-grow-l,
+    .pj-zone.is-in .pj-grow-r {
+      animation: pj-grow 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s) both;
+    }
+    .pj-zone.is-in .pj-spin-in {
+      animation: pj-spin-in 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) both;
     }
 
     /* Ambient motion — only while the section is on screen. */
@@ -473,6 +559,23 @@ const GlobalStyles = () => (
       from { border-color: transparent; background-color: transparent; }
     }
 
+    @keyframes pj-scale-in {
+      from { opacity: 0; transform: translateY(14px) scale(0.94); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes pj-line { from { transform: translateY(105%); } }
+    @keyframes pj-sheen { from { background-position: 100% 0; } }
+    @keyframes pj-grow { from { transform: scaleX(0); } }
+    @keyframes pj-spin-in { from { opacity: 0; transform: scale(0.4) rotate(-120deg); } }
+
+    /* A short bright segment runs along a finished arrow: information moving to the next step. */
+    @keyframes pj-trail {
+      0% { stroke-dashoffset: 0.16; opacity: 0; }
+      12%, 85% { opacity: 1; }
+      100% { stroke-dashoffset: -1; opacity: 0; }
+    }
+
     @keyframes pj-pop {
       from { opacity: 0; transform: scale(0.7); }
       to { opacity: 1; transform: none; }
@@ -496,6 +599,100 @@ const GlobalStyles = () => (
     @keyframes pj-ping {
       0% { opacity: 0.6; transform: scale(1); }
       80%, 100% { opacity: 0; transform: scale(2.6); }
+    }
+
+    /* Final CTA — open layout over a lavender backdrop. The monitor photo is screen-blended onto a
+       white-to-lavender gradient, so its dark surroundings turn lavender while the screen stays bright;
+       the art runs down behind the (translucent) footer and fades out. */
+    .cta-section { --cta-bleed: 140px; }
+    .cta-art {
+      position: absolute;
+      inset: 0 0 calc(-1 * var(--cta-bleed)) 0;
+      overflow: hidden;
+      isolation: isolate;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+    }
+    .cta-base {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, #FBFAFF 0%, #F7F6FF 38%, #E6E3FC 58%, #CFCBF5 78%, #BBB6EF 100%);
+    }
+    .cta-monitor {
+      position: absolute;
+      left: 8%;
+      top: 52%;
+      width: 125%;
+      aspect-ratio: 4 / 3;
+      background: url('/assets/inboxta-monitor.webp') center / cover no-repeat;
+      mix-blend-mode: screen;
+      opacity: 0.95;
+      /* Feather the photo's edges so no seam shows against the gradient. */
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%), linear-gradient(to bottom, #000 80%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to right, transparent 0%, #000 22%), linear-gradient(to bottom, #000 80%, transparent 100%);
+      mask-composite: intersect;
+    }
+    .cta-veil {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 85% 48% at 50% 30%, rgba(251, 250, 255, 0.9) 0%, rgba(251, 250, 255, 0.55) 55%, transparent 85%);
+    }
+    .cta-ring {
+      position: absolute;
+      width: 34rem;
+      height: 34rem;
+      left: -20rem;
+      top: -22rem;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 70% 70%, rgba(129, 120, 247, 0.1), rgba(129, 120, 247, 0.03) 70%);
+    }
+    .cta-ring::after {
+      content: '';
+      position: absolute;
+      inset: 9%;
+      border-radius: inherit;
+      border: 1.5px solid rgba(129, 120, 247, 0.28);
+    }
+    .cta-section {
+      --cta-ink: #1E1B4B;
+      --cta-body: #2E3150;
+      --cta-chip: #4338CA;
+    }
+    .cta-chip { background-color: rgba(129, 120, 247, 0.16); color: var(--cta-chip); }
+    .cta-button {
+      background-image: linear-gradient(180deg, #5F57F2 0%, #4B42E0 100%);
+      box-shadow: 0 16px 32px -12px rgba(75, 66, 224, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .cta-button:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 20px 38px -12px rgba(75, 66, 224, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+    .cta-footer-glass { position: relative; background-color: rgba(255, 255, 255, 0.7) !important; }
+
+    [data-theme="dark"] .cta-section { --cta-ink: var(--text-primary); --cta-body: #C3C8D8; --cta-chip: #B5A9F2; }
+    [data-theme="dark"] .cta-base { background: linear-gradient(100deg, #111522 0%, #131829 40%, #1C1E3C 62%, #26264F 82%, #2E2C5C 100%); }
+    [data-theme="dark"] .cta-monitor { opacity: 0.32; }
+    [data-theme="dark"] .cta-veil { background: radial-gradient(ellipse 85% 48% at 50% 30%, rgba(17, 21, 34, 0.88) 0%, rgba(17, 21, 34, 0.5) 55%, transparent 85%); }
+    [data-theme="dark"] .cta-ring { background: radial-gradient(circle at 70% 70%, rgba(150, 147, 240, 0.1), rgba(150, 147, 240, 0.02) 70%); }
+    [data-theme="dark"] .cta-ring::after { border-color: rgba(150, 147, 240, 0.25); }
+    [data-theme="dark"] .cta-chip { background-color: rgba(150, 147, 240, 0.16); }
+    [data-theme="dark"] .cta-footer-glass { background-color: rgba(27, 34, 50, 0.78) !important; }
+
+    /* Tablet+: the monitor moves to the right-hand side, as in the reference composition. */
+    @media (min-width: 768px) {
+      .cta-section { --cta-bleed: 200px; }
+      .cta-monitor { left: 50%; top: -4%; width: 78%; }
+      .cta-veil { background: radial-gradient(ellipse 52% 60% at 42% 42%, rgba(251, 250, 255, 0.92) 0%, rgba(251, 250, 255, 0.5) 60%, transparent 90%); }
+      [data-theme="dark"] .cta-veil { background: radial-gradient(ellipse 52% 60% at 42% 42%, rgba(17, 21, 34, 0.9) 0%, rgba(17, 21, 34, 0.45) 60%, transparent 90%); }
+    }
+    @media (min-width: 1024px) {
+      .cta-section { --cta-bleed: 260px; }
+      .cta-monitor { left: 54%; top: -8%; width: 56%; }
+      .cta-veil { background: radial-gradient(ellipse 40% 58% at 46% 44%, rgba(251, 250, 255, 0.88) 0%, rgba(251, 250, 255, 0.35) 60%, transparent 90%); }
+      [data-theme="dark"] .cta-veil { background: radial-gradient(ellipse 42% 62% at 46% 44%, rgba(17, 21, 34, 0.9) 0%, rgba(17, 21, 34, 0.4) 60%, transparent 92%); }
+    }
+    @media (min-width: 1536px) {
+      .cta-monitor { width: 52%; left: 58%; }
     }
 
     /* How It Works — minimal navigation + open presentation area */
@@ -565,7 +762,16 @@ const GlobalStyles = () => (
     }
 
     .hiw-progress-fill {
-      transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      width: var(--hiw-ph);
+      height: 100%;
+      transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1), height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (min-width: 768px) {
+      .hiw-progress-fill {
+        width: 100%;
+        height: var(--hiw-pv);
+      }
     }
 
     /* How It Works — stacked 3D cards. --d is a card's depth (0 = foreground). */
@@ -842,10 +1048,24 @@ const GlobalStyles = () => (
       .pj-hl,
       .pj-pop,
       .pj-draw,
+      .pj-trail,
+      .pj-line-in,
+      .pj-sheen,
+      .pj-grow-l,
+      .pj-grow-r,
+      .pj-spin-in,
       .pj-float,
       .pj-twinkle,
       .pj-ping {
         animation: none !important;
+      }
+      .pj-lift,
+      .pj-lift .pj-window,
+      .pj-popup {
+        transition: none !important;
+      }
+      .pj-stage[data-active] .pj-lift {
+        transform: none;
       }
       .hiw-reveal {
         opacity: 1;
@@ -1467,19 +1687,33 @@ const PjTaskVisual = () => (
   </div>
 );
 
-/** Thin curved arrow joining two demonstrations (horizontal on desktop, vertical on smaller screens). */
-const PjConnector = ({ direction, d = 0 }: { direction: 'right' | 'down'; d?: number }) =>
-  direction === 'right' ? (
-    <svg className="pj-connector-h" viewBox="0 0 72 28" fill="none" aria-hidden="true">
-      <path className="pj-draw" style={pjDelay(d)} pathLength={1} d="M3 18 C 22 4, 46 4, 64 15" stroke="var(--accent-soft)" strokeWidth="1.5" strokeLinecap="round" />
-      <path className="pj-pop" style={pjDelay(d + 0.45)} d="M58 9 L65 15.5 L57 19" stroke="var(--accent-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  ) : (
-    <svg className="pj-connector-v" viewBox="0 0 28 48" fill="none" aria-hidden="true">
-      <path className="pj-draw" style={pjDelay(d)} pathLength={1} d="M14 3 C 4 16, 24 28, 14 42" stroke="var(--accent-soft)" strokeWidth="1.5" strokeLinecap="round" />
-      <path className="pj-pop" style={pjDelay(d + 0.45)} d="M9 37 L14 43 L19 37" stroke="var(--accent-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+const PJ_CONNECTOR_PATHS = {
+  right: { viewBox: '0 0 72 28', line: 'M3 18 C 22 4, 46 4, 64 15', head: 'M58 9 L65 15.5 L57 19' },
+  down: { viewBox: '0 0 28 48', line: 'M14 3 C 4 16, 24 28, 14 42', head: 'M9 37 L14 43 L19 37' },
+};
+
+/**
+ * Thin curved arrow joining two demonstrations (horizontal on desktop, vertical on smaller
+ * screens). The line draws itself, the arrowhead lands, then a short highlight runs along it.
+ * `absolute` times it from the row's reveal rather than its own column's stagger, so the
+ * desktop arrows draw strictly one after the other.
+ */
+const PjConnector = ({ direction, d = 0, absolute = false }: { direction: 'right' | 'down'; d?: number; absolute?: boolean }) => {
+  const { viewBox, line, head } = PJ_CONNECTOR_PATHS[direction];
+  return (
+    <svg
+      className={direction === 'right' ? 'pj-connector-h' : 'pj-connector-v'}
+      style={absolute ? ({ '--pj-base': '0s' } as React.CSSProperties) : undefined}
+      viewBox={viewBox}
+      fill="none"
+      aria-hidden="true"
+    >
+      <path className="pj-draw" style={pjDelay(d)} pathLength={1} d={line} stroke="var(--accent-soft)" strokeWidth="1.5" strokeLinecap="round" />
+      <path className="pj-trail" style={pjDelay(d + 0.9)} pathLength={1} d={line} stroke="var(--accent-primary)" strokeWidth="2" strokeLinecap="round" />
+      <path className="pj-pop" style={pjDelay(d + 0.85)} d={head} stroke="var(--accent-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
+};
 
 const PROBLEM_STAGES = [
   {
@@ -1487,20 +1721,42 @@ const PROBLEM_STAGES = [
     title: 'Important Emails Get Lost',
     desc: 'Important messages get buried under newsletters, notifications, and everyday emails.',
     Visual: PjInboxVisual,
+    popup: { icon: FileCheck2, tone: 'pj-tag-important', title: 'Important email buried', detail: 'Q4 budget sign-off · 1 of 128 messages' },
   },
   {
     num: '02',
     title: 'Replies Get Forgotten',
     desc: 'You wait for responses, forget to follow up, and lose track of conversations that need attention.',
     Visual: PjFollowUpVisual,
+    popup: { icon: Clock, tone: 'pj-tag-followup', title: 'No reply for 3 days', detail: 'Re: Project Update · John Developer' },
   },
   {
     num: '03',
     title: 'Tasks Hide Inside Emails',
     desc: 'Deadlines, requests, and commitments stay buried in email conversations instead of becoming actionable work.',
     Visual: PjTaskVisual,
+    popup: { icon: ListChecks, tone: 'pj-tag-accent', title: 'Request hidden in a thread', detail: 'Revised proposal · due Friday' },
   },
 ];
+
+/** Floating detail card revealed above a problem's preview while that problem is hovered / tapped. */
+const PjPopup = ({ icon: Icon, tone, title, detail }: (typeof PROBLEM_STAGES)[number]['popup']) => (
+  <div className="pj-popup rounded-xl border px-3 py-2" style={{ backgroundColor: 'var(--surface-primary)', borderColor: 'var(--border-subtle)' }}>
+    <div className="flex items-center gap-2.5">
+      <span className={`${tone} flex h-7 w-7 shrink-0 items-center justify-center rounded-lg`}>
+        <Icon className="h-3.5 w-3.5" />
+      </span>
+      <span className="min-w-0 text-left">
+        <span className="block truncate text-[11px] font-bold" style={{ color: 'var(--text-primary)' }}>
+          {title}
+        </span>
+        <span className="block truncate text-[10px]" style={{ color: 'var(--text-secondary)' }}>
+          {detail}
+        </span>
+      </span>
+    </div>
+  </div>
+);
 
 const PROBLEM_BENEFITS = [
   { icon: Search, text: 'Find Important Conversations Faster' },
@@ -1509,44 +1765,74 @@ const PROBLEM_BENEFITS = [
 ];
 
 const ProblemSection = () => {
-  const [isRevealed, setIsRevealed] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
+  // The one problem whose preview is lifted with its popup (hover on mouse, tap on touch).
+  const [activeStage, setActiveStage] = useState<number | null>(null);
+  const pointerTypeRef = useRef('mouse');
 
   useEffect(() => {
+    if (activeStage === null) return;
+    // Touch: tapping anywhere outside the open problem closes it; Escape closes it for everyone.
+    const onPointerDown = (event: PointerEvent) => {
+      const stage = (event.target as Element | null)?.closest?.('[data-pj-stage]');
+      if (!stage || Number(stage.getAttribute('data-pj-stage')) !== activeStage) setActiveStage(null);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setActiveStage(null);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activeStage]);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const zones = Array.from(section.querySelectorAll<HTMLElement>('[data-pj-reveal]'));
+
     if (
       typeof IntersectionObserver === 'undefined' ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
       // Reduced motion: everything is shown in its final state, without entrance or ambient motion.
-      setIsRevealed(true);
+      zones.forEach((zone) => zone.classList.add('is-in'));
       return;
     }
 
-    const section = sectionRef.current;
-    if (!section) return;
-
-    // Entrance plays once; the gentle ambient motion only runs while the section is on screen.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.some((entry) => entry.isIntersecting);
-        if (visible) setIsRevealed(true);
-        setIsPlaying(visible);
+    // Each zone animates once, as it scrolls into view, and is then left alone (no replays).
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-in');
+          observer.unobserve(entry.target);
+        });
       },
-      { threshold: 0.15 }
+      { threshold: 0.2, rootMargin: '0px 0px -8% 0px' }
     );
+    zones.forEach((zone) => revealObserver.observe(zone));
 
-    observer.observe(section);
-    return () => observer.disconnect();
+    // The gentle ambient motion only runs while the section is on screen.
+    const ambientObserver = new IntersectionObserver((entries) => {
+      setIsPlaying(entries.some((entry) => entry.isIntersecting));
+    });
+    ambientObserver.observe(section);
+
+    return () => {
+      revealObserver.disconnect();
+      ambientObserver.disconnect();
+    };
   }, []);
 
   return (
     <section
       id="product"
       ref={sectionRef}
-      className={`pj relative isolate overflow-hidden border-b py-14 lg:py-20 ${isRevealed ? 'is-revealed' : ''} ${
-        isPlaying ? 'is-playing' : ''
-      }`}
+      className={`pj relative isolate overflow-hidden border-b py-14 lg:py-20 ${isPlaying ? 'is-playing' : ''}`}
       style={{ borderColor: 'var(--border-subtle)' }}
     >
       {/* Decorative background: soft corner shapes and a dot pattern. */}
@@ -1557,9 +1843,9 @@ const ProblemSection = () => {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="pj-zone mx-auto max-w-3xl text-center" data-pj-reveal>
           <span
-            className="text-xs font-mono-code font-semibold uppercase tracking-widest"
+            className="pj-in inline-block text-xs font-mono-code font-semibold uppercase tracking-widest"
             style={{ color: 'var(--accent-primary)' }}
           >
             THE PROBLEM WITH EMAIL
@@ -1568,14 +1854,18 @@ const ProblemSection = () => {
             className="font-display mt-3 text-balance text-2xl font-extrabold leading-tight sm:text-3xl lg:text-[2.5rem] lg:leading-[1.15]"
             style={{ color: 'var(--text-primary)' }}
           >
-            <span className="block">Your inbox creates work.</span>
-            <span className="block">
-              InBoxta helps you <span style={{ color: 'var(--accent-primary)' }}>stay on top</span> of it.
+            <span className="pj-mask">
+              <span className="pj-line-in" style={pjDelay(0.12)}>Your inbox creates work.</span>
+            </span>
+            <span className="pj-mask">
+              <span className="pj-line-in" style={pjDelay(0.26)}>
+                InBoxta helps you <span className="pj-sheen" style={pjDelay(0.75)}>stay on top</span> of it.
+              </span>
             </span>
           </h2>
           <p
-            className="mx-auto mt-4 max-w-2xl text-balance text-sm leading-relaxed sm:text-base"
-            style={{ color: 'var(--text-secondary)' }}
+            className="pj-in mx-auto mt-4 max-w-2xl text-balance text-sm leading-relaxed sm:text-base"
+            style={{ ...pjDelay(0.5), color: 'var(--text-secondary)' }}
           >
             Important emails, pending replies, and hidden tasks shouldn't get lost in your inbox.
           </p>
@@ -1588,8 +1878,26 @@ const ProblemSection = () => {
             return (
               <li
                 key={stage.num}
-                className="pj-stage"
-                style={{ '--pj-base': `${index * 0.3}s` } as React.CSSProperties}
+                className="pj-stage pj-zone"
+                // An attribute, not a class: the reveal observer owns this element's class list.
+                data-active={activeStage === index ? '' : undefined}
+                data-pj-reveal
+                data-pj-stage={index}
+                style={{ '--pj-base': `${index * 0.15}s` } as React.CSSProperties}
+                onPointerEnter={(event) => {
+                  pointerTypeRef.current = event.pointerType;
+                  if (event.pointerType !== 'touch') setActiveStage(index);
+                }}
+                onPointerLeave={(event) => {
+                  if (event.pointerType !== 'touch') setActiveStage((current) => (current === index ? null : current));
+                }}
+                onPointerDown={(event) => {
+                  pointerTypeRef.current = event.pointerType;
+                }}
+                onClick={() => {
+                  // Mouse already opened it on hover; a tap toggles it.
+                  if (pointerTypeRef.current === 'touch') setActiveStage((current) => (current === index ? null : index));
+                }}
               >
                 <div className="pj-text pj-in">
                   <span
@@ -1614,14 +1922,17 @@ const ProblemSection = () => {
                   <Sparkles className="pj-twinkle pj-twinkle-a h-3.5 w-3.5" />
                   <Sparkles className="pj-twinkle pj-twinkle-b h-2.5 w-2.5" />
                   <div className="pj-float w-full">
-                    <Visual />
+                    <div className="pj-lift">
+                      <PjPopup {...stage.popup} />
+                      <Visual />
+                    </div>
                   </div>
-                  {!isLast && <PjConnector direction="right" d={0.9} />}
+                  {!isLast && <PjConnector direction="right" d={1.1 + index * 1.15} absolute />}
                 </div>
 
                 {!isLast && (
                   <div className="pj-vconnector" aria-hidden="true">
-                    <PjConnector direction="down" d={0.6} />
+                    <PjConnector direction="down" d={0.9} />
                   </div>
                 )}
               </li>
@@ -1629,31 +1940,31 @@ const ProblemSection = () => {
           })}
         </ol>
 
-        <div className="mx-auto mt-12 max-w-4xl lg:mt-16">
+        <div className="pj-zone mx-auto mt-12 max-w-4xl lg:mt-16" data-pj-reveal>
           <div className="flex items-center gap-4" aria-hidden="true">
-            <span className="h-px flex-1" style={{ backgroundImage: 'linear-gradient(90deg, transparent, var(--accent-soft))' }} />
+            <span className="pj-grow-l h-px flex-1" style={{ backgroundImage: 'linear-gradient(90deg, transparent, var(--accent-soft))' }} />
             <span
-              className="flex h-8 w-8 items-center justify-center rounded-full"
-              style={{ backgroundColor: 'var(--accent-tint)', color: 'var(--accent-primary)' }}
+              className="pj-spin-in flex h-8 w-8 items-center justify-center rounded-full"
+              style={{ ...pjDelay(0.3), backgroundColor: 'var(--accent-tint)', color: 'var(--accent-primary)' }}
             >
               <Sparkles className="h-4 w-4" />
             </span>
-            <span className="h-px flex-1" style={{ backgroundImage: 'linear-gradient(90deg, var(--accent-soft), transparent)' }} />
+            <span className="pj-grow-r h-px flex-1" style={{ backgroundImage: 'linear-gradient(90deg, var(--accent-soft), transparent)' }} />
           </div>
 
           <h3
-            className="font-display mt-5 text-balance text-center text-lg font-bold sm:text-xl"
-            style={{ color: 'var(--text-primary)' }}
+            className="pj-in font-display mt-5 text-balance text-center text-lg font-bold sm:text-xl"
+            style={{ ...pjDelay(0.45), color: 'var(--text-primary)' }}
           >
             A more organized way to manage email work
           </h3>
 
           <ul className="pj-benefits mt-6">
-            {PROBLEM_BENEFITS.map(({ icon: Icon, text }) => (
-              <li key={text} className="pj-benefit">
+            {PROBLEM_BENEFITS.map(({ icon: Icon, text }, i) => (
+              <li key={text} className="pj-benefit pj-in" style={pjDelay(0.65 + i * 0.14)}>
                 <span
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
-                  style={{ backgroundColor: 'var(--accent-tint-strong)', color: 'var(--accent-primary)' }}
+                  className="pj-pop flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+                  style={{ ...pjDelay(0.75 + i * 0.14), backgroundColor: 'var(--accent-tint-strong)', color: 'var(--accent-primary)' }}
                 >
                   <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                 </span>
@@ -1664,7 +1975,7 @@ const ProblemSection = () => {
             ))}
           </ul>
 
-          <p className="mt-8 text-center text-xs" style={{ color: 'var(--text-secondary)' }}>
+          <p className="pj-in mt-8 text-center text-xs" style={{ ...pjDelay(1.1), color: 'var(--text-secondary)' }}>
             Interface previews are illustrative examples of the intended experience.
           </p>
         </div>
@@ -2412,20 +2723,108 @@ const HowItWorks = () => {
           observer.disconnect();
         }
       },
-      { threshold: 0.15 }
+      // Viewport-based so the taller scroll-driven section reveals at the same point as before.
+      { threshold: 0, rootMargin: '0px 0px -20% 0px' }
     );
 
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
 
-  const selectStep = (index: number, moveFocus = false) => {
-    const count = WORKFLOW_STEPS.length;
-    const next = (index + count) % count;
+  // Scroll-driven steps: the grid stays sticky while the track scrolls past, and each
+  // quarter of the extra scroll distance activates one step. Only used when the sticky
+  // content fits in the viewport; otherwise the section keeps its click-only layout.
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const stickyRef = useRef<HTMLDivElement | null>(null);
+  const [scrollLayout, setScrollLayout] = useState({ fits: false, top: 0, span: 0 });
+  const scrollLayoutRef = useRef(scrollLayout);
+  scrollLayoutRef.current = scrollLayout;
+  const lockRef = useRef<{ step: number; until: number } | null>(null);
+
+  const activateStep = (next: number) => {
     setStack((current) =>
       current.active === next ? current : { active: next, prev: current.active, flips: current.flips + 1 }
     );
-    if (moveFocus) tabRefs.current[next]?.focus();
+  };
+
+  const stepFromScroll = () => {
+    const track = trackRef.current;
+    const { fits, top, span } = scrollLayoutRef.current;
+    if (!track || !fits || !span) return null;
+    const scrolled = top - track.getBoundingClientRect().top;
+    return Math.min(WORKFLOW_STEPS.length - 1, Math.max(0, Math.floor(scrolled / span)));
+  };
+
+  useEffect(() => {
+    const sticky = stickyRef.current;
+    if (!sticky) return;
+
+    const measure = () => {
+      const nav = document.querySelector('header')?.getBoundingClientRect().height ?? 64;
+      const vh = window.innerHeight;
+      const height = sticky.offsetHeight;
+      const fits = height + nav + 24 <= vh;
+      const top = fits ? Math.round(nav + Math.max(12, (vh - nav - height) / 2)) : 0;
+      const span = fits ? Math.round(vh * 0.55) : 0;
+      setScrollLayout((prev) =>
+        prev.fits === fits && prev.top === top && prev.span === span ? prev : { fits, top, span }
+      );
+    };
+
+    measure();
+    window.addEventListener('resize', measure);
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
+    observer?.observe(sticky);
+    return () => {
+      window.removeEventListener('resize', measure);
+      observer?.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!scrollLayout.fits) return;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const step = stepFromScroll();
+      if (step === null) return;
+      const lock = lockRef.current;
+      if (lock) {
+        // A click-initiated scroll is in flight: ignore the steps it passes through.
+        if (step !== lock.step && performance.now() < lock.until) return;
+        lockRef.current = null;
+      }
+      activateStep(step);
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [scrollLayout]);
+
+  const selectStep = (index: number, moveFocus = false) => {
+    const count = WORKFLOW_STEPS.length;
+    const next = (index + count) % count;
+    activateStep(next);
+    if (moveFocus) tabRefs.current[next]?.focus({ preventScroll: true });
+
+    const track = trackRef.current;
+    const { fits, top, span } = scrollLayoutRef.current;
+    if (!track || !fits) return;
+    const trackTop = track.getBoundingClientRect().top + window.scrollY;
+    const target = Math.round(trackTop - top + (next + 0.25) * span);
+    if (Math.abs(target - window.scrollY) < 2) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    lockRef.current = { step: next, until: performance.now() + 1400 };
+    window.scrollTo({ top: target, behavior: (reduce ? 'instant' : 'smooth') as ScrollBehavior });
   };
 
   const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -2446,6 +2845,9 @@ const HowItWorks = () => {
 
   // Fill reaches the centre of the active step's marker.
   const progress = `${((activeStep + 0.5) / WORKFLOW_STEPS.length) * 100}%`;
+  // Horizontal (mobile) rail runs between the first and last markers.
+  const progressX = `${(activeStep / (WORKFLOW_STEPS.length - 1)) * 100}%`;
+  const { fits: scrollDriven, top: stickyTop, span: stepSpan } = scrollLayout;
 
   return (
     <section
@@ -2479,22 +2881,37 @@ const HowItWorks = () => {
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-8 md:mt-12 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] md:gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.6fr)] lg:gap-14">
+        <div ref={trackRef} className="mt-8 md:mt-12">
+        <div
+          ref={stickyRef}
+          className="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] md:gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.6fr)] lg:gap-14"
+          style={scrollDriven ? { position: 'sticky', top: stickyTop } : undefined}
+        >
           {/* LEFT — minimal step navigation */}
-          <div className={`hiw-reveal hiw-reveal-delay-1 md:sticky md:top-28 md:self-start md:pt-2 ${isRevealed ? 'is-visible' : ''}`}>
+          <div
+            className={`hiw-reveal hiw-reveal-delay-1 md:self-start md:pt-2 ${scrollDriven ? '' : 'md:sticky md:top-28'} ${
+              isRevealed ? 'is-visible' : ''
+            }`}
+          >
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 left-[7px] top-0 w-px"
+                className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[15px] h-px md:bottom-0 md:left-[7px] md:right-auto md:top-0 md:h-auto md:w-px"
                 style={{ backgroundColor: 'var(--border-subtle)' }}
               >
                 <span
-                  className="hiw-progress-fill block w-full"
-                  style={{ height: progress, backgroundColor: 'var(--accent-primary)' }}
+                  className="hiw-progress-fill block"
+                  style={
+                    {
+                      '--hiw-pv': progress,
+                      '--hiw-ph': progressX,
+                      backgroundColor: 'var(--accent-primary)',
+                    } as React.CSSProperties
+                  }
                 />
               </div>
 
-              <div role="tablist" aria-orientation="vertical" aria-label="How InBoxta works" className="relative flex flex-col">
+              <div role="tablist" aria-orientation="vertical" aria-label="How InBoxta works" className="relative grid grid-cols-4 md:flex md:flex-col">
                 {WORKFLOW_STEPS.map((step, index) => {
                   const isActive = activeStep === index;
 
@@ -2512,7 +2929,8 @@ const HowItWorks = () => {
                       tabIndex={isActive ? 0 : -1}
                       onClick={() => selectStep(index)}
                       onKeyDown={(event) => handleTabKeyDown(event, index)}
-                      className={`hiw-step group flex items-center gap-5 rounded-lg py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-soft)] md:py-5 ${
+                      aria-label={`Step ${step.num}: ${step.title}`}
+                      className={`hiw-step group flex min-w-0 flex-col items-center gap-2 rounded-lg py-2 text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-soft)] md:flex-row md:gap-5 md:py-5 md:text-left ${
                         isActive ? 'is-active' : ''
                       }`}
                     >
@@ -2521,7 +2939,7 @@ const HowItWorks = () => {
                         <span className="hiw-step-num text-xs font-mono-code font-semibold tracking-wider">
                           {step.num}
                         </span>
-                        <span className="hiw-step-title font-display text-base font-semibold leading-snug lg:text-lg">
+                        <span className="hiw-step-title hidden font-display text-base font-semibold leading-snug md:inline lg:text-lg">
                           {step.title}
                         </span>
                       </span>
@@ -2556,6 +2974,11 @@ const HowItWorks = () => {
               })}
             </div>
           </div>
+        </div>
+        {/* Scroll distance the sticky grid travels through: one span per step, then it releases. */}
+        {scrollDriven && (
+          <div aria-hidden="true" style={{ height: Math.round(stepSpan * (WORKFLOW_STEPS.length - 0.4)) }} />
+        )}
         </div>
       </div>
     </section>
@@ -3936,57 +4359,46 @@ const PricingSection = ({ onOpenModal }) => {
 
 // --- FINAL CTA SECTION ---
 const FinalCTA = ({ onOpenModal }) => (
-  <section className="py-12 lg:py-16 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div
-        className="rounded-3xl border p-7 sm:p-10 text-center relative overflow-hidden"
-        style={{
-          backgroundColor: 'var(--surface-primary)',
-          borderColor: 'var(--border-subtle)',
-          boxShadow: 'var(--shadow-lg)',
-        }}
-      >
-        <div
-          className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono-code mb-4"
-          style={{
-            backgroundColor: 'var(--accent-tint)',
-            color: 'var(--accent-primary)',
-          }}
-        >
-          Pending Work Zero, not Inbox Zero
-        </div>
+  <section className="cta-section relative isolate overflow-x-clip py-16 sm:py-20 lg:py-24">
+    {/* Backdrop art (decorative): lavender gradient, screen-blended product monitor, a soft veil behind the copy. */}
+    <div aria-hidden="true" className="cta-art -z-10">
+      <div className="cta-base" />
+      <div className="cta-monitor" />
+      <div className="cta-veil" />
+      <span className="cta-ring" />
+    </div>
 
-        <h2
-          className="font-display font-extrabold text-balance text-2xl leading-tight sm:text-4xl tracking-tight max-w-2xl mx-auto"
-          style={{ color: 'var(--text-primary)' }}
-        >
-          Make every email move work forward.
-        </h2>
-
-        <p
-          className="mt-3 text-sm sm:text-base max-w-xl mx-auto"
-          style={{ color: 'var(--text-secondary)' }}
-        >
-          Connect your Gmail inbox in seconds, extract your real commitments, and stay in complete
-          control of every reply.
-        </p>
-
-        <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-          <button
-            type="button"
-            onClick={() => onOpenModal('signup')}
-            className="w-full sm:w-auto px-7 py-3 rounded-xl text-sm sm:text-base font-semibold text-white shadow-md hover:opacity-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
-            style={{ backgroundColor: 'var(--accent-primary)' }}
-          >
-            Start Free
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
-
-        <p className="mt-4 text-xs" style={{ color: 'var(--text-secondary)' }}>
-          Gmail supported today • Outlook coming soon • AI never sends without your approval
-        </p>
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="cta-chip inline-flex items-center rounded-full px-4 py-1.5 text-xs sm:text-sm font-mono-code font-semibold uppercase tracking-wide">
+        Pending Work Zero, not Inbox Zero
       </div>
+
+      <h2
+        className="font-display mt-5 font-extrabold text-balance text-3xl leading-[1.1] sm:text-5xl lg:text-[3.25rem] tracking-tight max-w-3xl lg:max-w-none mx-auto"
+        style={{ color: 'var(--cta-ink)' }}
+      >
+        Make every email move work forward.
+      </h2>
+
+      <p className="mt-5 text-base sm:text-lg lg:text-xl leading-relaxed max-w-2xl mx-auto text-balance" style={{ color: 'var(--cta-body)' }}>
+        Connect your Gmail inbox in seconds, extract your real commitments, and stay in complete
+        control of every reply.
+      </p>
+
+      <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <button
+          type="button"
+          onClick={() => onOpenModal('signup')}
+          className="cta-button w-full sm:w-auto px-9 py-3.5 sm:py-4 rounded-2xl text-base sm:text-lg font-semibold text-white flex items-center justify-center gap-2.5 cursor-pointer"
+        >
+          Start Free
+          <ArrowRight className="w-5 h-5" />
+        </button>
+      </div>
+
+      <p className="mt-6 text-xs sm:text-sm" style={{ color: 'var(--cta-body)' }}>
+        Gmail supported today • Outlook coming soon • AI never sends without your approval
+      </p>
     </div>
   </section>
 );
@@ -4012,7 +4424,7 @@ const Footer = ({ onOpenInfoModal }) => {
 
   return (
     <footer
-      className="border-t py-10"
+      className="cta-footer-glass border-t py-10"
       style={{
         backgroundColor: 'var(--surface-primary)',
         borderColor: 'var(--border-subtle)',
