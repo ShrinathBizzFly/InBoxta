@@ -1,0 +1,307 @@
+    /* Problem section — three connected problem demonstrations + benefits row (no cards) */
+    .pj-bg {
+      background-image: linear-gradient(180deg, var(--surface-primary) 0%, var(--bg-canvas) 55%, var(--accent-tint) 100%);
+    }
+
+    .pj-shape {
+      position: absolute;
+      border-radius: 9999px;
+    }
+
+    .pj-shape::after {
+      content: '';
+      position: absolute;
+      inset: 14%;
+      border-radius: inherit;
+      border: 1px solid var(--accent-tint-strong);
+    }
+
+    .pj-shape-tl {
+      width: 30rem;
+      height: 30rem;
+      left: -15rem;
+      top: -15rem;
+      background: radial-gradient(circle at 65% 65%, var(--accent-tint-strong), transparent 62%);
+    }
+
+    .pj-shape-br {
+      width: 36rem;
+      height: 36rem;
+      right: -18rem;
+      bottom: -18rem;
+      background: radial-gradient(circle at 35% 35%, var(--accent-tint-strong), transparent 62%);
+    }
+
+    .pj-dots {
+      position: absolute;
+      top: 2.5rem;
+      right: 2.5rem;
+      width: 9rem;
+      height: 6.5rem;
+      background-image: radial-gradient(var(--accent-soft) 1.2px, transparent 1.7px);
+      background-size: 14px 14px;
+      opacity: 0.55;
+      -webkit-mask-image: linear-gradient(225deg, #000 30%, transparent 85%);
+      mask-image: linear-gradient(225deg, #000 30%, transparent 85%);
+    }
+
+    .pj-list {
+      --pj-gap: 3rem;
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .pj-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      text-align: center;
+    }
+
+    .pj-text {
+      max-width: 26rem;
+    }
+
+    .pj-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      padding: 0.5rem 0;
+    }
+
+    .pj-float {
+      max-width: 19rem;
+    }
+
+    .pj-window {
+      box-shadow: 0 20px 44px -20px rgba(119, 117, 216, 0.38), 0 6px 16px -8px rgba(37, 42, 58, 0.1);
+    }
+
+    [data-theme="dark"] .pj-window {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pj-mark {
+      color: var(--accent-primary);
+      font-weight: 600;
+      background-color: var(--accent-tint-strong);
+      border-radius: 4px;
+      padding: 0 3px;
+    }
+
+    .pj-tag-important { background-color: rgba(249, 115, 22, 0.12); color: #EA580C; }
+    .pj-tag-followup { background-color: rgba(244, 63, 94, 0.1); color: #E11D48; }
+    [data-theme="dark"] .pj-tag-important { background-color: rgba(251, 146, 60, 0.16); color: #FDBA74; }
+    [data-theme="dark"] .pj-tag-followup { background-color: rgba(251, 113, 133, 0.16); color: #FDA4AF; }
+
+    .pj-twinkle {
+      position: absolute;
+      z-index: 1;
+      color: var(--accent-soft);
+      opacity: 0.7;
+    }
+
+    .pj-twinkle-a { top: -0.35rem; left: 8%; }
+    .pj-twinkle-b { bottom: 0.25rem; right: 6%; }
+
+    .pj-vconnector {
+      display: flex;
+      justify-content: center;
+      padding: 0.25rem 0 1rem;
+    }
+
+    .pj-connector-v { width: 28px; height: 48px; }
+    .pj-connector-h { display: none; }
+
+    .pj-benefits {
+      display: grid;
+      gap: 1rem;
+      list-style: none;
+      margin: 0 auto;
+      padding: 0;
+      max-width: 20rem;
+    }
+
+    .pj-benefit {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .pj-benefits {
+        max-width: none;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+      }
+      .pj-benefit {
+        flex-direction: column;
+        justify-content: flex-start;
+        text-align: center;
+        padding: 0 1.25rem;
+      }
+      .pj-benefit + .pj-benefit {
+        border-left: 1px solid var(--border-subtle);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .pj-benefit {
+        flex-direction: row;
+        justify-content: center;
+        text-align: left;
+      }
+    }
+
+    /* Tablet: each problem sits beside its demonstration, linked by vertical connectors. */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .pj-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+        grid-template-areas: "text visual" "conn conn";
+        column-gap: 3rem;
+        row-gap: 0.75rem;
+        align-items: center;
+        text-align: left;
+        width: 100%;
+        max-width: 46rem;
+        margin: 0 auto;
+      }
+      .pj-text { grid-area: text; max-width: none; }
+      .pj-visual { grid-area: visual; }
+      .pj-vconnector { grid-area: conn; }
+    }
+
+    /* Desktop: three columns joined by horizontal arrows. */
+    @media (min-width: 1024px) {
+      .pj-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: var(--pj-gap);
+        row-gap: 1.75rem;
+      }
+      .pj-stage {
+        display: grid;
+        grid-row: span 2;
+        grid-template-rows: subgrid;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: inherit;
+        justify-items: center;
+      }
+      .pj-visual {
+        align-self: center;
+      }
+      .pj-float {
+        max-width: 16.5rem;
+      }
+      .pj-vconnector {
+        display: none;
+      }
+      .pj-connector-h {
+        display: block;
+        position: absolute;
+        top: 50%;
+        right: calc(var(--pj-gap) / -2);
+        width: 3rem;
+        height: auto;
+        transform: translate(50%, -50%);
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .pj-float { max-width: 19rem; }
+      .pj-connector-h { width: 4.5rem; }
+    }
+
+    @media (max-width: 639px) {
+      .pj-dots { width: 6rem; height: 4.5rem; right: 1rem; top: 1.5rem; }
+    }
+
+    /* Entrance (plays once) — resting styles are the final state. */
+    .pj-pop { transform-box: fill-box; transform-origin: center; }
+    .pj-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .pj-ping { opacity: 0; }
+
+    .pj:not(.is-revealed) .pj-in,
+    .pj:not(.is-revealed) .pj-pop {
+      opacity: 0;
+    }
+
+    .pj:not(.is-revealed) .pj-draw {
+      stroke-dashoffset: 1;
+    }
+
+    .pj.is-revealed .pj-in {
+      animation: pj-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--pj-base, 0s) + var(--d, 0s)) both;
+    }
+
+    .pj.is-revealed .pj-hl {
+      animation:
+        pj-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--pj-base, 0s) + var(--d, 0s)) both,
+        pj-hl 0.7s ease calc(var(--pj-base, 0s) + 1s) both;
+    }
+
+    .pj.is-revealed .pj-pop {
+      animation: pj-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--pj-base, 0s) + var(--d, 0s)) both;
+    }
+
+    .pj.is-revealed .pj-draw {
+      animation: pj-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--pj-base, 0s) + var(--d, 0s)) both;
+    }
+
+    /* Ambient motion — only while the section is on screen. */
+    .pj.is-playing .pj-float {
+      animation: pj-float 7s ease-in-out infinite;
+      animation-delay: calc(var(--pj-base, 0s) * -6);
+    }
+
+    .pj.is-playing .pj-twinkle {
+      animation: pj-twinkle 3.2s ease-in-out infinite;
+    }
+
+    .pj.is-playing .pj-twinkle-b {
+      animation-delay: 1.6s;
+    }
+
+    .pj.is-playing .pj-ping {
+      animation: pj-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes pj-rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes pj-hl {
+      from { border-color: transparent; background-color: transparent; }
+    }
+
+    @keyframes pj-pop {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes pj-draw {
+      from { stroke-dashoffset: 1; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes pj-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pj-twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes pj-ping {
+      0% { opacity: 0.6; transform: scale(1); }
+      80%, 100% { opacity: 0; transform: scale(2.6); }
+    }
