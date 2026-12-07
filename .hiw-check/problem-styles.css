@@ -1,0 +1,351 @@
+    /* Problem section — three connected problem → solution stages (no cards) */
+    .pj-list {
+      --pj-gap: 2.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--pj-gap);
+      list-style: none;
+      margin-left: 0;
+      margin-right: 0;
+      padding: 0;
+    }
+
+    .pj-stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      column-gap: 1rem;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: calc(var(--pj-i, 0) * 0.12s);
+    }
+
+    .pj.is-revealed .pj-stage {
+      opacity: 1;
+      transform: none;
+    }
+
+    .pj-rail {
+      position: relative;
+    }
+
+    .pj-marker {
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 0 5px var(--accent-tint);
+    }
+
+    /* Connector: vertical timeline on small screens, horizontal flow on desktop. */
+    .pj-line {
+      position: absolute;
+      left: calc(1.25rem - 0.5px);
+      top: 3.25rem;
+      bottom: calc(-1 * var(--pj-gap) + 0.5rem);
+      width: 1px;
+      background-image: linear-gradient(180deg, var(--accent-soft) 55%, transparent 55%);
+      background-size: 1px 7px;
+    }
+
+    .pj-stage:last-child .pj-line {
+      display: none;
+    }
+
+    .pj-line-arrow {
+      position: absolute;
+      left: 50%;
+      bottom: -7px;
+      color: var(--accent-soft);
+      transform: translateX(-50%) rotate(90deg);
+    }
+
+    .pj-line-dot {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 5px;
+      height: 5px;
+      margin-left: -2.5px;
+      border-radius: 9999px;
+      background-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-tint-strong);
+      opacity: 0;
+    }
+
+    .pj-body {
+      display: grid;
+      grid-template-areas: "text" "visual" "sol";
+      row-gap: 1.25rem;
+      min-width: 0;
+    }
+
+    .pj-text { grid-area: text; padding-top: 0.45rem; }
+    .pj-visual { grid-area: visual; }
+    .pj-sol { grid-area: sol; }
+
+    .pj-sol {
+      position: relative;
+      padding-left: 1rem;
+    }
+
+    .pj-sol::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.15rem;
+      bottom: 0.15rem;
+      width: 2px;
+      border-radius: 2px;
+      background-image: linear-gradient(180deg, var(--accent-primary), var(--accent-soft) 70%, transparent);
+    }
+
+    /* Open illustration area: a soft, edgeless backdrop with a different texture per stage. */
+    .pj-visual {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 13.5rem;
+      padding: 0 0.25rem;
+    }
+
+    .pj-visual::before,
+    .pj-visual::after {
+      content: '';
+      position: absolute;
+      inset: -0.5rem -0.75rem;
+      z-index: -1;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 35%, transparent 100%);
+      mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 35%, transparent 100%);
+    }
+
+    .pj-visual::after {
+      background: radial-gradient(ellipse 60% 55% at 50% 50%, var(--accent-tint-strong), transparent 75%);
+    }
+
+    .pj-v1::before {
+      background-image: radial-gradient(var(--accent-soft) 1px, transparent 1.4px);
+      background-size: 14px 14px;
+      opacity: 0.55;
+    }
+
+    .pj-v2::before {
+      background-image: repeating-radial-gradient(circle at 50% 50%, transparent 0 21px, var(--accent-tint-strong) 21px 22px);
+    }
+
+    .pj-v3::before {
+      background-image: repeating-linear-gradient(135deg, var(--accent-tint-strong) 0 1px, transparent 1px 11px);
+    }
+
+    .pj-window {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pj-stage:hover .pj-window {
+      transform: translateY(-3px);
+    }
+
+    /* Resting styles are the final, "solved" state; reduced motion simply keeps them. */
+    .pj-row-important {
+      background-color: var(--accent-tint-strong);
+      box-shadow: inset 2px 0 0 var(--accent-primary);
+    }
+
+    .pj-row-dim {
+      opacity: 0.55;
+    }
+
+    .pj-mark {
+      color: var(--accent-primary);
+      font-weight: 600;
+      border-radius: 3px;
+      padding: 0 2px;
+      background-color: transparent;
+      background-image: linear-gradient(var(--accent-tint-strong), var(--accent-tint-strong));
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+    }
+
+    .pj-a-fill {
+      transform-origin: left center;
+    }
+
+    .pj-ring {
+      opacity: 0;
+    }
+
+    .pj.is-playing .pj-a {
+      animation-duration: 8s;
+      animation-iteration-count: infinite;
+      animation-fill-mode: both;
+      animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      animation-delay: var(--pj-delay, 0s);
+    }
+
+    .pj.is-playing .pj-a-hl { animation-name: pj-hl; }
+    .pj.is-playing .pj-a-dim { animation-name: pj-dim; }
+    .pj.is-playing .pj-a-pop { animation-name: pj-pop; }
+    .pj.is-playing .pj-a-pop-late { animation-name: pj-pop-late; }
+    .pj.is-playing .pj-a-fill { animation-name: pj-fill; }
+    .pj.is-playing .pj-a-bell { animation-name: pj-bell; }
+    .pj.is-playing .pj-a-mark { animation-name: pj-mark; }
+    .pj.is-playing .pj-a-mark-2 { animation-name: pj-mark-2; }
+    .pj.is-playing .pj-a-arrow { animation-name: pj-arrow; }
+    .pj.is-playing .pj-a-task { animation-name: pj-task; }
+
+    .pj.is-playing .pj-ring {
+      animation: pj-ring 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    .pj.is-playing .pj-line-dot {
+      animation: pj-travel-y 3.6s ease-in-out infinite;
+      animation-delay: calc(var(--pj-i, 0) * 1.2s);
+    }
+
+    @keyframes pj-hl {
+      0%, 14% { background-color: transparent; box-shadow: inset 0 0 0 transparent; }
+      24%, 86% { background-color: var(--accent-tint-strong); box-shadow: inset 2px 0 0 var(--accent-primary); }
+      96%, 100% { background-color: transparent; box-shadow: inset 0 0 0 transparent; }
+    }
+
+    @keyframes pj-dim {
+      0%, 14% { opacity: 1; }
+      24%, 86% { opacity: 0.55; }
+      96%, 100% { opacity: 1; }
+    }
+
+    @keyframes pj-pop {
+      0%, 24% { opacity: 0; transform: scale(0.8); }
+      32%, 86% { opacity: 1; transform: scale(1); }
+      96%, 100% { opacity: 0; transform: scale(0.8); }
+    }
+
+    @keyframes pj-pop-late {
+      0%, 52% { opacity: 0; transform: translateY(4px); }
+      60%, 88% { opacity: 1; transform: none; }
+      97%, 100% { opacity: 0; transform: translateY(4px); }
+    }
+
+    @keyframes pj-fill {
+      0%, 6% { transform: scaleX(0); }
+      50%, 88% { transform: scaleX(1); }
+      97%, 100% { transform: scaleX(0); }
+    }
+
+    @keyframes pj-bell {
+      0%, 60% { transform: rotate(0); }
+      63% { transform: rotate(14deg); }
+      66% { transform: rotate(-12deg); }
+      69% { transform: rotate(8deg); }
+      72%, 100% { transform: rotate(0); }
+    }
+
+    @keyframes pj-ring {
+      0% { opacity: 0.45; transform: scale(0.6); }
+      75%, 100% { opacity: 0; transform: scale(2.2); }
+    }
+
+    @keyframes pj-mark {
+      0%, 6% { background-size: 0% 100%; }
+      20%, 88% { background-size: 100% 100%; }
+      97%, 100% { background-size: 0% 100%; }
+    }
+
+    @keyframes pj-mark-2 {
+      0%, 16% { background-size: 0% 100%; }
+      30%, 88% { background-size: 100% 100%; }
+      97%, 100% { background-size: 0% 100%; }
+    }
+
+    @keyframes pj-arrow {
+      0%, 32% { opacity: 0; transform: translateY(-4px); }
+      40%, 88% { opacity: 1; transform: none; }
+      97%, 100% { opacity: 0; transform: translateY(-4px); }
+    }
+
+    @keyframes pj-task {
+      0%, 40% { opacity: 0; transform: translateY(-12px) scale(0.96); }
+      52%, 88% { opacity: 1; transform: none; }
+      97%, 100% { opacity: 0; transform: translateY(-12px) scale(0.96); }
+    }
+
+    @keyframes pj-travel-y {
+      0% { top: 0; opacity: 0; }
+      15%, 80% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+
+    @keyframes pj-travel-x {
+      0% { left: 0; opacity: 0; }
+      15%, 80% { opacity: 1; }
+      100% { left: 100%; opacity: 0; }
+    }
+
+    /* Tablet: keep the vertical timeline, put each illustration beside its text. */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .pj-body {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        grid-template-areas: "text visual" "sol visual";
+        column-gap: 2rem;
+        align-content: start;
+      }
+      .pj-visual {
+        align-self: center;
+      }
+    }
+
+    /* Desktop: three stages side by side, connected left to right. */
+    @media (min-width: 1024px) {
+      .pj-list {
+        --pj-gap: 2.5rem;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: var(--pj-gap);
+        row-gap: 1.25rem;
+      }
+      .pj-stage {
+        grid-template-columns: minmax(0, 1fr);
+        grid-row: span 4;
+        grid-template-rows: subgrid;
+        row-gap: inherit;
+      }
+      .pj-body {
+        display: contents;
+      }
+      .pj-text {
+        padding-top: 0;
+      }
+      .pj-rail {
+        display: flex;
+        align-items: center;
+        height: 2.5rem;
+      }
+      .pj-line {
+        top: 50%;
+        bottom: auto;
+        left: 3.5rem;
+        right: calc(-1 * var(--pj-gap) + 0.75rem);
+        width: auto;
+        height: 1px;
+        background-image: linear-gradient(90deg, var(--accent-soft) 55%, transparent 55%);
+        background-size: 7px 1px;
+      }
+      .pj-line-arrow {
+        left: auto;
+        right: -7px;
+        bottom: auto;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .pj-line-dot {
+        left: 0;
+        top: 50%;
+        margin-left: 0;
+        margin-top: -2.5px;
+      }
+      .pj.is-playing .pj-line-dot {
+        animation-name: pj-travel-x;
+      }
+    }
