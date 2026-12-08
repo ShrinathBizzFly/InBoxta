@@ -88,46 +88,58 @@ const HIW_CARD_KEYFRAMES = ['a', 'b']
 
 const GlobalStyles = () => (
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
 
+    /* Ink black, warm cream and one signature yellow.
+       --accent-fill is the yellow used for surfaces (buttons, badges, highlights) and always carries
+       --on-accent (ink) text; --accent-primary is the accent for text and icons, which on cream is a
+       deep gold so it stays readable, and on black is the yellow itself. */
     :root, [data-theme="light"] {
-      --bg-canvas: #F7F8FC;
+      --bg-canvas: #FAF8F2;
       --surface-primary: #FFFFFF;
-      --surface-secondary: #F0F2F8;
-      --accent-primary: #7775D8;
-      --accent-primary-hover: #6563C7;
-      --accent-secondary: #83A9D9;
-      --accent-soft: #A9A1E8;
-      --text-primary: #252A3A;
-      --text-secondary: #85899A;
-      --border-subtle: #E7E9F1;
-      --shadow-sm: 0 2px 8px -2px rgba(37, 42, 58, 0.05), 0 1px 3px -1px rgba(37, 42, 58, 0.03);
-      --shadow-md: 0 12px 28px -6px rgba(37, 42, 58, 0.08), 0 4px 12px -2px rgba(37, 42, 58, 0.04);
-      --shadow-lg: 0 24px 48px -12px rgba(37, 42, 58, 0.12), 0 8px 20px -4px rgba(119, 117, 216, 0.08);
-      --nav-bg: rgba(247, 248, 252, 0.85);
-      --accent-tint: rgba(119, 117, 216, 0.09);
-      --accent-tint-strong: rgba(119, 117, 216, 0.16);
-      --grid-line: rgba(37, 42, 58, 0.04);
+      --surface-secondary: #F5F1E6;
+      --accent-primary: #8A6500;
+      --accent-primary-hover: #6B4E00;
+      --accent-secondary: #F5B800;
+      --accent-soft: #EFCB4F;
+      --accent-fill: #FFD21F;
+      --accent-fill-hover: #F5C400;
+      --on-accent: #0A0A0A;
+      --text-primary: #0B0B0A;
+      --text-secondary: #5C584E;
+      --border-subtle: #EAE4D3;
+      --shadow-sm: 0 2px 8px -2px rgba(28, 24, 12, 0.06), 0 1px 3px -1px rgba(28, 24, 12, 0.04);
+      --shadow-md: 0 12px 28px -6px rgba(28, 24, 12, 0.1), 0 4px 12px -2px rgba(28, 24, 12, 0.05);
+      --shadow-lg: 0 24px 48px -12px rgba(28, 24, 12, 0.14), 0 8px 20px -4px rgba(245, 184, 0, 0.12);
+      --nav-bg: rgba(10, 10, 10, 0.95);
+      --accent-tint: rgba(255, 210, 31, 0.14);
+      --accent-tint-strong: rgba(255, 200, 0, 0.24);
+      --accent-glow: rgba(255, 200, 0, 0.42);
+      --grid-line: rgba(28, 24, 12, 0.045);
     }
 
     [data-theme="dark"] {
-      --bg-canvas: #111522;
-      --surface-primary: #1B2232;
-      --surface-secondary: #222B3E;
-      --accent-primary: #9693F0;
-      --accent-primary-hover: #A6A3F5;
-      --accent-secondary: #83A9D9;
-      --accent-soft: #B5A9F2;
-      --text-primary: #E8EAF3;
-      --text-secondary: #A0A7BA;
-      --border-subtle: #30394B;
-      --shadow-sm: 0 2px 8px -2px rgba(0, 0, 0, 0.25), 0 1px 3px -1px rgba(0, 0, 0, 0.2);
-      --shadow-md: 0 14px 32px -6px rgba(0, 0, 0, 0.35), 0 4px 12px -2px rgba(0, 0, 0, 0.25);
-      --shadow-lg: 0 28px 56px -12px rgba(0, 0, 0, 0.5), 0 8px 24px -4px rgba(150, 147, 240, 0.12);
-      --nav-bg: rgba(17, 21, 34, 0.85);
-      --accent-tint: rgba(150, 147, 240, 0.12);
-      --accent-tint-strong: rgba(150, 147, 240, 0.2);
-      --grid-line: rgba(232, 234, 243, 0.035);
+      --bg-canvas: #0A0A0A;
+      --surface-primary: #141414;
+      --surface-secondary: #1C1C1B;
+      --accent-primary: #FFD21F;
+      --accent-primary-hover: #FFE066;
+      --accent-secondary: #FFE680;
+      --accent-soft: #C9A227;
+      --accent-fill: #FFD21F;
+      --accent-fill-hover: #FFDF4D;
+      --on-accent: #0A0A0A;
+      --text-primary: #F7F5EE;
+      --text-secondary: #A9A496;
+      --border-subtle: #2B2A26;
+      --shadow-sm: 0 2px 8px -2px rgba(0, 0, 0, 0.3), 0 1px 3px -1px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 14px 32px -6px rgba(0, 0, 0, 0.45), 0 4px 12px -2px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 28px 56px -12px rgba(0, 0, 0, 0.6), 0 8px 24px -4px rgba(255, 210, 31, 0.08);
+      --nav-bg: rgba(10, 10, 10, 0.95);
+      --accent-tint: rgba(255, 210, 31, 0.1);
+      --accent-tint-strong: rgba(255, 210, 31, 0.18);
+      --accent-glow: rgba(255, 210, 31, 0.5);
+      --grid-line: rgba(255, 248, 220, 0.04);
     }
 
     html {
@@ -149,6 +161,122 @@ const GlobalStyles = () => (
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       letter-spacing: -0.025em;
     }
+
+    /* Headlines (h1/h2) use a high-contrast serif, like an editorial SaaS brand. */
+    h1.font-display,
+    h2.font-display {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      font-feature-settings: 'lnum' 1, 'kern' 1;
+    }
+    h1.font-display { font-weight: 700; letter-spacing: -0.02em; }
+    h2.font-display { line-height: 1.22; }
+
+    ::selection { background-color: var(--accent-fill); color: var(--on-accent); }
+
+    /* Signature highlight: a yellow marker sweeps behind a key word as it scrolls into view. */
+    .hl-mark {
+      color: var(--on-accent);
+      background-image: linear-gradient(var(--accent-fill), var(--accent-fill));
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      background-position: 0 0;
+      border-radius: 0.18em;
+      padding: 0 0.16em;
+      margin: 0 -0.04em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    @supports (animation-timeline: view()) {
+      .hl-mark {
+        animation: hl-sweep linear both;
+        animation-timeline: view();
+        animation-range: entry 60% cover 42%;
+      }
+    }
+    @keyframes hl-sweep {
+      0% { background-size: 0% 100%; color: var(--text-primary); }
+      55% { color: var(--text-primary); }
+      100% { background-size: 100% 100%; color: var(--on-accent); }
+    }
+
+    /* Hero headline: a slow gold sheen travels across the accent line. */
+    .hero-gold {
+      background-image: linear-gradient(100deg, var(--accent-fill) 0%, var(--accent-fill) 38%, #FFF3B0 50%, var(--accent-fill) 62%, var(--accent-fill) 100%);
+      background-size: 250% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: hero-gold 6s ease-in-out 1s infinite;
+    }
+    @keyframes hero-gold {
+      0% { background-position: 100% 0; }
+      45%, 100% { background-position: 0% 0; }
+    }
+
+    /* Primary yellow buttons: soft glow, light sheen on hover. */
+    .btn-accent {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background-color: var(--accent-fill);
+      color: var(--on-accent);
+      box-shadow: 0 10px 24px -12px var(--accent-glow);
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease;
+    }
+    .btn-accent::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+      transform: translateX(-120%);
+    }
+    .btn-accent:hover {
+      background-color: var(--accent-fill-hover);
+      box-shadow: 0 16px 32px -12px var(--accent-glow);
+    }
+    .btn-accent:hover::after { transition: transform 0.7s ease; transform: translateX(120%); }
+
+    /* The hero's primary CTA breathes a yellow ring every few seconds. */
+    .btn-pulse { animation: btn-pulse 3.2s ease-out 1.5s infinite; }
+    @keyframes btn-pulse {
+      0% { box-shadow: 0 10px 24px -12px var(--accent-glow), 0 0 0 0 rgba(255, 210, 31, 0.55); }
+      45%, 100% { box-shadow: 0 10px 24px -12px var(--accent-glow), 0 0 0 14px rgba(255, 210, 31, 0); }
+    }
+
+    /* Concentric rings in the hero corner, echoing the brand's circular motif. */
+    .hero-rings {
+      position: absolute;
+      top: -9rem;
+      right: -9rem;
+      width: 26rem;
+      height: 26rem;
+      border-radius: 9999px;
+      pointer-events: none;
+      background:
+        radial-gradient(circle, transparent 0 34%, rgba(255, 210, 31, 0.9) 34% 40%, transparent 40% 52%, rgba(255, 210, 31, 0.55) 52% 56%, transparent 56% 68%, rgba(255, 210, 31, 0.28) 68% 70%, transparent 70%);
+      opacity: 0.32;
+      animation: rings-breathe 9s ease-in-out infinite;
+    }
+    .hero-rings::after {
+      content: '';
+      position: absolute;
+      inset: -6%;
+      border-radius: inherit;
+      border: 1.5px dashed rgba(255, 210, 31, 0.35);
+      animation: rings-spin 40s linear infinite;
+    }
+    @media (max-width: 767px) {
+      .hero-rings { width: 15rem; height: 15rem; top: -6rem; right: -6rem; opacity: 0.4; }
+    }
+    @keyframes rings-breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    @keyframes rings-spin { to { transform: rotate(360deg); } }
 
     .font-mono-code {
       font-family: 'JetBrains Mono', monospace;
@@ -183,9 +311,9 @@ const GlobalStyles = () => (
     }
 
     .capability-icon {
-      background-color: var(--accent-tint);
-      color: var(--accent-primary);
-      transition: background-color 0.24s ease, transform 0.24s ease;
+      background-color: var(--accent-fill);
+      color: var(--on-accent);
+      transition: background-color 0.24s ease, transform 0.24s ease, box-shadow 0.24s ease;
     }
 
     /* Problem section — three connected problem demonstrations + benefits row (no cards) */
@@ -269,7 +397,7 @@ const GlobalStyles = () => (
 
     .pj-window {
       text-align: left;
-      box-shadow: 0 20px 44px -20px rgba(119, 117, 216, 0.38), 0 6px 16px -8px rgba(37, 42, 58, 0.1);
+      box-shadow: 0 20px 44px -20px rgba(180, 140, 0, 0.3), 0 6px 16px -8px rgba(28, 24, 12, 0.1);
     }
 
     [data-theme="dark"] .pj-window {
@@ -304,10 +432,10 @@ const GlobalStyles = () => (
     }
     .pj-stage[data-active] .pj-lift .pj-window {
       border-color: var(--accent-soft) !important;
-      box-shadow: 0 30px 56px -22px rgba(119, 117, 216, 0.5), 0 12px 26px -14px rgba(37, 42, 58, 0.18);
+      box-shadow: 0 30px 56px -22px rgba(200, 150, 0, 0.42), 0 12px 26px -14px rgba(28, 24, 12, 0.18);
     }
     [data-theme="dark"] .pj-stage[data-active] .pj-lift .pj-window {
-      box-shadow: 0 30px 56px -20px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(150, 147, 240, 0.12);
+      box-shadow: 0 30px 56px -20px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 210, 31, 0.22);
     }
     .pj-popup {
       position: absolute;
@@ -320,7 +448,7 @@ const GlobalStyles = () => (
       opacity: 0;
       transform: translate(-50%, 10px) scale(0.9);
       transform-origin: 50% 100%;
-      box-shadow: 0 18px 36px -16px rgba(119, 117, 216, 0.45), 0 4px 12px -6px rgba(37, 42, 58, 0.12);
+      box-shadow: 0 18px 36px -16px rgba(200, 150, 0, 0.38), 0 4px 12px -6px rgba(28, 24, 12, 0.12);
       transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     [data-theme="dark"] .pj-popup { box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.7); }
@@ -477,12 +605,14 @@ const GlobalStyles = () => (
     .pj-mask { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
     .pj-line-in { display: block; }
     .pj-sheen {
-      background-image: linear-gradient(100deg, var(--accent-primary) 0 40%, var(--accent-secondary) 50%, var(--accent-primary) 60% 100%);
-      background-size: 260% 100%;
-      background-position: 0% 0;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: var(--on-accent);
+      background-image: linear-gradient(var(--accent-fill), var(--accent-fill));
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      border-radius: 0.18em;
+      padding: 0 0.16em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
     }
     .pj-grow-l { transform-origin: right center; }
     .pj-grow-r { transform-origin: left center; }
@@ -565,7 +695,7 @@ const GlobalStyles = () => (
     }
 
     @keyframes pj-line { from { transform: translateY(105%); } }
-    @keyframes pj-sheen { from { background-position: 100% 0; } }
+    @keyframes pj-sheen { from { background-size: 0% 100%; color: var(--text-primary); } 50% { color: var(--text-primary); } }
     @keyframes pj-grow { from { transform: scaleX(0); } }
     @keyframes pj-spin-in { from { opacity: 0; transform: scale(0.4) rotate(-120deg); } }
 
@@ -617,7 +747,7 @@ const GlobalStyles = () => (
     .cta-base {
       position: absolute;
       inset: 0;
-      background: linear-gradient(100deg, #FBFAFF 0%, #F7F6FF 38%, #E6E3FC 58%, #CFCBF5 78%, #BBB6EF 100%);
+      background: linear-gradient(100deg, #FFFDF6 0%, #FBF6E4 38%, #F9ECB8 58%, #F8DE7C 78%, #F6CF45 100%);
     }
     .cta-monitor {
       position: absolute;
@@ -637,7 +767,7 @@ const GlobalStyles = () => (
     .cta-veil {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse 85% 48% at 50% 30%, rgba(251, 250, 255, 0.9) 0%, rgba(251, 250, 255, 0.55) 55%, transparent 85%);
+      background: radial-gradient(ellipse 85% 48% at 50% 30%, rgba(255, 253, 246, 0.9) 0%, rgba(255, 253, 246, 0.55) 55%, transparent 85%);
     }
     .cta-ring {
       position: absolute;
@@ -646,50 +776,55 @@ const GlobalStyles = () => (
       left: -20rem;
       top: -22rem;
       border-radius: 9999px;
-      background: radial-gradient(circle at 70% 70%, rgba(129, 120, 247, 0.1), rgba(129, 120, 247, 0.03) 70%);
+      background: radial-gradient(circle at 70% 70%, rgba(255, 200, 0, 0.22), rgba(255, 200, 0, 0.05) 70%);
+      animation: rings-breathe 9s ease-in-out infinite;
     }
     .cta-ring::after {
       content: '';
       position: absolute;
       inset: 9%;
       border-radius: inherit;
-      border: 1.5px solid rgba(129, 120, 247, 0.28);
+      border: 1.5px solid rgba(220, 170, 0, 0.5);
     }
     .cta-section {
-      --cta-ink: #1E1B4B;
-      --cta-body: #2E3150;
-      --cta-chip: #4338CA;
+      --cta-ink: #0B0B0A;
+      --cta-body: #3A372F;
+      --cta-chip: #0A0A0A;
     }
-    .cta-chip { background-color: rgba(129, 120, 247, 0.16); color: var(--cta-chip); }
+    .cta-chip { background-color: var(--accent-fill); color: var(--cta-chip); box-shadow: 0 8px 20px -10px var(--accent-glow); }
     .cta-button {
-      background-image: linear-gradient(180deg, #5F57F2 0%, #4B42E0 100%);
-      box-shadow: 0 16px 32px -12px rgba(75, 66, 224, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      background-color: #0A0A0A;
+      color: #FFD21F;
+      box-shadow: 0 16px 32px -12px rgba(10, 10, 10, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-    .cta-button:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 20px 38px -12px rgba(75, 66, 224, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
-    .cta-footer-glass { position: relative; background-color: rgba(255, 255, 255, 0.7) !important; }
+    .cta-button:hover { transform: translateY(-2px); box-shadow: 0 22px 40px -12px rgba(10, 10, 10, 0.6), 0 0 0 4px rgba(255, 210, 31, 0.45); }
+    .cta-button svg { transition: transform 0.25s ease; }
+    .cta-button:hover svg { transform: translateX(4px); }
+    .cta-footer-glass { position: relative; background-color: rgba(255, 253, 246, 0.72) !important; }
 
-    [data-theme="dark"] .cta-section { --cta-ink: var(--text-primary); --cta-body: #C3C8D8; --cta-chip: #B5A9F2; }
-    [data-theme="dark"] .cta-base { background: linear-gradient(100deg, #111522 0%, #131829 40%, #1C1E3C 62%, #26264F 82%, #2E2C5C 100%); }
+    [data-theme="dark"] .cta-section { --cta-ink: var(--text-primary); --cta-body: #CFC9B8; --cta-chip: #0A0A0A; }
+    [data-theme="dark"] .cta-base { background: linear-gradient(100deg, #0A0A0A 0%, #0D0C0A 40%, #17140A 62%, #231C07 82%, #2E2406 100%); }
+    [data-theme="dark"] .cta-button { background-color: var(--accent-fill); color: var(--on-accent); box-shadow: 0 16px 32px -12px var(--accent-glow); }
+    [data-theme="dark"] .cta-button:hover { box-shadow: 0 22px 40px -12px var(--accent-glow), 0 0 0 4px rgba(255, 210, 31, 0.25); }
     [data-theme="dark"] .cta-monitor { opacity: 0.32; }
-    [data-theme="dark"] .cta-veil { background: radial-gradient(ellipse 85% 48% at 50% 30%, rgba(17, 21, 34, 0.88) 0%, rgba(17, 21, 34, 0.5) 55%, transparent 85%); }
-    [data-theme="dark"] .cta-ring { background: radial-gradient(circle at 70% 70%, rgba(150, 147, 240, 0.1), rgba(150, 147, 240, 0.02) 70%); }
-    [data-theme="dark"] .cta-ring::after { border-color: rgba(150, 147, 240, 0.25); }
-    [data-theme="dark"] .cta-chip { background-color: rgba(150, 147, 240, 0.16); }
-    [data-theme="dark"] .cta-footer-glass { background-color: rgba(27, 34, 50, 0.78) !important; }
+    [data-theme="dark"] .cta-veil { background: radial-gradient(ellipse 85% 48% at 50% 30%, rgba(10, 10, 10, 0.88) 0%, rgba(10, 10, 10, 0.5) 55%, transparent 85%); }
+    [data-theme="dark"] .cta-ring { background: radial-gradient(circle at 70% 70%, rgba(255, 210, 31, 0.1), rgba(255, 210, 31, 0.02) 70%); }
+    [data-theme="dark"] .cta-ring::after { border-color: rgba(255, 210, 31, 0.3); }
+    [data-theme="dark"] .cta-footer-glass { background-color: rgba(14, 13, 10, 0.8) !important; }
 
     /* Tablet+: the monitor moves to the right-hand side, as in the reference composition. */
     @media (min-width: 768px) {
       .cta-section { --cta-bleed: 200px; }
       .cta-monitor { left: 50%; top: -4%; width: 78%; }
-      .cta-veil { background: radial-gradient(ellipse 52% 60% at 42% 42%, rgba(251, 250, 255, 0.92) 0%, rgba(251, 250, 255, 0.5) 60%, transparent 90%); }
-      [data-theme="dark"] .cta-veil { background: radial-gradient(ellipse 52% 60% at 42% 42%, rgba(17, 21, 34, 0.9) 0%, rgba(17, 21, 34, 0.45) 60%, transparent 90%); }
+      .cta-veil { background: radial-gradient(ellipse 52% 60% at 42% 42%, rgba(255, 253, 246, 0.92) 0%, rgba(255, 253, 246, 0.5) 60%, transparent 90%); }
+      [data-theme="dark"] .cta-veil { background: radial-gradient(ellipse 52% 60% at 42% 42%, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.45) 60%, transparent 90%); }
     }
     @media (min-width: 1024px) {
       .cta-section { --cta-bleed: 260px; }
       .cta-monitor { left: 54%; top: -8%; width: 56%; }
-      .cta-veil { background: radial-gradient(ellipse 40% 58% at 46% 44%, rgba(251, 250, 255, 0.88) 0%, rgba(251, 250, 255, 0.35) 60%, transparent 90%); }
-      [data-theme="dark"] .cta-veil { background: radial-gradient(ellipse 42% 62% at 46% 44%, rgba(17, 21, 34, 0.9) 0%, rgba(17, 21, 34, 0.4) 60%, transparent 92%); }
+      .cta-veil { background: radial-gradient(ellipse 40% 58% at 46% 44%, rgba(255, 253, 246, 0.88) 0%, rgba(255, 253, 246, 0.35) 60%, transparent 90%); }
+      [data-theme="dark"] .cta-veil { background: radial-gradient(ellipse 42% 62% at 46% 44%, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.4) 60%, transparent 92%); }
     }
     @media (min-width: 1536px) {
       .cta-monitor { width: 52%; left: 58%; }
@@ -736,8 +871,8 @@ const GlobalStyles = () => (
     }
 
     .hiw-step.is-active .hiw-step-num {
-      color: var(--accent-primary);
-      background-color: var(--accent-tint-strong);
+      color: var(--on-accent);
+      background-color: var(--accent-fill);
     }
 
     .hiw-step.is-active .hiw-step-title {
@@ -755,8 +890,8 @@ const GlobalStyles = () => (
     }
 
     .hiw-step.is-active .hiw-dot {
-      background-color: var(--accent-primary);
-      border-color: var(--accent-primary);
+      background-color: var(--accent-fill);
+      border-color: var(--on-accent);
       box-shadow: 0 0 0 5px var(--accent-tint-strong);
       transform: scale(1.05);
     }
@@ -861,29 +996,29 @@ const GlobalStyles = () => (
     }
 
     /* How It Works — per-step accent colours, applied only inside each demonstration card.
-       --hc-lav is the lavender brand accent; --hc the step's accent hue (fills and glows);
+       --hc-lav is the brand accent (signature yellow); --hc the step's accent hue (fills and glows);
        --hc-ink a text-safe shade of it; --hc2 an optional second accent; --hc-solid a solid
        shade that white text can sit on. */
-    .hiw-t1, .hiw-t2, .hiw-t3, .hiw-t4 { --hc-lav: #8178F7; }
-    .hiw-t1 { --hc: #56B8F5; --hc-ink: #1B72AD; --hc-tint: rgba(86, 184, 245, 0.16); }
+    .hiw-t1, .hiw-t2, .hiw-t3, .hiw-t4 { --hc-lav: #FFD21F; }
+    .hiw-t1 { --hc: #FFC21A; --hc-ink: #8A6500; --hc-tint: rgba(255, 200, 0, 0.18); }
     .hiw-t2 {
-      --hc: #3CC4DD; --hc-ink: #0E7F93; --hc-tint: rgba(60, 196, 221, 0.16);
-      --hc2: #56B8F5; --hc2-ink: #1B72AD; --hc2-tint: rgba(86, 184, 245, 0.16);
+      --hc: #FFB81C; --hc-ink: #855A00; --hc-tint: rgba(255, 184, 28, 0.18);
+      --hc2: #1F1F1C; --hc2-ink: #3A372F; --hc2-tint: rgba(31, 31, 28, 0.08);
     }
     .hiw-t3 {
-      --hc: #35C6B0; --hc-ink: #1A8574; --hc-tint: rgba(53, 198, 176, 0.16);
-      --hc2: #F4B45F; --hc2-ink: #A9600B; --hc2-tint: rgba(244, 180, 95, 0.2);
+      --hc: #FFC933; --hc-ink: #8A6500; --hc-tint: rgba(255, 201, 51, 0.2);
+      --hc2: #F59E0B; --hc2-ink: #92400E; --hc2-tint: rgba(245, 158, 11, 0.16);
     }
-    .hiw-t4 { --hc: #55BD83; --hc-ink: #2B7F50; --hc-solid: #2E8A57; --hc-tint: rgba(85, 189, 131, 0.16); }
+    .hiw-t4 { --hc: #FFC21A; --hc-ink: #8A6500; --hc-solid: #1F8A4C; --hc-tint: rgba(255, 200, 0, 0.18); }
 
-    [data-theme="dark"] .hiw-t1 { --hc-lav: #9693F0; --hc-ink: #8FCFF8; --hc-tint: rgba(86, 184, 245, 0.2); }
-    [data-theme="dark"] .hiw-t2 { --hc-lav: #9693F0; --hc-ink: #7FDCEB; --hc-tint: rgba(60, 196, 221, 0.2); --hc2-ink: #8FCFF8; --hc2-tint: rgba(86, 184, 245, 0.2); }
-    [data-theme="dark"] .hiw-t3 { --hc-lav: #9693F0; --hc-ink: #7EDCCD; --hc-tint: rgba(53, 198, 176, 0.2); --hc2-ink: #F8CD92; --hc2-tint: rgba(244, 180, 95, 0.2); }
-    [data-theme="dark"] .hiw-t4 { --hc-lav: #9693F0; --hc-ink: #93D9B1; --hc-tint: rgba(85, 189, 131, 0.2); }
+    [data-theme="dark"] .hiw-t1 { --hc-ink: #FFDD55; --hc-tint: rgba(255, 210, 31, 0.08); }
+    [data-theme="dark"] .hiw-t2 { --hc-ink: #FFD66B; --hc-tint: rgba(255, 184, 28, 0.08); --hc2: #E9E4D4; --hc2-ink: #D6D0BE; --hc2-tint: rgba(233, 228, 212, 0.12); }
+    [data-theme="dark"] .hiw-t3 { --hc-ink: #FFDD55; --hc-tint: rgba(255, 201, 51, 0.08); --hc2-ink: #FCD34D; --hc2-tint: rgba(245, 158, 11, 0.2); }
+    [data-theme="dark"] .hiw-t4 { --hc-ink: #FFDD55; --hc-tint: rgba(255, 210, 31, 0.08); }
 
     .hiw-card-icon {
       background-image: linear-gradient(135deg, var(--hc-lav), var(--hc));
-      color: #FFFFFF;
+      color: var(--on-accent);
     }
 
     /* The foreground card's demonstration fades and slides in as the card settles, and its
@@ -905,13 +1040,13 @@ const GlobalStyles = () => (
 
     .hiw-approve {
       background-color: var(--hc-lav);
-      color: #FFFFFF;
+      color: var(--on-accent);
       cursor: pointer;
       transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.2s ease;
     }
-    .hiw-approve:not(.is-approved):hover { transform: translateY(-1px); background-color: var(--accent-primary-hover); }
+    .hiw-approve:not(.is-approved):hover { transform: translateY(-1px); background-color: var(--accent-fill-hover); }
     .hiw-approve:not(.is-approved):active { transform: scale(0.96); }
-    .hiw-approve.is-approved { background-color: var(--hc-solid); cursor: default; }
+    .hiw-approve.is-approved { background-color: var(--hc-solid); color: #FFFFFF; cursor: default; }
     .hiw-approval { transition: border-color 0.4s ease, box-shadow 0.4s ease; }
 
     @keyframes hiw-scene-in { from { opacity: 0; transform: translateY(14px); } }
@@ -997,8 +1132,9 @@ const GlobalStyles = () => (
     }
 
     .capability-card:hover .capability-icon {
-      background-color: var(--accent-tint-strong);
-      transform: translateY(-2px);
+      background-color: var(--accent-fill-hover);
+      box-shadow: 0 8px 18px -8px var(--accent-glow);
+      transform: translateY(-2px) rotate(-4deg);
     }
 
     .advanced-capabilities-panel {
@@ -1030,6 +1166,119 @@ const GlobalStyles = () => (
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
       background-size: 44px 44px;
+    }
+
+    /* Ink black hero with a warm yellow glow rising from the bottom; ink black footer. */
+    .tb-hero { overflow: hidden; }
+    /* Hero video without a frame: its edges fade into the hero background, so no rectangle shows. */
+    .hero-video-blend {
+      mix-blend-mode: lighten;
+      -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent),
+        linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent),
+        linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+      mask-composite: intersect;
+    }
+    /* Desktop: the video grows past its column toward the page edge, never beyond the viewport. */
+    @media (min-width: 1024px) {
+      .tb-hero .hero-video-wrap { width: calc(100% + min(5.5rem, max(1.5rem, (100vw - 80rem) / 2 + 1.5rem))); max-width: none; margin: 0; }
+    }
+    .tb-hero.subtle-grid-bg {
+      background-color: #0A0A0A;
+      background-image:
+        radial-gradient(ellipse 75% 60% at 50% 100%, rgba(255, 200, 0, 0.2), rgba(60, 46, 0, 0.35) 45%, transparent 75%),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+    }
+    .tb-footer {
+      background-color: #0A0A0A !important;
+      background-image: linear-gradient(to top, #1C1707 0%, #0A0A0A 70%);
+    }
+
+    /* Hero flow animation. Sequenced pieces (.hf-seq) all run on one 6.5s cycle, offset by --d.
+       Travel, flash and highlight happen early in each piece's own cycle; the rest is rest. */
+    .hf-overlay { pointer-events: none; overflow: visible; }
+    .hf-overlay * { transform-box: fill-box; }
+    .hf-seq { animation-duration: 6.5s; animation-iteration-count: infinite; animation-delay: var(--d, 0s); animation-fill-mode: both; }
+
+    .hf-pulse { fill: none; stroke-linecap: round; stroke-dasharray: 0.16 1.3; stroke-dashoffset: 0.16; opacity: 0; }
+    .hf-pulse-glow { stroke: #FFE680; stroke-width: 26; stroke-opacity: 0.45; }
+    .hf-pulse-core { stroke: #FFFFFF; stroke-width: 8; }
+    .hf-seq .hf-pulse { animation: hf-travel 6.5s cubic-bezier(0.45, 0, 0.35, 1) var(--d, 0s) infinite both; }
+    .hf-slow .hf-pulse { stroke-dasharray: 0.12 1.3; animation-name: hf-travel-long; }
+    @keyframes hf-travel {
+      0% { stroke-dashoffset: 0.16; opacity: 0; }
+      2% { opacity: 1; }
+      13% { opacity: 1; }
+      16%, 100% { stroke-dashoffset: -1; opacity: 0; }
+    }
+    @keyframes hf-travel-long {
+      0% { stroke-dashoffset: 0.12; opacity: 0; }
+      2% { opacity: 1; }
+      19% { opacity: 1; }
+      22%, 100% { stroke-dashoffset: -1; opacity: 0; }
+    }
+
+    .hf-flash { animation-name: hf-flash; animation-timing-function: ease-out; transform-origin: center; opacity: 0; }
+    @keyframes hf-flash {
+      0% { opacity: 0; transform: scale(0.6); }
+      5% { opacity: 1; transform: scale(1); }
+      18%, 100% { opacity: 0; transform: scale(1.15); }
+    }
+
+    .hf-core-breathe { transform-origin: center; animation: hf-breathe 3.25s ease-in-out infinite; opacity: 0.35; }
+    @keyframes hf-breathe {
+      0%, 100% { opacity: 0.28; transform: scale(0.94); }
+      50% { opacity: 0.5; transform: scale(1.04); }
+    }
+
+    .hf-card { animation-name: hf-card; animation-timing-function: ease-out; opacity: 0; }
+    .hf-card-halo { fill: rgba(255, 210, 31, 0.06); stroke: #FFD21F; stroke-width: 10; stroke-opacity: 0.22; }
+    .hf-card-line { fill: none; stroke: #FFD21F; stroke-width: 2.5; }
+    @keyframes hf-card {
+      0% { opacity: 0; }
+      4% { opacity: 1; }
+      22% { opacity: 0.85; }
+      34%, 100% { opacity: 0; }
+    }
+
+    .hf-ring { fill: none; stroke: #4ADE80; stroke-width: 3; transform-origin: center; animation-name: hf-ring; animation-timing-function: ease-out; opacity: 0; }
+    @keyframes hf-ring {
+      0% { opacity: 0.9; transform: scale(1); }
+      14%, 100% { opacity: 0; transform: scale(1.18, 1.5); }
+    }
+
+    .hf-shine { animation-name: hf-shine; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); opacity: 0; }
+    @keyframes hf-shine {
+      0% { transform: translateX(0); opacity: 1; }
+      16% { transform: translateX(520px); opacity: 1; }
+      17%, 100% { transform: translateX(520px); opacity: 0; }
+    }
+
+    .hf-env { opacity: 0; animation: hf-env 3.3s cubic-bezier(0.45, 0, 0.55, 1) var(--d, 0s) infinite both; }
+    @keyframes hf-env {
+      0% { opacity: 0; transform: translate(-50px, 335px) rotate(-18deg) scale(1); }
+      15% { opacity: 1; }
+      65% { opacity: 1; transform: translate(130px, 340px) rotate(6deg) scale(0.8); }
+      85%, 100% { opacity: 0; transform: translate(200px, 395px) rotate(0deg) scale(0.35); }
+    }
+
+    .hf-stream { opacity: 0; animation: hf-stream 1.2s linear var(--d, 0s) infinite both; }
+    @keyframes hf-stream {
+      0% { opacity: 0; transform: translateX(0); }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: translateX(72px); }
+    }
+
+    .hf-sparkle { transform-box: view-box; transform-origin: 0 0; opacity: 0; animation: hf-twinkle 2.6s ease-in-out var(--d, 0s) infinite both; }
+    @keyframes hf-twinkle {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 1; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1109,6 +1358,16 @@ const GlobalStyles = () => (
       .advanced-capabilities-panel {
         transition: none !important;
       }
+      .hl-mark,
+      .hero-gold,
+      .btn-pulse,
+      .hero-rings,
+      .hero-rings::after,
+      .cta-ring {
+        animation: none !important;
+      }
+      .btn-accent::after { display: none; }
+      .hf-overlay { display: none; }
     }
   `}</style>
 );
@@ -1153,6 +1412,7 @@ const Navbar = ({ theme, toggleTheme, onOpenModal }) => {
 
   return (
     <header
+      data-theme="dark"
       className="sticky top-0 z-50 border-b backdrop-blur-md surface-transition"
       style={{
         backgroundColor: 'var(--nav-bg)',
@@ -1199,10 +1459,7 @@ const Navbar = ({ theme, toggleTheme, onOpenModal }) => {
           <button
             type="button"
             onClick={() => onOpenModal('signup')}
-            className="px-4 py-2 text-sm font-semibold text-white rounded-lg shadow-sm transition-all cursor-pointer hover:opacity-95 focus:outline-none focus-visible:ring-2"
-            style={{
-              backgroundColor: 'var(--accent-primary)',
-            }}
+            className="btn-accent px-4 py-2 text-sm font-semibold rounded-lg cursor-pointer focus:outline-none focus-visible:ring-2"
           >
             Start Free
           </button>
@@ -1275,8 +1532,7 @@ const Navbar = ({ theme, toggleTheme, onOpenModal }) => {
                 setMobileMenuOpen(false);
                 onOpenModal('signup');
               }}
-              className="w-full py-2.5 px-4 rounded-lg text-sm font-semibold text-white text-center cursor-pointer focus:outline-none focus-visible:ring-2"
-              style={{ backgroundColor: 'var(--accent-primary)' }}
+              className="btn-accent w-full py-2.5 px-4 rounded-lg text-sm font-semibold text-center cursor-pointer focus:outline-none focus-visible:ring-2"
             >
               Start Free
             </button>
@@ -1287,48 +1543,204 @@ const Navbar = ({ theme, toggleTheme, onOpenModal }) => {
   );
 };
 
-// --- HERO SECTION ---
-const HeroSection = ({ onOpenModal }) => {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
+// --- HERO FLOW ANIMATION ---
+// The illustration is a still image (sharp text); an SVG overlay in the same 1620×872 coordinate
+// space animates the flow on top of it. Every sequenced element shares one 6.5s cycle and is
+// offset by --d, so the whole story stays in step: emails → funnel → pipe → AI core → outputs.
+const HF_W = 1620;
+const HF_H = 872;
+const hfDelay = (d: number) => ({ '--d': `${d}s` } as React.CSSProperties);
+
+const HF_PIPE_IN = 'M205 575 V625 Q205 660 240 660 H310 Q345 660 345 625 V495 Q345 462 378 462 H440';
+const HF_CHIP_TO_CORE = 'M530 463 H634';
+const HF_OUTPUTS = [
+  { d: 'M712 548 Q632 570 625 628', delay: 1.9 },
+  { d: 'M958 388 Q1005 372 1005 330 V285 Q1005 253 1037 253 H1082', delay: 2.0 },
+  { d: 'M905 528 Q960 560 1010 572 H1088', delay: 2.15 },
+  { d: 'M948 590 Q975 600 975 630 V680 Q975 707 1002 707 H1078', delay: 2.3 },
+];
+const HF_CARDS = [
+  { x: 425, y: 643, w: 442, h: 197, r: 16, delay: 2.5 },
+  { x: 1096, y: 194, w: 508, h: 134, r: 14, delay: 2.65 },
+  { x: 1119, y: 438, w: 465, h: 60, r: 10, delay: 2.85 },
+  { x: 1119, y: 511, w: 465, h: 58, r: 10, delay: 3.05 },
+  { x: 1119, y: 582, w: 465, h: 60, r: 10, delay: 3.25 },
+  { x: 1096, y: 663, w: 507, h: 87, r: 14, delay: 3.55 },
+];
+const HF_SPARKLES = [
+  { x: 708, y: 272, s: 1, delay: 0 },
+  { x: 895, y: 345, s: 0.8, delay: 0.9 },
+  { x: 748, y: 184, s: 0.6, delay: 1.6 },
+  { x: 834, y: 190, s: 0.55, delay: 0.4 },
+  { x: 925, y: 220, s: 0.6, delay: 2.1 },
+  { x: 640, y: 255, s: 0.5, delay: 1.2 },
+];
+const HF_STREAMS = [427, 447, 478, 496];
+
+const HfPulse = ({ d, delay, className = '' }: { d: string; delay: number; className?: string }) => (
+  <g className={`hf-seq ${className}`} style={hfDelay(delay)}>
+    <path className="hf-pulse hf-pulse-glow" d={d} pathLength={1} />
+    <path className="hf-pulse hf-pulse-core" d={d} pathLength={1} />
+  </g>
+);
+
+const HeroFlowAnimation = () => (
+  <div className="hf relative w-full" style={{ aspectRatio: `${HF_W} / ${HF_H}` }}>
+    <img
+      src="/assets/inboxta-hero-flow.webp"
+      width={HF_W}
+      height={HF_H}
+      alt="InBoxta workflow: Gmail and Outlook emails flow through AI into drafts ready to approve, prioritized tasks, and Pending Work Zero achieved."
+      className="absolute inset-0 block h-full w-full"
+      fetchPriority="high"
+      decoding="async"
+    />
+    <svg
+      aria-hidden="true"
+      className="hf-overlay absolute inset-0 h-full w-full"
+      viewBox={`0 0 ${HF_W} ${HF_H}`}
+      preserveAspectRatio="none"
+    >
+      <defs>
+        <radialGradient id="hf-core-glow">
+          <stop offset="0%" stopColor="#FFE680" stopOpacity="0.95" />
+          <stop offset="45%" stopColor="#FFD21F" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#FFD21F" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="hf-chip-glow">
+          <stop offset="0%" stopColor="#9BE7FF" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#9BE7FF" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="hf-shine" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
+          <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.85" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+        </linearGradient>
+        <clipPath id="hf-bar-clip">
+          <rect x="1187" y="719" width="396" height="13" rx="6.5" />
+        </clipPath>
+      </defs>
+
+      {/* Emails drift into the funnel */}
+      {[0, 1.1, 2.2].map((delay) => (
+        <g key={delay} className="hf-env" style={hfDelay(delay)}>
+          <rect x="-30" y="-21" width="60" height="42" rx="5" fill="#F2F4F7" stroke="#C9CED6" strokeWidth="1.5" />
+          <path d="M-28 -18 L0 5 L28 -18" fill="none" stroke="#AEB5BF" strokeWidth="2" strokeLinejoin="round" />
+        </g>
+      ))}
+
+      {/* Funnel → U-pipe → chip, then chip → AI core */}
+      <HfPulse d={HF_PIPE_IN} delay={0} className="hf-slow" />
+      <circle className="hf-seq hf-flash" style={hfDelay(1.05)} cx="483" cy="463" r="62" fill="url(#hf-chip-glow)" />
+      <HfPulse d={HF_CHIP_TO_CORE} delay={1.15} />
+      {HF_STREAMS.map((y, i) => (
+        <circle key={y} className="hf-stream" style={hfDelay(i * 0.3)} cx="540" cy={y} r="3.5" fill="#C4B5FD" />
+      ))}
+
+      {/* AI core: steady glow, plus a bright flash when the pulse arrives */}
+      <circle className="hf-core-breathe" cx="808" cy="410" r="150" fill="url(#hf-core-glow)" />
+      <circle className="hf-seq hf-flash" style={hfDelay(1.45)} cx="808" cy="410" r="210" fill="url(#hf-core-glow)" />
+
+      {/* Outputs branch to the cards, which light up in turn */}
+      {HF_OUTPUTS.map((o) => (
+        <HfPulse key={o.d} d={o.d} delay={o.delay} />
+      ))}
+      {HF_CARDS.map((c) => (
+        <g key={`${c.x}-${c.y}`} className="hf-seq hf-card" style={hfDelay(c.delay)}>
+          <rect x={c.x} y={c.y} width={c.w} height={c.h} rx={c.r} className="hf-card-halo" />
+          <rect x={c.x} y={c.y} width={c.w} height={c.h} rx={c.r} className="hf-card-line" />
+        </g>
+      ))}
+
+      {/* Approve button invites a click; the 100% bar gets a shine */}
+      <rect className="hf-seq hf-ring" style={hfDelay(3.0)} x="1193" y="258" width="188" height="49" rx="7" />
+      <g clipPath="url(#hf-bar-clip)">
+        <rect className="hf-seq hf-shine" style={hfDelay(3.8)} x="1100" y="716" width="90" height="19" fill="url(#hf-shine)" />
+      </g>
+
+      {/* Ambient sparkles around the core */}
+      {HF_SPARKLES.map((s) => (
+        <path
+          key={`${s.x}-${s.y}`}
+          className="hf-sparkle"
+          style={hfDelay(s.delay)}
+          transform={`translate(${s.x} ${s.y}) scale(${s.s})`}
+          d="M0 -14 C2 -4 4 -2 14 0 C4 2 2 4 0 14 C-2 4 -4 2 -14 0 C-4 -2 -2 -4 0 -14 Z"
+          fill="#FFF3B0"
+        />
+      ))}
+    </svg>
+  </div>
+);
+
+// --- HERO VIDEO ---
+// Product workflow video (email → AI → drafts and tasks → Pending Work Zero), 1800×1080. Muted autoplay loop; with reduced
+// motion it stays paused on its poster. If the video can't play, the animated still takes its place.
+const HERO_VIDEO_W = 1800;
+const HERO_VIDEO_H = 1080;
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
+
+const HeroVideo = () => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(reducedMotionQuery).matches
+  );
 
   useEffect(() => {
-    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleMotionPreferenceChange = (event: MediaQueryListEvent) => {
-      setPrefersReducedMotion(event.matches);
-    };
-
-    motionPreference.addEventListener('change', handleMotionPreferenceChange);
-    return () => motionPreference.removeEventListener('change', handleMotionPreferenceChange);
+    const query = window.matchMedia(reducedMotionQuery);
+    const onChange = (event: MediaQueryListEvent) => setReducedMotion(event.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
   }, []);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-
-    if (prefersReducedMotion) {
+    if (reducedMotion) {
       video.pause();
       return;
     }
+    video.play().catch((error: unknown) => {
+      // Autoplay refused (e.g. data saver): the poster simply stays.
+      if (error instanceof DOMException && error.name === 'NotAllowedError') return;
+    });
+  }, [reducedMotion]);
 
-    if (video.paused) {
-      video.play().catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === 'NotAllowedError') return;
-        console.error('Unable to play the InBoxta hero demo video.', error);
-      });
-    }
-  }, [prefersReducedMotion]);
+  if (failed) return <HeroFlowAnimation />;
 
   return (
+    <video
+      ref={videoRef}
+      src="/assets/inboxta-hero-flow-video.mp4"
+      poster="/assets/inboxta-hero-flow-video-poster.jpg"
+      width={HERO_VIDEO_W}
+      height={HERO_VIDEO_H}
+      autoPlay={!reducedMotion}
+      loop
+      muted
+      playsInline
+      disablePictureInPicture
+      disableRemotePlayback
+      preload={reducedMotion ? 'none' : 'auto'}
+      onError={() => setFailed(true)}
+      aria-label="InBoxta workflow: Gmail and Outlook emails flow through AI into drafts ready to approve or edit, prioritized tasks, and Pending Work Zero achieved."
+      className="hero-video-blend block h-auto w-full object-contain"
+      style={{ aspectRatio: `${HERO_VIDEO_W} / ${HERO_VIDEO_H}` }}
+    />
+  );
+};
+
+// --- HERO SECTION ---
+const HeroSection = ({ onOpenModal }) => {
+  return (
     <section
-      className="relative border-b subtle-grid-bg pt-12 pb-16 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24"
+      data-theme="dark"
+      className="tb-hero relative border-b subtle-grid-bg pt-12 pb-16 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span aria-hidden="true" className="hero-rings" />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Copy Column */}
           <div className="lg:col-span-6 text-left">
@@ -1361,14 +1773,7 @@ const HeroSection = ({ onOpenModal }) => {
             >
               Your inbox is full.
               <br />
-              <span
-                className="bg-clip-text text-transparent"
-                style={{
-                  backgroundImage: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
-                }}
-              >
-                Your work shouldn’t be.
-              </span>
+              <span className="hero-gold">Your work shouldn’t be.</span>
             </h1>
 
             {/* Supporting Text */}
@@ -1385,8 +1790,7 @@ const HeroSection = ({ onOpenModal }) => {
               <button
                 type="button"
                 onClick={() => onOpenModal('signup')}
-                className="flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:opacity-95 hover:shadow-lg cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 sm:text-base"
-                style={{ backgroundColor: 'var(--accent-primary)' }}
+                className="btn-accent btn-pulse flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold hover:-translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 sm:text-base"
               >
                 Start Free
                 <ArrowRight className="w-4 h-4" />
@@ -1453,30 +1857,11 @@ const HeroSection = ({ onOpenModal }) => {
             </div>
           </div>
 
-          {/* Right Product Demo Video */}
+          {/* Right: animated product workflow */}
           <div className="lg:col-span-6">
-            <div
-              className="w-full max-w-2xl mx-auto rounded-2xl overflow-hidden border surface-transition"
-              style={{
-                backgroundColor: 'var(--surface-primary)',
-                borderColor: 'rgba(169, 161, 232, 0.35)',
-                boxShadow: 'var(--shadow-md)',
-              }}
-            >
-              <video
-                ref={videoRef}
-                src="/assets/inboxta-demo.mp4"
-                poster="/assets/inboxta-hero-poster.jpg"
-                width={1280}
-                height={720}
-                autoPlay={!prefersReducedMotion}
-                loop
-                muted
-                playsInline
-                preload={prefersReducedMotion ? 'none' : 'metadata'}
-                aria-label="InBoxta product demo"
-                className="block aspect-video h-auto w-full object-contain"
-              />
+            {/* No frame: the video blends into the hero. Slightly larger than the column on desktop (extends toward the page edge). */}
+            <div className="hero-video-wrap -mx-4 w-[calc(100%+2rem)] sm:mx-auto sm:w-full sm:max-w-3xl">
+              <HeroVideo />
             </div>
           </div>
         </div>
@@ -1585,8 +1970,8 @@ const PjFollowUpVisual = () => (
       <span
         className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[10px] font-bold"
         style={{
-          backgroundImage: 'linear-gradient(135deg, var(--accent-soft), var(--accent-primary))',
-          color: 'var(--surface-primary)',
+          backgroundImage: 'linear-gradient(135deg, var(--accent-fill), var(--accent-secondary))',
+          color: 'var(--on-accent)',
         }}
       >
         JD
@@ -2110,7 +2495,7 @@ const SceneTile = ({
     hue2: { backgroundColor: 'var(--hc2-tint)', color: 'var(--hc2-ink)' },
     gradient: {
       backgroundImage: 'linear-gradient(135deg, var(--hc-lav), var(--hc))',
-      color: '#FFFFFF',
+      color: 'var(--on-accent)',
     },
   };
   return (
@@ -2145,7 +2530,7 @@ const ConnectInboxScene = () => (
           className="relative flex h-11 w-11 items-center justify-center rounded-2xl sm:h-16 sm:w-16"
           style={{
             backgroundImage: 'linear-gradient(135deg, var(--hc), var(--hc-lav))',
-            color: '#FFFFFF',
+            color: 'var(--on-accent)',
           }}
         >
           <Mail className="h-5 w-5 sm:h-7 sm:w-7" strokeWidth={1.8} aria-hidden="true" />
@@ -2173,7 +2558,7 @@ const ConnectInboxScene = () => (
               {
                 '--y0': `${22 + i * 28}%`,
                 backgroundColor: i === 1 ? 'var(--hc-lav)' : 'var(--hc)',
-                color: '#FFFFFF',
+                color: 'var(--on-accent)',
                 ...at(delay, 900),
               } as React.CSSProperties
             }
@@ -2264,7 +2649,7 @@ const AnalyzeEmailScene = () => (
             className="hiw-anim hiw-a-pop absolute right-0 inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-semibold"
             style={{
               backgroundImage: 'linear-gradient(90deg, var(--hc-lav), var(--hc))',
-              color: '#FFFFFF',
+              color: 'var(--on-accent)',
               ...at(2200),
             }}
           >
@@ -2346,7 +2731,7 @@ const SuggestionRow = ({
   </div>
 );
 
-/** Step 03 (purple + teal + soft orange) — task, reply draft and follow-up slide in for review. */
+/** Step 03 (yellow + amber) — task, reply draft and follow-up slide in for review. */
 const SuggestedActionsScene = () => (
   <div
     className="hiw-anim hiw-a-fade-up w-full max-w-[520px] overflow-hidden rounded-xl border"
@@ -2416,8 +2801,8 @@ const SuggestedActionsScene = () => (
       <span
         className="hiw-anim hiw-a-pop hiw-a-glow inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold sm:text-xs"
         style={{
-          backgroundImage: 'linear-gradient(135deg, var(--hc-lav), var(--accent-primary-hover))',
-          color: '#FFFFFF',
+          backgroundImage: 'linear-gradient(135deg, var(--hc-lav), var(--accent-fill-hover))',
+          color: 'var(--on-accent)',
           ...at(3100),
         }}
       >
@@ -2871,7 +3256,7 @@ const HowItWorks = () => {
             className="font-display mt-2 text-balance text-2xl font-bold leading-tight sm:text-3xl lg:text-[2.125rem]"
             style={{ color: 'var(--text-primary)' }}
           >
-            From inbox overload to organized action in four steps.
+            From inbox overload to <span className="hl-mark">organized action</span> in four steps.
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
             Discover how InBoxta is designed to transform everyday email conversations into organized priorities, actionable work, and smarter follow-ups.
@@ -3185,7 +3570,7 @@ const ProductShowcase = () => {
             className="font-display font-bold text-balance text-2xl leading-tight sm:text-3xl lg:text-[2.125rem] mt-2"
             style={{ color: 'var(--text-primary)' }}
           >
-            Manage pending work, not unread counts.
+            Manage <span className="hl-mark">pending work</span>, not unread counts.
           </h2>
           <p className="mt-3 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
             Explore a live interactive preview of the InBoxta workspace. Switch views, inspect
@@ -3277,8 +3662,8 @@ const ProductShowcase = () => {
                       onClick={() => setActiveNav(item.id)}
                       className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-all cursor-pointer"
                       style={{
-                        backgroundColor: active ? 'var(--accent-primary)' : 'transparent',
-                        color: active ? '#FFFFFF' : 'var(--text-secondary)',
+                        backgroundColor: active ? 'var(--accent-fill)' : 'transparent',
+                        color: active ? 'var(--on-accent)' : 'var(--text-secondary)',
                       }}
                     >
                       <span className="flex items-center gap-2.5">
@@ -3289,8 +3674,8 @@ const ProductShowcase = () => {
                         <span
                           className="text-[10px] font-mono-code px-1.5 py-0.5 rounded-md"
                           style={{
-                            backgroundColor: active ? 'rgba(255,255,255,0.2)' : 'var(--surface-primary)',
-                            color: active ? '#FFFFFF' : 'var(--text-primary)',
+                            backgroundColor: active ? 'rgba(10,10,10,0.12)' : 'var(--surface-primary)',
+                            color: active ? 'var(--on-accent)' : 'var(--text-primary)',
                           }}
                         >
                           {item.badge}
@@ -3436,8 +3821,7 @@ const ProductShowcase = () => {
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2.5 rounded-xl text-xs font-semibold text-white cursor-pointer"
-                      style={{ backgroundColor: 'var(--accent-primary)' }}
+                      className="btn-accent px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer"
                     >
                       Ask InBoxta
                     </button>
@@ -3495,10 +3879,10 @@ const ProductShowcase = () => {
                             className="px-2 py-1 rounded-md text-[10px] font-mono-code cursor-pointer border"
                             style={{
                               backgroundColor:
-                                priorityFilter === f ? 'var(--accent-primary)' : 'var(--surface-secondary)',
+                                priorityFilter === f ? 'var(--accent-fill)' : 'var(--surface-secondary)',
                               borderColor:
-                                priorityFilter === f ? 'var(--accent-primary)' : 'var(--border-subtle)',
-                              color: priorityFilter === f ? '#FFFFFF' : 'var(--text-secondary)',
+                                priorityFilter === f ? 'var(--accent-fill)' : 'var(--border-subtle)',
+                              color: priorityFilter === f ? 'var(--on-accent)' : 'var(--text-secondary)',
                             }}
                           >
                             {f}
@@ -3675,11 +4059,12 @@ const ProductShowcase = () => {
                         <button
                           type="button"
                           onClick={() => handleApproveDraft(selectedItem.id)}
-                          className="px-3.5 py-2 rounded-lg text-xs font-semibold text-white flex items-center gap-1.5 cursor-pointer transition-all"
+                          className="px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-all"
                           style={{
+                            color: approvedDraftIds.includes(selectedItem.id) ? '#FFFFFF' : 'var(--on-accent)',
                             backgroundColor: approvedDraftIds.includes(selectedItem.id)
-                              ? '#10B981'
-                              : 'var(--accent-primary)',
+                              ? '#15803D'
+                              : 'var(--accent-fill)',
                           }}
                         >
                           {approvedDraftIds.includes(selectedItem.id) ? (
@@ -3891,7 +4276,7 @@ const FeaturesSection = () => {
             className="font-display font-bold text-balance text-2xl leading-tight sm:text-3xl lg:text-[2.125rem] mt-2"
             style={{ color: 'var(--text-primary)' }}
           >
-            More than an inbox. Your intelligent work assistant.
+            More than an inbox. Your <span className="hl-mark">intelligent</span> work assistant.
           </h2>
           <p className="mt-3 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
             From understanding conversations to tracking commitments, InBoxta turns email
@@ -4042,7 +4427,7 @@ const SecuritySection = () => {
                 className="font-display font-bold text-balance text-2xl leading-tight sm:text-3xl lg:text-[2.125rem]"
                 style={{ color: 'var(--text-primary)' }}
               >
-                Your inbox. Your data. Your control.
+                Your inbox. Your data. Your <span className="hl-mark">control</span>.
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
                 Email conversations contain important information. InBoxta is designed around clear
@@ -4272,7 +4657,7 @@ const PricingSection = ({ onOpenModal }) => {
             className="font-display font-bold text-balance text-2xl leading-tight sm:text-3xl lg:text-[2.125rem] mt-2"
             style={{ color: 'var(--text-primary)' }}
           >
-            Flexible plans for individuals and teams
+            <span className="hl-mark">Flexible plans</span> for individuals and teams
           </h2>
           <p className="mt-3 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
             Choose managed AI quotas or bring your own API key. Commercial pricing tiers are
@@ -4294,8 +4679,8 @@ const PricingSection = ({ onOpenModal }) => {
             >
               {plan.badge && (
                 <span
-                  className="absolute -top-3 right-5 px-3 py-0.5 rounded-full text-[11px] font-semibold text-white"
-                  style={{ backgroundColor: 'var(--accent-primary)' }}
+                  className="absolute -top-3 right-5 px-3 py-0.5 rounded-full text-[11px] font-semibold"
+                  style={{ backgroundColor: 'var(--accent-fill)', color: 'var(--on-accent)' }}
                 >
                   {plan.badge}
                 </span>
@@ -4342,9 +4727,9 @@ const PricingSection = ({ onOpenModal }) => {
                 onClick={() => onOpenModal(plan.name === 'Business' ? 'contact' : 'signup', plan.name)}
                 className="mt-6 w-full py-2.5 px-4 rounded-xl text-xs font-semibold transition-all cursor-pointer border"
                 style={{
-                  backgroundColor: plan.highlighted ? 'var(--accent-primary)' : 'var(--surface-secondary)',
-                  borderColor: plan.highlighted ? 'var(--accent-primary)' : 'var(--border-subtle)',
-                  color: plan.highlighted ? '#FFFFFF' : 'var(--text-primary)',
+                  backgroundColor: plan.highlighted ? 'var(--accent-fill)' : 'var(--surface-secondary)',
+                  borderColor: plan.highlighted ? 'var(--accent-fill)' : 'var(--border-subtle)',
+                  color: plan.highlighted ? 'var(--on-accent)' : 'var(--text-primary)',
                 }}
               >
                 {plan.cta}
@@ -4377,7 +4762,7 @@ const FinalCTA = ({ onOpenModal }) => (
         className="font-display mt-5 font-extrabold text-balance text-3xl leading-[1.1] sm:text-5xl lg:text-[3.25rem] tracking-tight max-w-3xl lg:max-w-none mx-auto"
         style={{ color: 'var(--cta-ink)' }}
       >
-        Make every email move work forward.
+        Make every email move <span className="hl-mark">work forward</span>.
       </h2>
 
       <p className="mt-5 text-base sm:text-lg lg:text-xl leading-relaxed max-w-2xl mx-auto text-balance" style={{ color: 'var(--cta-body)' }}>
@@ -4389,7 +4774,7 @@ const FinalCTA = ({ onOpenModal }) => (
         <button
           type="button"
           onClick={() => onOpenModal('signup')}
-          className="cta-button w-full sm:w-auto px-9 py-3.5 sm:py-4 rounded-2xl text-base sm:text-lg font-semibold text-white flex items-center justify-center gap-2.5 cursor-pointer"
+          className="cta-button w-full sm:w-auto px-9 py-3.5 sm:py-4 rounded-2xl text-base sm:text-lg font-semibold flex items-center justify-center gap-2.5 cursor-pointer"
         >
           Start Free
           <ArrowRight className="w-5 h-5" />
@@ -4424,7 +4809,8 @@ const Footer = ({ onOpenInfoModal }) => {
 
   return (
     <footer
-      className="cta-footer-glass border-t py-10"
+      data-theme="dark"
+      className="tb-footer relative border-t py-10"
       style={{
         backgroundColor: 'var(--surface-primary)',
         borderColor: 'var(--border-subtle)',
@@ -4588,8 +4974,7 @@ const InteractiveModal = ({ modalState, onClose }) => {
             <button
               type="button"
               onClick={onClose}
-              className="mt-6 w-full py-2.5 rounded-xl text-xs font-semibold text-white cursor-pointer"
-              style={{ backgroundColor: 'var(--accent-primary)' }}
+              className="btn-accent mt-6 w-full py-2.5 rounded-xl text-xs font-semibold cursor-pointer"
             >
               Close
             </button>
@@ -4627,8 +5012,7 @@ const InteractiveModal = ({ modalState, onClose }) => {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="mt-3 px-5 py-2 rounded-lg text-xs font-semibold text-white cursor-pointer"
-                  style={{ backgroundColor: 'var(--accent-primary)' }}
+                  className="btn-accent mt-3 px-5 py-2 rounded-lg text-xs font-semibold cursor-pointer"
                 >
                   Return to Page
                 </button>
@@ -4686,8 +5070,7 @@ const InteractiveModal = ({ modalState, onClose }) => {
 
                 <button
                   type="submit"
-                  className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-white cursor-pointer"
-                  style={{ backgroundColor: 'var(--accent-primary)' }}
+                  className="btn-accent w-full py-2.5 px-4 rounded-xl text-xs font-semibold cursor-pointer"
                 >
                   {type === 'login'
                     ? 'Continue'
@@ -4747,7 +5130,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col selection:bg-indigo-500/20">
+    <div className="min-h-screen flex flex-col">
       <GlobalStyles />
       <Navbar theme={theme} toggleTheme={toggleTheme} onOpenModal={handleOpenModal} />
 
