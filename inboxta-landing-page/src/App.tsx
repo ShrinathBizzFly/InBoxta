@@ -1170,7 +1170,11 @@ const GlobalStyles = () => (
     }
 
     /* Ink black hero with a warm yellow glow rising from the bottom; ink black footer. */
-    .tb-hero { overflow: hidden; }
+    .tb-hero { overflow: hidden; min-height: calc(100vh - 4.0625rem); min-height: calc(100svh - 4.0625rem); display: flex; flex-direction: column; justify-content: center; }
+    .product-showcase-section { display: flex; flex-direction: column; justify-content: center; }
+    @media (min-width: 768px) {
+      .product-showcase-section { min-height: calc(100vh - 4.0625rem); min-height: calc(100svh - 4.0625rem); }
+    }
     /* Hero video without a frame: its edges fade into the hero background, so no rectangle shows. */
     .hero-video-blend {
       mix-blend-mode: lighten;
@@ -1713,7 +1717,7 @@ const HeroVideo = () => {
   return (
     <video
       ref={videoRef}
-      src="/assets/inboxta-hero-flow-video.mp4"
+      src="/assets/inboxta-hero-flow-video-replacement.mp4"
       poster="/assets/inboxta-hero-flow-video-poster.jpg"
       width={HERO_VIDEO_W}
       height={HERO_VIDEO_H}
@@ -3405,737 +3409,53 @@ const HowItWorks = () => {
     </section>
   );
 };
-// --- INTERACTIVE PRODUCT SHOWCASE (REALISTIC WORK DASHBOARD) ---
-const ProductShowcase = () => {
-  const [activeNav, setActiveNav] = useState('overview');
-  const [priorityFilter, setPriorityFilter] = useState('ALL');
-  const [selectedItemId, setSelectedItemId] = useState('w-1');
-  const [approvedDraftIds, setApprovedDraftIds] = useState([]);
-  const [completedWorkIds, setCompletedWorkIds] = useState([]);
-  const [askAiQuery, setAskAiQuery] = useState('What commitments did I make to Elena Chen this week?');
-  const [askAiResponse, setAskAiResponse] = useState(
-    'You made 2 commitments to Elena Chen (VP Finance): (1) Confirm Q4 ARR retention figures by Thursday 4:00 PM, and (2) Loop in Legal prior to locking the board deck.'
-  );
-
-  const workItems = [
-    {
-      id: 'w-1',
-      category: 'critical',
-      title: 'Confirm final Q4 ARR retention metrics & loop in Legal',
-      sender: 'Elena Chen',
-      senderRole: 'VP Finance',
-      subject: 'Q4 Board Deck & Security Review Sign-off',
-      project: 'Q4 Board Prep',
-      dueLabel: 'Due Today, 4:00 PM',
-      urgency: 'Critical',
-      bucket: 'Due Today',
-      hasDraft: true,
-      blocker: 'Waiting on Legal review sign-off before final lock',
-      questionsDetected: [
-        'Confirmed Q4 net ARR retention metric (118.4%)',
-        'Confirmed Legal team CC’d for board packet sign-off',
-      ],
-      aiDraft:
-        'Hi Elena,\n\nConfirmed — our final Q4 net ARR retention stands at 118.4%, verified against the finance ledger. I have also looped in Legal on this thread so they can complete their sign-off ahead of Thursday’s 4:00 PM board packet lock.\n\nBest,\nAlex',
-    },
-    {
-      id: 'w-2',
-      category: 'overdue',
-      title: 'Complete Section 4 of Enterprise Security Questionnaire',
-      sender: 'Priya Nair',
-      senderRole: 'Enterprise Solutions',
-      subject: 'Fwd: Acme Corp Security Review — Urgent',
-      project: 'Acme Corp Deal',
-      dueLabel: 'Overdue by 3h',
-      urgency: 'Overdue',
-      bucket: 'Overdue',
-      hasDraft: true,
-      blocker: 'Blocks Acme Corp procurement approval',
-      questionsDetected: [
-        'Clarified OAuth token encryption & tenant isolation',
-        'Confirmed human-in-the-loop sending guarantee',
-      ],
-      aiDraft:
-        'Hi Priya,\n\nI’ve completed Section 4 of the Acme Corp security questionnaire. Each connected mailbox remains strictly isolated to its owner, credentials are encrypted at rest and in transit, and no outbound messages are ever triggered without explicit user approval.\n\nBest,\nAlex',
-    },
-    {
-      id: 'w-3',
-      category: 'followup',
-      title: 'Follow up with Marcus Vance on vendor MSA redlines',
-      sender: 'Marcus Vance',
-      senderRole: 'Procurement Counsel',
-      subject: 'Re: Annual Infrastructure MSA Redlines',
-      project: 'Vendor Operations',
-      dueLabel: 'Follow-up Due Today',
-      urgency: 'High',
-      bucket: 'Follow-ups',
-      hasDraft: true,
-      blocker: 'No reply received in 48 hours after your last email',
-      questionsDetected: [
-        'Referenced Section 7.2 liability cap update sent Tuesday',
-        'Requested confirmation before Friday billing cycle',
-      ],
-      aiDraft:
-        'Hi Marcus,\n\nFollowing up on the updated Section 7.2 redlines sent on Tuesday. Could you confirm if the revised language works on your end so we can finalize prior to Friday’s billing cycle?\n\nBest,\nAlex',
-    },
-    {
-      id: 'w-4',
-      category: 'waiting',
-      title: 'Awaiting staging environment sign-off from David Kim',
-      sender: 'David Kim',
-      senderRole: 'Product Lead',
-      subject: 'Client Staging Link & QA Checklist',
-      project: 'Client Launch',
-      dueLabel: 'Waiting • Due Tomorrow',
-      urgency: 'Medium',
-      bucket: 'Waiting',
-      hasDraft: false,
-      blocker: 'External response pending from David Kim',
-      questionsDetected: ['Commitment tracked: Staging link delivered Oct 18'],
-      aiDraft: '',
-    },
-  ];
-
-  const recentDecisions = [
-    {
-      decision: 'Adopted human-only send approval policy across all Workspace roles',
-      source: 'Thread: "Security Architecture Sign-off" • Yesterday',
-      project: 'Governance',
-    },
-    {
-      decision: 'Locked Thursday 4:00 PM cutoff for Q4 Board Deck metrics',
-      source: 'Thread: "Q4 Board Deck & Security Review" • Today',
-      project: 'Q4 Board Prep',
-    },
-  ];
-
-  const timelineMilestones = [
-    { time: '11:30 AM', label: 'Acme Security Sec. 4', status: 'Overdue' },
-    { time: '04:00 PM', label: 'Q4 ARR Board Metrics', status: 'Due Today' },
-    { time: '05:30 PM', label: 'Marcus MSA Follow-up', status: 'Follow-up' },
-    { time: 'Tomorrow', label: 'Client Staging Sign-off', status: 'Scheduled' },
-  ];
-
-  // Dynamic counters based on user interactions inside preview
-  const stats = useMemo(() => {
-    const activeItems = workItems.filter((w) => !completedWorkIds.includes(w.id));
-    const overdueCount = activeItems.filter((w) => w.urgency === 'Overdue').length;
-    const dueTodayCount = activeItems.filter((w) => w.bucket === 'Due Today' || w.urgency === 'Critical').length;
-    const draftsReadyCount = activeItems.filter(
-      (w) => w.hasDraft && !approvedDraftIds.includes(w.id)
-    ).length;
-    const waitingCount = activeItems.filter((w) => w.bucket === 'Waiting' || w.bucket === 'Follow-ups').length;
-
-    return {
-      pendingActions: 10 + activeItems.length,
-      overdue: 1 + overdueCount,
-      dueToday: 4 + dueTodayCount,
-      draftsReady: 1 + draftsReadyCount,
-      waitingResponse: 5 + waitingCount,
-    };
-  }, [completedWorkIds, approvedDraftIds]);
-
-  const filteredItems = useMemo(() => {
-    return workItems.filter((item) => {
-      if (activeNav === 'critical' && item.urgency !== 'Critical' && item.urgency !== 'Overdue') return false;
-      if (activeNav === 'overdue' && item.urgency !== 'Overdue' && item.bucket !== 'Due Today') return false;
-      if (activeNav === 'drafts' && !item.hasDraft) return false;
-      if (activeNav === 'followups' && item.bucket !== 'Follow-ups' && item.bucket !== 'Waiting') return false;
-      if (priorityFilter !== 'ALL' && item.urgency.toUpperCase() !== priorityFilter) return false;
-      return true;
-    });
-  }, [activeNav, priorityFilter]);
-
-  const selectedItem =
-    workItems.find((w) => w.id === selectedItemId) || filteredItems[0] || workItems[0];
-
-  const handleToggleComplete = (id) => {
-    setCompletedWorkIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  };
-
-  const handleApproveDraft = (id) => {
-    if (!approvedDraftIds.includes(id)) {
-      setApprovedDraftIds((prev) => [...prev, id]);
-    }
-  };
-
-  const handleAskAiSubmit = (e) => {
-    e.preventDefault();
-    if (!askAiQuery.trim()) return;
-    const q = askAiQuery.toLowerCase();
-    if (q.includes('overdue') || q.includes('blocker')) {
-      setAskAiResponse(
-        'You have 1 urgent overdue action: "Complete Section 4 of Enterprise Security Questionnaire" for Priya Nair, which is currently blocking Acme Corp procurement.'
-      );
-    } else if (q.includes('marcus') || q.includes('follow')) {
-      setAskAiResponse(
-        'Marcus Vance has not replied in 48 hours regarding Section 7.2 of the Annual Infrastructure MSA. A follow-up draft is ready for your approval.'
-      );
-    } else {
-      setAskAiResponse(
-        'Based on your connected Gmail workspace, you have 14 total pending actions, 2 overdue items, and 4 AI reply drafts verified complete and awaiting your approval.'
-      );
-    }
-  };
-
-  const sidebarItems = [
-    { id: 'overview', label: 'Overview', icon: Layers, badge: stats.pendingActions },
-    { id: 'critical', label: 'Critical Emails', icon: AlertCircle, badge: 2 },
-    { id: 'overdue', label: 'Overdue & Due Today', icon: Clock, badge: stats.overdue + stats.dueToday },
-    { id: 'drafts', label: 'AI Drafts Ready', icon: FileCheck2, badge: stats.draftsReady },
-    { id: 'followups', label: 'Follow-ups & Waiting', icon: BellRing, badge: stats.waitingResponse },
-    { id: 'projects', label: 'Projects & Decisions', icon: FolderKanban, badge: 4 },
-    { id: 'askai', label: 'Ask AI Assistant', icon: Bot },
-  ];
-
-  return (
-    <section className="py-14 lg:py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Title */}
-        <div className="max-w-3xl mb-8">
-          <span
-            className="text-xs font-mono-code uppercase tracking-widest font-semibold"
-            style={{ color: 'var(--accent-primary)' }}
-          >
-            Interactive Product Preview
-          </span>
-          <h2
-            className="font-display font-bold text-balance text-2xl leading-tight sm:text-3xl lg:text-[2.125rem] mt-2"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            Manage <span className="hl-mark">pending work</span>, not unread counts.
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
-            Explore a live interactive preview of the InBoxta workspace. Switch views, inspect
-            extracted deadlines, verify AI reply completeness, and approve drafts.
-          </p>
-        </div>
-
-        {/* Full App Window Frame */}
-        <div
-          className="rounded-2xl border overflow-hidden surface-transition"
-          style={{
-            backgroundColor: 'var(--surface-primary)',
-            borderColor: 'var(--border-subtle)',
-            boxShadow: 'var(--shadow-lg)',
-          }}
+// --- PRODUCT SHOWCASE ---
+const ProductShowcase = () => (
+  <section className="product-showcase-section py-8 sm:py-10 lg:py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-3xl mb-5">
+        <span
+          className="text-xs font-mono-code uppercase tracking-widest font-semibold"
+          style={{ color: 'var(--accent-primary)' }}
         >
-          {/* App Top Bar */}
-          <div
-            className="px-4 sm:px-6 py-3.5 border-b flex flex-wrap items-center justify-between gap-3"
-            style={{
-              backgroundColor: 'var(--surface-secondary)',
-              borderColor: 'var(--border-subtle)',
-            }}
-          >
-            <div className="flex items-center gap-3">
-              <InBoxtaLogo size={24} wordmark={false} decorative />
-              <span className="font-display font-bold text-sm" style={{ color: 'var(--text-primary)' }}>
-                InBoxta Command Center
-              </span>
-              <span
-                className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono-code px-2 py-0.5 rounded-md border"
-                style={{
-                  backgroundColor: 'var(--surface-primary)',
-                  borderColor: 'var(--border-subtle)',
-                  color: 'var(--text-secondary)',
-                }}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                alex@company.com (Gmail Synced)
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="text-xs hidden md:inline" style={{ color: 'var(--text-secondary)' }}>
-                Interactive Demo Mode
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setCompletedWorkIds([]);
-                  setApprovedDraftIds([]);
-                  setActiveNav('overview');
-                  setPriorityFilter('ALL');
-                }}
-                className="px-2.5 py-1 rounded-lg border text-xs font-medium flex items-center gap-1.5 cursor-pointer"
-                style={{
-                  backgroundColor: 'var(--surface-primary)',
-                  borderColor: 'var(--border-subtle)',
-                  color: 'var(--text-secondary)',
-                }}
-              >
-                <RefreshCw className="w-3 h-3" />
-                Reset Demo
-              </button>
-            </div>
-          </div>
-
-          {/* Main Dashboard Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Sidebar Navigation */}
-            <aside
-              className="lg:col-span-3 border-b lg:border-b-0 lg:border-r p-3 sm:p-4 lg:max-h-[calc(100svh_-_140px)] lg:overflow-y-auto"
-              style={{
-                backgroundColor: 'var(--surface-secondary)',
-                borderColor: 'var(--border-subtle)',
-              }}
-            >
-              <div className="text-[11px] font-mono-code uppercase tracking-wider px-2.5 mb-2" style={{ color: 'var(--text-secondary)' }}>
-                Work Queues
-              </div>
-              <nav className="flex lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0" aria-label="Dashboard Preview Navigation">
-                {sidebarItems.map((item) => {
-                  const Icon = item.icon;
-                  const active = activeNav === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setActiveNav(item.id)}
-                      className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-all cursor-pointer"
-                      style={{
-                        backgroundColor: active ? 'var(--accent-fill)' : 'transparent',
-                        color: active ? 'var(--on-accent)' : 'var(--text-secondary)',
-                      }}
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <Icon className="w-4 h-4 shrink-0" />
-                        <span>{item.label}</span>
-                      </span>
-                      {item.badge !== undefined && (
-                        <span
-                          className="text-[10px] font-mono-code px-1.5 py-0.5 rounded-md"
-                          style={{
-                            backgroundColor: active ? 'rgba(10,10,10,0.12)' : 'var(--surface-primary)',
-                            color: active ? 'var(--on-accent)' : 'var(--text-primary)',
-                          }}
-                        >
-                          {item.badge}
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
-              </nav>
-
-              {/* Recent Important Decisions Mini-Widget */}
-              <div
-                className="hidden lg:block mt-5 pt-4 border-t"
-                style={{ borderColor: 'var(--border-subtle)' }}
-              >
-                <div className="text-[11px] font-mono-code uppercase tracking-wider px-1 mb-2.5 flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
-                  <BookmarkCheck className="w-3.5 h-3.5" style={{ color: 'var(--accent-primary)' }} />
-                  Recent Decisions
-                </div>
-                <div className="space-y-2.5">
-                  {recentDecisions.map((d, i) => (
-                    <div
-                      key={i}
-                      className="p-2.5 rounded-xl border text-xs"
-                      style={{
-                        backgroundColor: 'var(--surface-primary)',
-                        borderColor: 'var(--border-subtle)',
-                      }}
-                    >
-                      <p className="font-medium leading-snug" style={{ color: 'var(--text-primary)' }}>
-                        {d.decision}
-                      </p>
-                      <p className="text-[10px] mt-1" style={{ color: 'var(--text-secondary)' }}>
-                        {d.source}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </aside>
-
-            {/* Main Workspace Content */}
-            <div className="lg:col-span-9 p-4 sm:p-5 space-y-4 lg:max-h-[calc(100svh_-_140px)] lg:overflow-y-auto">
-              {/* Top Pending Work Statistics Strip */}
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                {[
-                  { label: 'Pending Actions', value: stats.pendingActions, accent: 'var(--accent-primary)' },
-                  { label: 'Overdue', value: stats.overdue, accent: '#EF4444' },
-                  { label: 'Due Today', value: stats.dueToday, accent: '#D97706' },
-                  { label: 'AI Drafts Ready', value: stats.draftsReady, accent: 'var(--accent-secondary)' },
-                  { label: 'Waiting Response', value: stats.waitingResponse, accent: 'var(--text-primary)' },
-                ].map((stat, i) => (
-                  <div
-                    key={i}
-                    className="p-3 rounded-xl border"
-                    style={{
-                      backgroundColor: 'var(--surface-secondary)',
-                      borderColor: 'var(--border-subtle)',
-                    }}
-                  >
-                    <div className="text-[11px] font-medium" style={{ color: 'var(--text-secondary)' }}>
-                      {stat.label}
-                    </div>
-                    <div
-                      className="font-display font-bold text-xl mt-0.5"
-                      style={{ color: stat.accent }}
-                    >
-                      {stat.value}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Deadline Timeline Strip */}
-              <div
-                className="p-3 rounded-xl border"
-                style={{
-                  backgroundColor: 'var(--surface-secondary)',
-                  borderColor: 'var(--border-subtle)',
-                }}
-              >
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="text-xs font-semibold flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
-                    <Calendar className="w-3.5 h-3.5" style={{ color: 'var(--accent-primary)' }} />
-                    Extracted Deadline Timeline
-                  </span>
-                  <span className="text-[11px] font-mono-code" style={{ color: 'var(--text-secondary)' }}>
-                    Synced from email commitments
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  {timelineMilestones.map((m, idx) => (
-                    <div
-                      key={idx}
-                      className="p-2 rounded-lg border flex flex-col justify-between"
-                      style={{
-                        backgroundColor: 'var(--surface-primary)',
-                        borderColor: 'var(--border-subtle)',
-                      }}
-                    >
-                      <div className="flex items-center justify-between text-[10px] font-mono-code">
-                        <span style={{ color: 'var(--accent-primary)' }}>{m.time}</span>
-                        <span style={{ color: 'var(--text-secondary)' }}>{m.status}</span>
-                      </div>
-                      <div className="text-xs font-medium mt-1 truncate" style={{ color: 'var(--text-primary)' }}>
-                        {m.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Conditional Ask AI View or Work Queue + Draft Inspector */}
-              {activeNav === 'askai' ? (
-                <div
-                  className="rounded-xl border p-5 space-y-4"
-                  style={{
-                    backgroundColor: 'var(--surface-secondary)',
-                    borderColor: 'var(--border-subtle)',
-                  }}
-                >
-                  <div className="flex items-center gap-2">
-                    <Bot className="w-5 h-5" style={{ color: 'var(--accent-primary)' }} />
-                    <h3 className="font-display font-bold text-base" style={{ color: 'var(--text-primary)' }}>
-                      Ask AI Assistant — Scoped to Your Mailbox
-                    </h3>
-                  </div>
-                  <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                    Query commitments, deadlines, blockers, or decisions across your email threads.
-                  </p>
-                  <form onSubmit={handleAskAiSubmit} className="flex flex-col sm:flex-row gap-2">
-                    <input
-                      type="text"
-                      value={askAiQuery}
-                      onChange={(e) => setAskAiQuery(e.target.value)}
-                      aria-label="Ask AI about your inbox commitments"
-                      className="flex-1 px-3.5 py-2.5 rounded-xl border text-xs focus:outline-none"
-                      style={{
-                        backgroundColor: 'var(--surface-primary)',
-                        borderColor: 'var(--border-subtle)',
-                        color: 'var(--text-primary)',
-                      }}
-                    />
-                    <button
-                      type="submit"
-                      className="btn-accent px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer"
-                    >
-                      Ask InBoxta
-                    </button>
-                  </form>
-                  <div className="flex flex-wrap gap-2">
-                    {[
-                      'What commitments did I make to Elena Chen this week?',
-                      'Which overdue items are blocking deals?',
-                      'Summarize Marcus Vance MSA follow-up status',
-                    ].map((preset) => (
-                      <button
-                        key={preset}
-                        type="button"
-                        onClick={() => setAskAiQuery(preset)}
-                        className="text-[11px] px-2.5 py-1 rounded-lg border cursor-pointer"
-                        style={{
-                          backgroundColor: 'var(--surface-primary)',
-                          borderColor: 'var(--border-subtle)',
-                          color: 'var(--text-secondary)',
-                        }}
-                      >
-                        {preset}
-                      </button>
-                    ))}
-                  </div>
-                  <div
-                    className="p-4 rounded-xl border text-xs leading-relaxed"
-                    style={{
-                      backgroundColor: 'var(--surface-primary)',
-                      borderColor: 'var(--accent-primary)',
-                      color: 'var(--text-primary)',
-                    }}
-                  >
-                    <div className="font-semibold mb-1 flex items-center gap-1.5" style={{ color: 'var(--accent-primary)' }}>
-                      <Sparkles className="w-3.5 h-3.5" />
-                      Workspace Answer
-                    </div>
-                    {askAiResponse}
-                  </div>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
-                  {/* Left: Actionable Work Queue */}
-                  <div className="xl:col-span-6 space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>
-                        Actionable Queue ({filteredItems.length})
-                      </span>
-                      <div className="flex items-center gap-1">
-                        {['ALL', 'CRITICAL', 'OVERDUE'].map((f) => (
-                          <button
-                            key={f}
-                            type="button"
-                            onClick={() => setPriorityFilter(f)}
-                            className="px-2 py-1 rounded-md text-[10px] font-mono-code cursor-pointer border"
-                            style={{
-                              backgroundColor:
-                                priorityFilter === f ? 'var(--accent-fill)' : 'var(--surface-secondary)',
-                              borderColor:
-                                priorityFilter === f ? 'var(--accent-fill)' : 'var(--border-subtle)',
-                              color: priorityFilter === f ? 'var(--on-accent)' : 'var(--text-secondary)',
-                            }}
-                          >
-                            {f}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="space-y-2.5">
-                      {filteredItems.map((item) => {
-                        const isSelected = selectedItem?.id === item.id;
-                        const isDone = completedWorkIds.includes(item.id);
-                        return (
-                          <div
-                            key={item.id}
-                            onClick={() => setSelectedItemId(item.id)}
-                            className="p-3 rounded-xl border transition-all cursor-pointer"
-                            style={{
-                              backgroundColor: isSelected
-                                ? 'var(--accent-tint)'
-                                : 'var(--surface-secondary)',
-                              borderColor: isSelected
-                                ? 'var(--accent-primary)'
-                                : 'var(--border-subtle)',
-                              opacity: isDone ? 0.6 : 1,
-                            }}
-                          >
-                            <div className="flex items-start justify-between gap-2">
-                              <div className="flex items-start gap-2.5">
-                                <button
-                                  type="button"
-                                  aria-label={`Mark "${item.title}" complete`}
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    handleToggleComplete(item.id);
-                                  }}
-                                  className="mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0 cursor-pointer"
-                                  style={{
-                                    backgroundColor: isDone ? '#10B981' : 'var(--surface-primary)',
-                                    borderColor: isDone ? '#10B981' : 'var(--border-subtle)',
-                                    color: '#FFFFFF',
-                                  }}
-                                >
-                                  {isDone && <Check className="w-3 h-3" />}
-                                </button>
-                                <div>
-                                  <p
-                                    className={`text-xs font-semibold leading-snug ${
-                                      isDone ? 'line-through' : ''
-                                    }`}
-                                    style={{ color: 'var(--text-primary)' }}
-                                  >
-                                    {item.title}
-                                  </p>
-                                  <p className="text-[11px] mt-1" style={{ color: 'var(--text-secondary)' }}>
-                                    From {item.sender} • {item.project}
-                                  </p>
-                                </div>
-                              </div>
-                              <span
-                                className="text-[10px] font-mono-code px-2 py-0.5 rounded shrink-0"
-                                style={{
-                                  backgroundColor:
-                                    item.urgency === 'Overdue'
-                                      ? 'rgba(239, 68, 68, 0.14)'
-                                      : 'var(--surface-primary)',
-                                  color:
-                                    item.urgency === 'Overdue'
-                                      ? '#EF4444'
-                                      : 'var(--accent-primary)',
-                                }}
-                              >
-                                {item.dueLabel}
-                              </span>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Right: Selected Work & Reply Completeness Inspector */}
-                  <div
-                    className="xl:col-span-6 rounded-xl border p-3.5 flex flex-col justify-between"
-                    style={{
-                      backgroundColor: 'var(--surface-secondary)',
-                      borderColor: 'var(--border-subtle)',
-                    }}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
-                        <div>
-                          <span className="text-[10px] font-mono-code uppercase" style={{ color: 'var(--accent-primary)' }}>
-                            Selected Work Item • {selectedItem.project}
-                          </span>
-                          <h4 className="text-sm font-bold mt-0.5" style={{ color: 'var(--text-primary)' }}>
-                            {selectedItem.subject}
-                          </h4>
-                        </div>
-                      </div>
-
-                      {/* Blocker / Context Pill */}
-                      <div
-                        className="mt-3 p-2.5 rounded-lg border text-xs flex items-center gap-2"
-                        style={{
-                          backgroundColor: 'var(--surface-primary)',
-                          borderColor: 'var(--border-subtle)',
-                          color: 'var(--text-secondary)',
-                        }}
-                      >
-                        <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-amber-500" />
-                        <span>{selectedItem.blocker}</span>
-                      </div>
-
-                      {/* Reply Completeness Checker */}
-                      <div className="mt-3.5">
-                        <div className="text-[11px] font-semibold mb-1.5 flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
-                          <FileCheck2 className="w-3.5 h-3.5" style={{ color: 'var(--accent-primary)' }} />
-                          Reply Completeness Checker
-                        </div>
-                        <div className="space-y-1">
-                          {selectedItem.questionsDetected.map((q, idx) => (
-                            <div key={idx} className="flex items-center gap-2 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                              <span>{q}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* AI Reply Draft Box */}
-                      {selectedItem.hasDraft ? (
-                        <div className="mt-3.5">
-                          <div className="flex items-center justify-between text-[11px] mb-1.5">
-                            <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
-                              AI Prepared Reply Draft
-                            </span>
-                            <span style={{ color: 'var(--text-secondary)' }}>
-                              Human approval required
-                            </span>
-                          </div>
-                          <pre
-                            className="p-3 rounded-lg border text-[11px] font-sans whitespace-pre-wrap leading-relaxed"
-                            style={{
-                              backgroundColor: 'var(--surface-primary)',
-                              borderColor: 'var(--border-subtle)',
-                              color: 'var(--text-primary)',
-                            }}
-                          >
-                            {selectedItem.aiDraft}
-                          </pre>
-                        </div>
-                      ) : (
-                        <div
-                          className="mt-4 p-3 rounded-lg border text-xs"
-                          style={{
-                            backgroundColor: 'var(--surface-primary)',
-                            borderColor: 'var(--border-subtle)',
-                            color: 'var(--text-secondary)',
-                          }}
-                        >
-                          No outbound reply needed right now — InBoxta is monitoring for David Kim’s
-                          response and will alert you if overdue.
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Action Footer */}
-                    {selectedItem.hasDraft && (
-                      <div className="mt-4 pt-3 border-t flex items-center justify-between gap-2" style={{ borderColor: 'var(--border-subtle)' }}>
-                        <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                          Sends via your connected Gmail
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => handleApproveDraft(selectedItem.id)}
-                          className="px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-all"
-                          style={{
-                            color: approvedDraftIds.includes(selectedItem.id) ? '#FFFFFF' : 'var(--on-accent)',
-                            backgroundColor: approvedDraftIds.includes(selectedItem.id)
-                              ? '#15803D'
-                              : 'var(--accent-fill)',
-                          }}
-                        >
-                          {approvedDraftIds.includes(selectedItem.id) ? (
-                            <>
-                              <Check className="w-3.5 h-3.5" />
-                              Approved & Sent
-                            </>
-                          ) : (
-                            <>
-                              <Send className="w-3.5 h-3.5" />
-                              Approve & Send Reply
-                            </>
-                          )}
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
+          Product Demonstration
+        </span>
+        <h2
+          className="font-display font-bold text-balance text-2xl leading-tight sm:text-3xl lg:text-[2.125rem] mt-2"
+          style={{ color: 'var(--text-primary)' }}
+        >
+          Manage <span className="hl-mark">pending work</span>, not unread counts.
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
+          Watch a short demonstration of the InBoxta workspace, from incoming email to prioritized work and ready-to-approve drafts.
+        </p>
       </div>
-    </section>
-  );
-};
-
-// --- AI WORK CAPABILITIES SECTION ---
-type CapabilityFeature = {
-  num: string;
-  title: string;
-  desc: string;
-  badge: string;
-  icon: typeof Layers;
-};
-
+      <div
+        className="mx-auto w-full max-w-[600px] overflow-hidden rounded-xl border surface-transition"
+        style={{
+          backgroundColor: 'var(--surface-primary)',
+          borderColor: 'var(--border-subtle)',
+          boxShadow: 'var(--shadow-md)',
+        }}
+      >
+        <video
+          src="/assets/video.mp4"
+          poster="/assets/inboxta-hero-flow-video-poster.jpg"
+          width={1280}
+          height={720}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label="InBoxta product demonstration"
+          className="block h-auto w-full"
+          style={{ aspectRatio: '16 / 9', filter: 'brightness(1.05) contrast(1.08) saturate(1.12)' }}
+        />
+      </div>
+    </div>
+  </section>
+);
 const FeaturesSection = () => {
   const features = [
     { num: '01', title: 'Smart Email Categorization', desc: 'Organize important emails automatically.', icon: Layers },
@@ -4529,67 +3849,67 @@ const PricingSection = ({ onOpenModal }) => {
   const plans = [
     {
       name: 'Individual Free',
-      tagline: 'Start moving from inbox noise to structured actions.',
+      tagline: 'Get started with smarter email organization.',
       pricePlaceholder: '$0 / Free Tier',
       priceNote: 'Configurable starter allowance',
       highlighted: false,
       cta: 'Start Free',
       specs: [
-        { label: 'Mailbox limits', value: '1 Gmail mailbox' },
-        { label: 'AI analysis limits', value: 'Starter monthly quota' },
-        { label: 'AI reply drafts', value: 'Standard reply drafts' },
-        { label: 'AI capabilities', value: 'Categorization, Action & Deadline detection' },
-        { label: 'Team features', value: 'Individual workspace' },
-        { label: 'BYOK availability', value: 'Not included' },
+        '1 Gmail mailbox',
+        'Starter monthly AI quota',
+        'Standard AI reply drafts',
+        'Email categorization',
+        'Action & deadline detection',
+        'Individual workspace',
       ],
     },
     {
       name: 'Individual Pro',
-      tagline: 'Full Pending Work Zero intelligence for busy professionals.',
+      tagline: 'Advanced AI assistance for busy professionals.',
       pricePlaceholder: '$[Configurable] / mo',
       priceNote: 'Managed AI quota included',
       highlighted: true,
       badge: 'Most Popular',
       cta: 'Start Pro Trial',
       specs: [
-        { label: 'Mailbox limits', value: '1 Gmail mailbox' },
-        { label: 'AI analysis limits', value: 'Expanded high-volume quota' },
-        { label: 'AI reply drafts', value: 'Full drafts + Reply Completeness Checker' },
-        { label: 'AI capabilities', value: 'Full suite: Follow-ups, Commitments, Ask AI' },
-        { label: 'Team features', value: 'Individual workspace' },
-        { label: 'BYOK availability', value: 'Not included (Managed AI)' },
+        '1 Gmail mailbox',
+        'Expanded high-volume AI quota',
+        'Full AI reply drafts',
+        'Reply Completeness Checker',
+        'Follow-ups & commitment tracking',
+        'Ask AI capabilities',
       ],
     },
     {
       name: 'Individual BYOK',
-      tagline: 'Bring Your Own API Key for direct model billing & control.',
+      tagline: 'Use your own API key with greater billing control.',
       pricePlaceholder: '$[Configurable] / mo',
       priceNote: 'Platform license + your API key',
       highlighted: false,
       cta: 'Select BYOK',
       specs: [
-        { label: 'Mailbox limits', value: '1 Gmail mailbox' },
-        { label: 'AI analysis limits', value: 'Governed by your own API key limits' },
-        { label: 'AI reply drafts', value: 'Full drafts + Reply Completeness Checker' },
-        { label: 'AI capabilities', value: 'Full AI work & project suite' },
-        { label: 'Team features', value: 'Individual workspace' },
-        { label: 'BYOK availability', value: 'Included (Encrypted key storage)' },
+        '1 Gmail mailbox',
+        'Bring your own API key',
+        'Limits based on your API key',
+        'Full AI reply drafts',
+        'Reply Completeness Checker',
+        'Encrypted API key storage',
       ],
     },
     {
       name: 'Business',
-      tagline: 'Shared project alignment with strict private mailbox isolation.',
+      tagline: 'Coordinate team email and project work in one place.',
       pricePlaceholder: 'Custom / Per Seat',
       priceNote: 'Configurable workspace limits',
       highlighted: false,
       cta: 'Contact Sales',
       specs: [
-        { label: 'Mailbox limits', value: 'Multi-mailbox team seats' },
-        { label: 'AI analysis limits', value: 'Organization-wide configurable pools' },
-        { label: 'AI reply drafts', value: 'Full drafts + Completeness Checker' },
-        { label: 'AI capabilities', value: 'Full suite + Blocker & Decision tracking' },
-        { label: 'Team features', value: 'Role-based admin controls (zero email reading)' },
-        { label: 'BYOK availability', value: 'Optional (Managed or Org BYOK)' },
+        'Multi-mailbox team support',
+        'Organization-wide AI usage limits',
+        'Full AI reply drafts',
+        'Blocker & decision tracking',
+        'Role-based admin controls',
+        'Optional Managed AI or Organization BYOK',
       ],
     },
   ];
@@ -4668,13 +3988,8 @@ const PricingSection = ({ onOpenModal }) => {
                 {/* Spec Comparison List */}
                 <ul className="mt-4 space-y-2.5">
                   {plan.specs.map((spec, idx) => (
-                    <li key={idx} className="text-xs">
-                      <div className="font-medium" style={{ color: 'var(--text-secondary)' }}>
-                        {spec.label}
-                      </div>
-                      <div className="font-semibold mt-0.5" style={{ color: 'var(--text-primary)' }}>
-                        {spec.value}
-                      </div>
+                    <li key={idx} className="text-xs font-semibold leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                      {spec}
                     </li>
                   ))}
                 </ul>
