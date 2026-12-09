@@ -20,6 +20,7 @@ import {
   ChevronRight,
   ChevronDown,
   Check,
+  Pencil,
   X,
   Sun,
   Moon,
@@ -3082,294 +3083,328 @@ const WorkflowCard = ({
   );
 };
 
+// Premium soft-3D workflow illustrations (one per step). Same 240×220 canvas, platform, orbit ring and float animation as
+// before; each step has its own palette (ivory/silver/champagne · white/lavender/blue · ivory/sage/champagne ·
+// champagne/emerald/ivory). Colours are fixed so the objects keep their identity in both themes; only shadows and rim
+// light adapt via CSS variables.
+const HIW_ART_EDGES: Record<number, { light: string; mid: string; deep: string; glow: string }> = {
+  1: { light: '#F1DFB8', mid: '#D9BC85', deep: '#B8955E', glow: '#E7C98F' }, // champagne gold
+  2: { light: '#E3E9F3', mid: '#B9C6DA', deep: '#8E9FBA', glow: '#B8C7E6' }, // silver-blue
+  3: { light: '#DCE7D6', mid: '#AFC5A7', deep: '#839F7B', glow: '#A9C6A0' }, // sage
+  4: { light: '#D4E5D9', mid: '#9DBFA8', deep: '#6F967D', glow: '#6DB38A' }, // emerald / sage
+};
+
+const WorkflowIsometricArt = ({ stage }: { stage: number }) => {
+  const id = `hiw-iso-${stage}`;
+  const edge = HIW_ART_EDGES[stage];
+  const ring = 'rotate(-7 120 111)';
+  return (
+    <svg className={`hiw-flow-art hiw-flow-art--${stage}`} viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        {/* platform */}
+        <linearGradient id={`${id}-top`} x1="60" y1="124" x2="170" y2="192" gradientUnits="userSpaceOnUse"><stop stopColor="#FFFFFF" /><stop offset=".55" stopColor="#FBF8F1" /><stop offset="1" stopColor="#EEE8DC" /></linearGradient>
+        <linearGradient id={`${id}-inset`} x1="80" y1="132" x2="150" y2="184" gradientUnits="userSpaceOnUse"><stop stopColor="#F6F2EA" /><stop offset="1" stopColor="#FFFFFF" /></linearGradient>
+        <linearGradient id={`${id}-side-a`} x1="30" y1="160" x2="120" y2="205" gradientUnits="userSpaceOnUse"><stop stopColor={edge.light} /><stop offset=".6" stopColor={edge.mid} /><stop offset="1" stopColor={edge.deep} /></linearGradient>
+        <linearGradient id={`${id}-side-b`} x1="120" y1="200" x2="210" y2="160" gradientUnits="userSpaceOnUse"><stop stopColor={edge.deep} /><stop offset=".45" stopColor={edge.mid} /><stop offset="1" stopColor={edge.light} /></linearGradient>
+        {/* orbit + beads */}
+        <linearGradient id={`${id}-orbit`} x1="24" y1="90" x2="216" y2="130" gradientUnits="userSpaceOnUse"><stop stopColor="var(--hiw-orbit-a)" /><stop offset=".5" stopColor="var(--hiw-orbit-b)" /><stop offset="1" stopColor="var(--hiw-orbit-a)" /></linearGradient>
+        <radialGradient id={`${id}-bead`} cx=".35" cy=".3" r=".75"><stop stopColor="#FFFBEF" /><stop offset=".45" stopColor="#EBD3A2" /><stop offset="1" stopColor="#B38B52" /></radialGradient>
+        <clipPath id={`${id}-front`}><rect x="-20" y="111" width="280" height="80" transform={ring} /></clipPath>
+        {/* materials */}
+        <linearGradient id={`${id}-ivory`} x1="80" y1="52" x2="150" y2="132" gradientUnits="userSpaceOnUse"><stop stopColor="#FFFFFF" /><stop offset=".6" stopColor="#FBF8F2" /><stop offset="1" stopColor="#ECE6DA" /></linearGradient>
+        <linearGradient id={`${id}-silver`} x1="90" y1="64" x2="140" y2="100" gradientUnits="userSpaceOnUse"><stop stopColor="#EEF0F4" /><stop offset="1" stopColor="#BCC2CE" /></linearGradient>
+        <linearGradient id={`${id}-silver-low`} x1="90" y1="90" x2="150" y2="122" gradientUnits="userSpaceOnUse"><stop stopColor="#F4F5F8" /><stop offset="1" stopColor="#D8DCE4" /></linearGradient>
+        <linearGradient id={`${id}-champ`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FAEBC6" /><stop offset=".5" stopColor="#DFBF83" /><stop offset="1" stopColor="#B68E56" /></linearGradient>
+        <linearGradient id={`${id}-lav`} x1="124" y1="82" x2="166" y2="122" gradientUnits="userSpaceOnUse"><stop stopColor="#F3EEFC" /><stop offset=".55" stopColor="#D9CCF4" /><stop offset="1" stopColor="#B7A2E4" /></linearGradient>
+        <linearGradient id={`${id}-violet`} x1="134" y1="92" x2="156" y2="112" gradientUnits="userSpaceOnUse"><stop stopColor="#8B6AD6" /><stop offset="1" stopColor="#5B3FA6" /></linearGradient>
+        <linearGradient id={`${id}-sage`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#B9D1B1" /><stop offset="1" stopColor="#6F946A" /></linearGradient>
+        <linearGradient id={`${id}-emerald`} x1="100" y1="58" x2="142" y2="150" gradientUnits="userSpaceOnUse"><stop stopColor="#4FA578" /><stop offset=".55" stopColor="#2C7A53" /><stop offset="1" stopColor="#175538" /></linearGradient>
+        <linearGradient id={`${id}-shield`} x1="78" y1="44" x2="164" y2="160" gradientUnits="userSpaceOnUse"><stop stopColor="#FBEFCF" /><stop offset=".45" stopColor="#E2C387" /><stop offset="1" stopColor="#B08750" /></linearGradient>
+        <linearGradient id={`${id}-gloss`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#FFFFFF" stopOpacity=".75" /><stop offset="1" stopColor="#FFFFFF" stopOpacity="0" /></linearGradient>
+        <radialGradient id={`${id}-glow`} cx=".5" cy=".5" r=".5"><stop stopColor={edge.glow} stopOpacity=".55" /><stop offset="1" stopColor={edge.glow} stopOpacity="0" /></radialGradient>
+        <filter id={`${id}-shadow`} x="20" y="20" width="200" height="190" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="7" stdDeviation="6" floodColor="var(--hiw-shadow)" floodOpacity=".24" /><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" floodColor="var(--hiw-shadow)" floodOpacity=".16" /></filter>
+        <filter id={`${id}-soft`} x="0" y="100" width="240" height="120" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="7" /></filter>
+        <filter id={`${id}-ao`} x="40" y="120" width="160" height="60" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="5" /></filter>
+      </defs>
+
+      {/* ground shadow + platform */}
+      <ellipse cx="120" cy="190" rx="86" ry="15" fill="var(--hiw-shadow)" opacity=".2" filter={`url(#${id}-soft)`} />
+      <ellipse cx="120" cy="188" rx="74" ry="11" fill={edge.glow} opacity=".16" filter={`url(#${id}-soft)`} />
+      <path d="m30 157 90 35v13l-90-35z" fill={`url(#${id}-side-a)`} />
+      <path d="m120 192 90-35v13l-90 35z" fill={`url(#${id}-side-b)`} />
+      <path d="m30 157 90 35 90-35" stroke="#FFFFFF" strokeOpacity=".85" strokeWidth="1.1" />
+      <path d="m30 170 90 35 90-35" stroke={edge.deep} strokeOpacity=".5" strokeWidth=".8" />
+      <path d="m30 157 90-35 90 35-90 35z" fill={`url(#${id}-top)`} stroke={edge.mid} strokeOpacity=".7" strokeWidth=".9" />
+      <path d="m46 157 74-28.8 74 28.8-74 28.8z" fill={`url(#${id}-inset)`} stroke="#FFFFFF" strokeWidth="1" />
+      <path d="m46 157 74-28.8 74 28.8" stroke={edge.mid} strokeOpacity=".32" strokeWidth=".7" />
+      <path d="m32 157 88-34" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" />
+      <ellipse cx="120" cy="153" rx="40" ry="9" fill="var(--hiw-shadow)" opacity=".2" filter={`url(#${id}-ao)`} />
+      {stage === 4 && <ellipse cx="120" cy="150" rx="56" ry="16" fill={`url(#${id}-glow)`} />}
+
+      {/* orbit — back half (behind the object) */}
+      <ellipse cx="120" cy="111" rx="96" ry="35" stroke={`url(#${id}-orbit)`} strokeOpacity="var(--hiw-orbit-back)" strokeWidth="1.15" transform={ring} />
+
+      {stage === 1 && (
+        <g className="hiw-flow-object" filter={`url(#${id}-shadow)`}>
+          {/* thickness */}
+          <path d="M86 70c0-5 4-9 9-9h62c5 0 9 4 9 9v48c0 5-4 9-9 9H95c-5 0-9-4-9-9V70Z" fill="#C9CED8" />
+          {/* body */}
+          <path d="M80 66c0-5 4-9 9-9h62c5 0 9 4 9 9v48c0 5-4 9-9 9H89c-5 0-9-4-9-9V66Z" fill={`url(#${id}-ivory)`} stroke="#E3DCCB" strokeWidth=".8" />
+          {/* lower folds */}
+          <path d="M81.5 119.5 113 93.5c4-3.3 10-3.3 14 0l31.5 26" fill={`url(#${id}-silver-low)`} stroke="#CDD2DC" strokeWidth=".8" strokeLinejoin="round" />
+          {/* top flap */}
+          <path d="M82 62.5 115.2 91c2.8 2.4 6.8 2.4 9.6 0L158 62.5c-1.4-3.4-4.6-5.5-8.4-5.5H90.4c-3.8 0-7 2.1-8.4 5.5Z" fill={`url(#${id}-silver)`} />
+          <path d="M82 62.5 115.2 91c2.8 2.4 6.8 2.4 9.6 0L158 62.5" stroke="#C9A467" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M88 59.5h62" stroke="#FFFFFF" strokeOpacity=".9" strokeWidth="1.2" strokeLinecap="round" />
+          {/* notification badge */}
+          <circle cx="157" cy="58" r="12.5" fill="#B68E56" opacity=".35" transform="translate(1.5 2)" />
+          <circle cx="157" cy="58" r="12" fill={`url(#${id}-champ)`} stroke="#FFFFFF" strokeWidth="2" />
+          <path d="M151.5 58h11m-5.5-5.5v11" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" />
+          <ellipse cx="153" cy="52.5" rx="4.5" ry="2.2" fill="#FFFFFF" opacity=".55" />
+        </g>
+      )}
+
+      {stage === 2 && (
+        <g className="hiw-flow-object" filter={`url(#${id}-shadow)`}>
+          {/* back page */}
+          <g transform="rotate(-7 98 92)">
+            <rect x="72" y="60" width="52" height="64" rx="6" fill="#C7CEDB" transform="translate(3 3)" />
+            <rect x="72" y="60" width="52" height="64" rx="6" fill={`url(#${id}-silver-low)`} stroke="#D3D9E3" strokeWidth=".8" />
+          </g>
+          {/* front page */}
+          <rect x="88" y="54" width="56" height="70" rx="6.5" fill="#CBD2DE" transform="translate(3.5 3.5)" />
+          <rect x="88" y="54" width="56" height="70" rx="6.5" fill={`url(#${id}-ivory)`} stroke="#DCE1EA" strokeWidth=".8" />
+          <path d="M97 66h30m-30 9h38m-38 9h26m-26 9h33m-33 9h20" stroke="#C6D3E8" strokeWidth="3" strokeLinecap="round" />
+          <path d="M97 66h18" stroke="#A9BCDD" strokeWidth="3" strokeLinecap="round" />
+          <path d="M91 56.5h50" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" />
+          {/* AI tile */}
+          <rect x="125" y="86" width="42" height="38" rx="10" fill="#A28CD6" transform="translate(2.5 3.5)" />
+          <rect x="125" y="86" width="42" height="38" rx="10" fill={`url(#${id}-lav)`} stroke="#B7A3E5" strokeWidth="1" />
+          <rect x="127" y="88" width="38" height="14" rx="7" fill={`url(#${id}-gloss)`} opacity=".7" />
+          <text x="146" y="111.5" textAnchor="middle" fontFamily="'Plus Jakarta Sans', Inter, sans-serif" fontSize="17" fontWeight="800" letterSpacing="-.5" fill={`url(#${id}-violet)`}>AI</text>
+          {/* sparkles */}
+          <path d="m168 58 2.2 6.3 6.3 2.2-6.3 2.2-2.2 6.3-2.2-6.3-6.3-2.2 6.3-2.2 2.2-6.3Z" fill="#C9D7EE" stroke="#FFFFFF" strokeWidth=".8" />
+          <path d="m178 78 1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7-3.7-1.3 3.7-1.3 1.3-3.7Z" fill="#B7C3D6" />
+          <path d="m172 104 1.1 3 3 1.1-3 1.1-1.1 3-1.1-3-3-1.1 3-1.1 1.1-3Z" fill="#C8B9EC" />
+        </g>
+      )}
+
+      {stage === 3 && (
+        <g className="hiw-flow-object" filter={`url(#${id}-shadow)`}>
+          {/* checklist card */}
+          <rect x="76" y="54" width="64" height="72" rx="8" fill="#D8D2C4" transform="translate(4 4)" />
+          <rect x="76" y="54" width="64" height="72" rx="8" fill={`url(#${id}-ivory)`} stroke="#E2DBCB" strokeWidth=".8" />
+          <path d="M80 56.5h56" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" />
+          {[66, 85, 104].map((y) => (
+            <g key={y}>
+              <rect x="85" y={y} width="13" height="13" rx="3.4" fill="#5F8459" opacity=".35" transform="translate(.8 1.2)" />
+              <rect x="85" y={y} width="13" height="13" rx="3.4" fill={`url(#${id}-sage)`} />
+              <path d={`m88.3 ${y + 6.8} 2.4 2.4 4.6-5`} stroke="#FFFFFF" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={`M104 ${y + 4.5}h26m-26 5.5h17`} stroke="#D3D5D9" strokeWidth="2.6" strokeLinecap="round" />
+            </g>
+          ))}
+          {/* calendar */}
+          <rect x="124" y="82" width="44" height="42" rx="8" fill="#B89660" opacity=".45" transform="translate(3 3.5)" />
+          <rect x="124" y="82" width="44" height="42" rx="8" fill={`url(#${id}-ivory)`} stroke="#E0D4BC" strokeWidth=".8" />
+          <path d="M124 90c0-4.4 3.6-8 8-8h28c4.4 0 8 3.6 8 8v6h-44v-6Z" fill={`url(#${id}-champ)`} />
+          <path d="M128 84.5h36" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="1.1" strokeLinecap="round" />
+          <rect x="133" y="77" width="4.4" height="10" rx="2.2" fill="#B08750" /><rect x="154.6" y="77" width="4.4" height="10" rx="2.2" fill="#B08750" />
+          {[[134, 103], [146, 103], [158, 103], [134, 114], [146, 114]].map(([cx, cy]) => <rect key={`${cx}-${cy}`} x={cx - 3} y={cy - 3} width="6" height="6" rx="1.6" fill="#D7CDBB" />)}
+          <rect x="155" y="111" width="6" height="6" rx="1.6" fill="#D2AC6A" />
+        </g>
+      )}
+
+      {stage === 4 && (
+        <g className="hiw-flow-object" filter={`url(#${id}-shadow)`}>
+          {/* green ambient */}
+          <ellipse cx="120" cy="100" rx="44" ry="48" fill={`url(#${id}-glow)`} opacity=".7" />
+          {/* shield: champagne rim */}
+          <path d="m120 42 45 16.5v34.5c0 30-18 50.5-45 68-27-17.5-45-38-45-68V58.5L120 42Z" fill="#9E7845" transform="translate(2.5 3)" />
+          <path d="m120 42 45 16.5v34.5c0 30-18 50.5-45 68-27-17.5-45-38-45-68V58.5L120 42Z" fill={`url(#${id}-shield)`} stroke="#F6E6C2" strokeWidth="1" />
+          {/* emerald interior */}
+          <path d="m120 53.5 34.5 12.6v27.5c0 23.4-13.6 39.6-34.5 53.6-20.9-14-34.5-30.2-34.5-53.6V66.1L120 53.5Z" fill={`url(#${id}-emerald)`} stroke="#1D5E3E" strokeOpacity=".55" strokeWidth="1" />
+          <path d="m120 53.5 34.5 12.6v14c-11-6-24-8.5-34.5-8.5S96.5 74 85.5 80.1v-14L120 53.5Z" fill="#FFFFFF" opacity=".14" />
+          {/* check */}
+          <path d="m104 98.5 11 11 22-25" stroke="#123F29" strokeOpacity=".45" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" transform="translate(0 2)" />
+          <path d="m104 98.5 11 11 22-25" stroke="#FBF7EC" strokeWidth="7.2" strokeLinecap="round" strokeLinejoin="round" />
+          {/* accent dashes */}
+          <path d="m167 44 3-6m3.5 12 6-3m-4 11.5 6.5.5" stroke="#5FA47D" strokeWidth="2.6" strokeLinecap="round" />
+        </g>
+      )}
+
+      {/* orbit — front half (passes in front of the object) */}
+      <ellipse cx="120" cy="111" rx="96" ry="35" stroke={`url(#${id}-orbit)`} strokeOpacity="var(--hiw-orbit-front)" strokeWidth="1.3" transform={ring} clipPath={`url(#${id}-front)`} />
+      <circle cx="24" cy="100" r="4.4" fill={`url(#${id}-bead)`} />
+      <circle cx="22.8" cy="98.6" r="1.2" fill="#FFFFFF" opacity=".85" />
+      <circle cx="216" cy="122" r="4.4" fill={`url(#${id}-bead)`} />
+      <circle cx="214.8" cy="120.6" r="1.2" fill="#FFFFFF" opacity=".85" />
+    </svg>
+  );
+};
+
 const HowItWorks = () => {
-  const [stack, setStack] = useState({ active: 0, prev: -1, flips: 0 });
-  const activeStep = stack.active;
+  const steps = [
+    { num: '01', title: 'Connect Your Inbox', desc: 'Bring your email conversations into one organized workspace.' },
+    { num: '02', title: 'AI Understands Your Emails', desc: 'Identify important requests, deadlines, and commitments.' },
+    { num: '03', title: 'Review Suggested Actions', desc: 'Check suggested tasks, deadlines, and reply drafts.' },
+    { num: '04', title: 'Stay in Control', desc: 'Approve suggested actions before anything proceeds.' },
+  ];
   const [isRevealed, setIsRevealed] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   useEffect(() => {
-    if (
-      typeof IntersectionObserver === 'undefined' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setIsRevealed(true);
       return;
     }
-
     const section = sectionRef.current;
     if (!section) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setIsRevealed(true);
-          observer.disconnect();
-        }
-      },
-      // Viewport-based so the taller scroll-driven section reveals at the same point as before.
-      { threshold: 0, rootMargin: '0px 0px -20% 0px' }
-    );
-
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setIsRevealed(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.08, rootMargin: '0px 0px -10% 0px' });
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
-
-  // Scroll-driven steps: the grid stays sticky while the track scrolls past, and each
-  // quarter of the extra scroll distance activates one step. Only used when the sticky
-  // content fits in the viewport; otherwise the section keeps its click-only layout.
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const stickyRef = useRef<HTMLDivElement | null>(null);
-  const [scrollLayout, setScrollLayout] = useState({ fits: false, top: 0, span: 0 });
-  const scrollLayoutRef = useRef(scrollLayout);
-  scrollLayoutRef.current = scrollLayout;
-  const lockRef = useRef<{ step: number; until: number } | null>(null);
-
-  const activateStep = (next: number) => {
-    setStack((current) =>
-      current.active === next ? current : { active: next, prev: current.active, flips: current.flips + 1 }
-    );
-  };
-
-  const stepFromScroll = () => {
-    const track = trackRef.current;
-    const { fits, top, span } = scrollLayoutRef.current;
-    if (!track || !fits || !span) return null;
-    const scrolled = top - track.getBoundingClientRect().top;
-    return Math.min(WORKFLOW_STEPS.length - 1, Math.max(0, Math.floor(scrolled / span)));
-  };
-
-  useEffect(() => {
-    const sticky = stickyRef.current;
-    if (!sticky) return;
-
-    const measure = () => {
-      const nav = document.querySelector('header')?.getBoundingClientRect().height ?? 64;
-      const vh = window.innerHeight;
-      const height = sticky.offsetHeight;
-      const fits = height + nav + 24 <= vh;
-      const top = fits ? Math.round(nav + Math.max(12, (vh - nav - height) / 2)) : 0;
-      const span = fits ? Math.round(vh * 0.55) : 0;
-      setScrollLayout((prev) =>
-        prev.fits === fits && prev.top === top && prev.span === span ? prev : { fits, top, span }
-      );
-    };
-
-    measure();
-    window.addEventListener('resize', measure);
-    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
-    observer?.observe(sticky);
-    return () => {
-      window.removeEventListener('resize', measure);
-      observer?.disconnect();
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!scrollLayout.fits) return;
-    let frame = 0;
-
-    const update = () => {
-      frame = 0;
-      const step = stepFromScroll();
-      if (step === null) return;
-      const lock = lockRef.current;
-      if (lock) {
-        // A click-initiated scroll is in flight: ignore the steps it passes through.
-        if (step !== lock.step && performance.now() < lock.until) return;
-        lockRef.current = null;
-      }
-      activateStep(step);
-    };
-
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, [scrollLayout]);
-
-  const selectStep = (index: number, moveFocus = false) => {
-    const count = WORKFLOW_STEPS.length;
-    const next = (index + count) % count;
-    activateStep(next);
-    if (moveFocus) tabRefs.current[next]?.focus({ preventScroll: true });
-
-    const track = trackRef.current;
-    const { fits, top, span } = scrollLayoutRef.current;
-    if (!track || !fits) return;
-    const trackTop = track.getBoundingClientRect().top + window.scrollY;
-    const target = Math.round(trackTop - top + (next + 0.25) * span);
-    if (Math.abs(target - window.scrollY) < 2) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    lockRef.current = { step: next, until: performance.now() + 1400 };
-    window.scrollTo({ top: target, behavior: (reduce ? 'instant' : 'smooth') as ScrollBehavior });
-  };
-
-  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      selectStep(index + 1, true);
-    } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
-      event.preventDefault();
-      selectStep(index - 1, true);
-    } else if (event.key === 'Home') {
-      event.preventDefault();
-      selectStep(0, true);
-    } else if (event.key === 'End') {
-      event.preventDefault();
-      selectStep(WORKFLOW_STEPS.length - 1, true);
-    }
-  };
-
-  // Fill reaches the centre of the active step's marker.
-  const progress = `${((activeStep + 0.5) / WORKFLOW_STEPS.length) * 100}%`;
-  // Horizontal (mobile) rail runs between the first and last markers.
-  const progressX = `${(activeStep / (WORKFLOW_STEPS.length - 1)) * 100}%`;
-  const { fits: scrollDriven, top: stickyTop, span: stepSpan } = scrollLayout;
 
   return (
     <section
       id="how-it-works"
       ref={sectionRef}
-      className="overflow-x-clip border-t border-b py-14 lg:py-20"
-      style={{
-        backgroundColor: 'var(--surface-secondary)',
-        borderColor: 'var(--border-subtle)',
-      }}
+      className={`hiw-isometric-section border-t border-b py-12 lg:py-16 ${isRevealed ? 'is-revealed' : ''}`}
+      style={{ backgroundColor: 'var(--surface-secondary)', borderColor: 'var(--border-subtle)' }}
     >
+      <style>{`
+        .hiw-isometric-section { --hiw-orbit-a: #D8BF8E; --hiw-orbit-b: #A98450; --hiw-orbit-back: .55; --hiw-orbit-front: .9; --hiw-connector: #B38D57; --hiw-platform-face: #FFFDF7; --hiw-platform-side: #D8BD7D; --hiw-platform-deep: #B18A3B; --hiw-paper-shade: #F4EEDF; --hiw-shadow: rgba(65, 47, 15, .3); position: relative; overflow: hidden; background-image: radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.92) 0%, rgba(255,252,244,.76) 50%, transparent 78%), radial-gradient(ellipse at 3% 3%, rgba(255,222,159,.36), transparent 33%), radial-gradient(ellipse at 98% 92%, rgba(255,222,159,.32), transparent 34%); }
+        [data-theme='dark'] .hiw-isometric-section { --hiw-orbit-a: #EAD3A0; --hiw-orbit-b: #C9A466; --hiw-orbit-back: .6; --hiw-orbit-front: .95; --hiw-connector: #D4B37A; --hiw-platform-face: #FFFDF7; --hiw-platform-side: #D8BD7D; --hiw-platform-deep: #B18A3B; --hiw-paper-shade: #F4EEDF; --hiw-shadow: rgba(0, 0, 0, .36); background-color: #1C1C1B; background-image: radial-gradient(ellipse 52% 38% at 50% 42%, rgba(194, 145, 54, .075), transparent 76%), radial-gradient(ellipse 28% 25% at 2% 4%, rgba(194, 145, 54, .045), transparent 78%); }
+        [data-theme='dark'] .hiw-isometric-section::before, [data-theme='dark'] .hiw-isometric-section::after { background: none; }
+        [data-theme='dark'] .hiw-isometric-section .hiw-isometric-title, [data-theme='dark'] .hiw-isometric-section .hiw-flow-title { color: #F7F5EE; }
+        [data-theme='dark'] .hiw-isometric-section .hiw-isometric-intro, [data-theme='dark'] .hiw-isometric-section .hiw-flow-desc { color: #CFC9B8; }
+        .hiw-isometric-section::before, .hiw-isometric-section::after { content: ''; position: absolute; z-index: 0; pointer-events: none; }
+        .hiw-isometric-section::before { inset: -14% -8% auto; height: 39%; border-radius: 0 0 50% 44%; background: linear-gradient(160deg, rgba(255,255,255,.62), rgba(255,238,203,.2)); transform: rotate(-4deg); }
+        .hiw-isometric-section::after { inset: auto -7% -26%; height: 37%; border-radius: 48% 52% 0 0; background: linear-gradient(2deg, rgba(255,225,170,.33), rgba(255,255,255,0)); transform: rotate(-2deg); }
+        .hiw-isometric-section > .mx-auto { position: relative; z-index: 1; }
+        .hiw-isometric-header { max-width: 1440px; margin: 0 auto; text-align: center; }
+        .hiw-isometric-kicker { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 24px; border: 1px solid transparent; border-radius: 999px; color: var(--text-primary); background: transparent; /* typography = THE PROBLEM WITH EMAIL label */ font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 600; line-height: 1rem; letter-spacing: 0.1em; text-transform: uppercase; }
+        .hiw-isometric-kicker::before { content: '✦'; color: var(--accent-primary); font-size: 25px; }
+        .hiw-isometric-title { margin: 22px 0 0; color: var(--text-primary); white-space: nowrap; }
+        .hiw-isometric-title .hl-mark { padding: 0 .12em .04em; border-radius: .16em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+        .hiw-isometric-intro { margin: 15px auto 0; color: var(--text-secondary); font-size: 14px; line-height: 1.625; }
+        .hiw-flow-canvas { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 22px); margin: 20px auto 0; max-width: 1480px; isolation: isolate; }
+        .hiw-flow-connectors { position: absolute; z-index: 0; inset: 0 auto auto 0; width: 100%; height: 328px; overflow: visible; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
+        .is-revealed .hiw-flow-connectors { opacity: 1; }
+        .hiw-flow-connectors--tablet, .hiw-flow-connectors--mobile { display: none; }
+        .hiw-flow-connector { fill: none; stroke: var(--hiw-connector); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1 0; stroke-dashoffset: 36; opacity: .82; filter: drop-shadow(0 1px 3px rgba(179,141,87,.3)); }
+        .hiw-flow-arrow { fill: var(--hiw-connector); opacity: 0; }
+        .is-revealed .hiw-flow-connector { animation: hiw-isometric-connect .75s ease var(--connector-delay) both; }
+        .is-revealed .hiw-flow-arrow { animation: hiw-isometric-arrow .25s ease var(--connector-delay) both; }
+        .hiw-flow-stage { position: relative; z-index: 1; display: flex; min-width: 0; flex-direction: column; align-items: center; text-align: center; opacity: 0; translate: 0 10px; }
+        .is-revealed .hiw-flow-stage { animation: hiw-isometric-stage .55s cubic-bezier(.2,.75,.25,1) var(--stage-delay) both; }
+        .hiw-flow-copy { width: 100%; text-align: center; }
+        .hiw-flow-art-wrap { display: grid; width: min(100%, 340px); height: 328px; place-items: center; }
+        .hiw-flow-art { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 12px color-mix(in srgb, var(--text-primary) 8%, transparent)); transition: filter .25s ease, translate .25s ease; }
+        [data-theme='dark'] .hiw-isometric-section .hiw-flow-art { filter: drop-shadow(0 10px 16px rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(255, 240, 210, .06)); }
+        .hiw-flow-object { transform-box: fill-box; transform-origin: center; animation: hiw-isometric-float 6s ease-in-out infinite; animation-delay: var(--float-delay, 0s); }
+        .hiw-flow-stage:hover .hiw-flow-art { translate: 0 -3px; filter: drop-shadow(0 12px 14px color-mix(in srgb, var(--accent-primary) 18%, transparent)); }
+        .hiw-flow-meta { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 1px; }
+        .hiw-flow-num { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; color: #151515; background: linear-gradient(145deg, #FFE9A4, #FFD66A); font: 600 12px/1 Inter, sans-serif; letter-spacing: -.02em; box-shadow: 0 2px 9px rgba(231,168,41,.16); }
+        .hiw-flow-title { max-width: 340px; margin: 11px 0 0; color: var(--text-primary); font-size: 18px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
+        .hiw-flow-desc { max-width: 320px; margin: 11px auto 0; color: var(--text-secondary); font-size: 14px; line-height: 1.625; }
+        .hiw-flow-copy::after { content: ''; display: block; width: 92px; height: 4px; margin: 15px auto 0; border-radius: 999px; background: var(--accent-fill); opacity: .86; }
+        @keyframes hiw-isometric-stage { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+        @keyframes hiw-isometric-connect { from { stroke-dashoffset: 36; opacity: 0; } to { stroke-dashoffset: 0; opacity: .78; } }
+        @keyframes hiw-isometric-arrow { from { opacity: 0; scale: .7; } to { opacity: .9; scale: 1; } }
+        @keyframes hiw-isometric-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -2px; } }
+        @media (min-width: 768px) and (max-width: 1023px) {
+          .hiw-isometric-title { white-space: normal; }
+          .hiw-flow-canvas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; max-width: 820px; margin-top: 22px; }
+          .hiw-flow-connectors--desktop { display: none; }
+          .hiw-flow-connectors--tablet { display: block; height: 100%; }
+          .hiw-flow-stage { min-height: 330px; }
+          .hiw-flow-stage:nth-of-type(3) { grid-column: 2; grid-row: 2; }
+          .hiw-flow-stage:nth-of-type(4) { grid-column: 1; grid-row: 2; }
+          .hiw-flow-art-wrap { height: 270px; width: min(100%, 290px); }
+          .hiw-flow-title, .hiw-flow-desc { max-width: 290px; }
+        }
+        @media (min-width: 640px) {
+          .hiw-isometric-intro { font-size: 16px; }
+          .hiw-flow-title { font-size: 20px; }
+        }
+        @media (min-width: 1024px) {
+          .hiw-isometric-title { line-height: 1.15; }
+        }
+        @media (max-width: 767px) {
+          .hiw-isometric-section { padding-top: 36px; padding-bottom: 38px; }
+          .hiw-isometric-kicker { min-height: 38px; padding: 0 18px; }
+          .hiw-isometric-kicker::before { font-size: 19px; }
+          .hiw-isometric-title { margin-top: 15px; white-space: normal; }
+          .hiw-isometric-intro { font-size: 14px; }
+          .hiw-flow-canvas { display: flex; flex-direction: column; gap: 0; margin-top: 14px; padding: 0; }
+          .hiw-flow-connectors--desktop, .hiw-flow-connectors--tablet { display: none; }
+          .hiw-flow-connectors--mobile { display: block; left: 0; width: 142px; height: 100%; }
+          .hiw-flow-stage { display: grid; grid-template-columns: 142px minmax(0, 1fr); min-height: 180px; align-items: center; gap: 12px; text-align: left; }
+          .hiw-flow-art-wrap { width: 142px; height: 160px; }
+          .hiw-flow-copy { min-width: 0; text-align: left; }
+          .hiw-flow-meta { justify-content: flex-start; margin-top: 0; }
+          .hiw-flow-num { width: 26px; height: 26px; font-size: 11px; }
+          .hiw-flow-title { max-width: none; margin-top: 7px; font-size: 15px; }
+          .hiw-flow-desc { max-width: none; margin: 6px 0 0; font-size: 12px; line-height: 1.55; }
+          .hiw-flow-copy::after { width: 55px; height: 3px; margin: 9px 0 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hiw-isometric-section *, .hiw-isometric-section *::before, .hiw-isometric-section *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+          .hiw-isometric-section .hiw-flow-stage, .hiw-isometric-section .hiw-flow-connectors { opacity: 1 !important; translate: none !important; }
+          .hiw-isometric-section .hiw-flow-connector { stroke-dashoffset: 0 !important; }
+          .hiw-isometric-section .hiw-flow-arrow { opacity: .9 !important; }
+        }
+      `}</style>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className={`hiw-reveal mx-auto max-w-3xl text-center ${isRevealed ? 'is-visible' : ''}`}>
-          <span
-            className="text-xs font-mono-code font-semibold uppercase tracking-widest"
-            style={{ color: 'var(--accent-primary)' }}
-          >
-            HOW IT WORKS
-          </span>
-          <h2
-            className="font-display mt-2 text-balance text-2xl font-bold leading-tight sm:text-3xl lg:text-[2.125rem]"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            From inbox overload to <span className="hl-mark">organized action</span> in four steps.
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
-            Discover how InBoxta is designed to transform everyday email conversations into organized priorities, actionable work, and smarter follow-ups.
-          </p>
-          <p className="mt-3 text-xs" style={{ color: 'var(--text-secondary)' }}>
-            Conceptual workflow preview - this page does not connect to an email account.
-          </p>
-        </div>
+        <header className="hiw-isometric-header">
+          <span className="hiw-isometric-kicker">How It Works</span>
+          <h2 className="font-display hiw-isometric-title text-balance text-2xl font-extrabold leading-tight sm:text-3xl lg:text-[2.5rem] lg:leading-[1.15]">From inbox to <span className="hl-mark">organized</span> work – in just a few steps.</h2>
+          <p className="hiw-isometric-intro">Let InBoxta turn email chaos into focused productivity.</p>
+        </header>
 
-        <div ref={trackRef} className="mt-8 md:mt-12">
-        <div
-          ref={stickyRef}
-          className="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] md:gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.6fr)] lg:gap-14"
-          style={scrollDriven ? { position: 'sticky', top: stickyTop } : undefined}
-        >
-          {/* LEFT — minimal step navigation */}
-          <div
-            className={`hiw-reveal hiw-reveal-delay-1 md:self-start md:pt-2 ${scrollDriven ? '' : 'md:sticky md:top-28'} ${
-              isRevealed ? 'is-visible' : ''
-            }`}
-          >
-            <div className="relative">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[15px] h-px md:bottom-0 md:left-[7px] md:right-auto md:top-0 md:h-auto md:w-px"
-                style={{ backgroundColor: 'var(--border-subtle)' }}
-              >
-                <span
-                  className="hiw-progress-fill block"
-                  style={
-                    {
-                      '--hiw-pv': progress,
-                      '--hiw-ph': progressX,
-                      backgroundColor: 'var(--accent-primary)',
-                    } as React.CSSProperties
-                  }
-                />
+        <div className={`hiw-flow-canvas ${isRevealed ? 'is-revealed' : ''}`}>
+          <svg className="hiw-flow-connectors hiw-flow-connectors--desktop" viewBox="0 0 1480 328" preserveAspectRatio="none" aria-hidden="true">
+            <path className="hiw-flow-connector" style={{ '--connector-delay': '420ms' } as React.CSSProperties} d="M300 166 C330 127 395 127 425 166" />
+            <path className="hiw-flow-arrow" style={{ '--connector-delay': '980ms' } as React.CSSProperties} d="m417 160 10 6-10 6z" />
+            <path className="hiw-flow-connector" style={{ '--connector-delay': '650ms' } as React.CSSProperties} d="M670 166 C700 127 765 127 795 166" />
+            <path className="hiw-flow-arrow" style={{ '--connector-delay': '1210ms' } as React.CSSProperties} d="m787 160 10 6-10 6z" />
+            <path className="hiw-flow-connector" style={{ '--connector-delay': '880ms' } as React.CSSProperties} d="M1040 166 C1070 127 1135 127 1165 166" />
+            <path className="hiw-flow-arrow" style={{ '--connector-delay': '1440ms' } as React.CSSProperties} d="m1157 160 10 6-10 6z" />
+          </svg>
+          <svg className="hiw-flow-connectors hiw-flow-connectors--tablet" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+            <path className="hiw-flow-connector" style={{ '--connector-delay': '420ms' } as React.CSSProperties} d="M340 143 C430 112 570 112 660 143" />
+            <path className="hiw-flow-arrow" style={{ '--connector-delay': '980ms' } as React.CSSProperties} d="m652 137 10 6-10 6z" />
+            <path className="hiw-flow-connector" style={{ '--connector-delay': '680ms' } as React.CSSProperties} d="M750 205 C800 255 800 325 750 375" />
+            <path className="hiw-flow-arrow" style={{ '--connector-delay': '1240ms' } as React.CSSProperties} d="m744 367 6 10 6-10z" />
+            <path className="hiw-flow-connector" style={{ '--connector-delay': '920ms' } as React.CSSProperties} d="M660 417 C570 448 430 448 340 417" />
+            <path className="hiw-flow-arrow" style={{ '--connector-delay': '1480ms' } as React.CSSProperties} d="m348 411-10 6 10 6z" />
+          </svg>
+          <svg className="hiw-flow-connectors hiw-flow-connectors--mobile" viewBox="0 0 142 704" preserveAspectRatio="none" aria-hidden="true">
+            <path className="hiw-flow-connector" style={{ '--connector-delay': '350ms' } as React.CSSProperties} d="M71 126 C92 158 50 270 71 302 C92 334 50 446 71 478 C92 510 50 622 71 654" />
+            {[126, 302, 478, 654].map((y, index) => <circle key={y} cx="71" cy={y} r="3.5" fill="var(--accent-fill)" style={{ opacity: isRevealed ? 1 : 0, transition: `opacity .3s ease ${index * 180}ms` }} />)}
+            <path className="hiw-flow-arrow" style={{ '--connector-delay': '760ms' } as React.CSSProperties} d="m65 646 6 10 6-10z" />
+          </svg>
+
+          {steps.map((step, index) => (
+            <article className="hiw-flow-stage" key={step.num} style={{ '--stage-delay': `${index * 140}ms`, '--float-delay': `${-index * 1.1}s` } as React.CSSProperties}>
+              <div className="hiw-flow-art-wrap"><WorkflowIsometricArt stage={index + 1} /></div>
+              <div className="hiw-flow-copy">
+                <div className="hiw-flow-meta"><span className="hiw-flow-num">{step.num}</span></div>
+                <h3 className="font-display hiw-flow-title">{step.title}</h3>
+                <p className="hiw-flow-desc">{step.desc}</p>
               </div>
-
-              <div role="tablist" aria-orientation="vertical" aria-label="How InBoxta works" className="relative grid grid-cols-4 md:flex md:flex-col">
-                {WORKFLOW_STEPS.map((step, index) => {
-                  const isActive = activeStep === index;
-
-                  return (
-                    <button
-                      key={step.num}
-                      ref={(el) => {
-                        tabRefs.current[index] = el;
-                      }}
-                      id={`hiw-tab-${step.num}`}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-controls="hiw-panel"
-                      tabIndex={isActive ? 0 : -1}
-                      onClick={() => selectStep(index)}
-                      onKeyDown={(event) => handleTabKeyDown(event, index)}
-                      aria-label={`Step ${step.num}: ${step.title}`}
-                      className={`hiw-step group flex min-w-0 flex-col items-center gap-2 rounded-lg py-2 text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-soft)] md:flex-row md:gap-5 md:py-5 md:text-left ${
-                        isActive ? 'is-active' : ''
-                      }`}
-                    >
-                      <span aria-hidden="true" className="hiw-dot relative z-10 h-[15px] w-[15px] shrink-0 rounded-full border-2" />
-                      <span className="hiw-step-label flex min-w-0 items-baseline gap-4">
-                        <span className="hiw-step-num text-xs font-mono-code font-semibold tracking-wider">
-                          {step.num}
-                        </span>
-                        <span className="hiw-step-title hidden font-display text-base font-semibold leading-snug md:inline lg:text-lg">
-                          {step.title}
-                        </span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* RIGHT — stacked 3D cards, one per step; the selected step is the foreground card */}
-          <div className={`hiw-reveal hiw-reveal-delay-2 min-w-0 ${isRevealed ? 'is-visible' : ''}`}>
-            <div className="hiw-stack">
-              {WORKFLOW_STEPS.map((step, index) => {
-                const count = WORKFLOW_STEPS.length;
-                const depth = (index - stack.active + count) % count;
-                const fromDepth = stack.prev < 0 ? depth : (index - stack.prev + count) % count;
-                const motion: CardMotion =
-                  stack.prev < 0 ? null : depth === 0 && fromDepth !== 0 ? 'enter' : fromDepth === 0 && depth !== 0 ? 'leave' : null;
-
-                return (
-                  <WorkflowCard
-                    key={step.num}
-                    step={step}
-                    depth={depth}
-                    fromDepth={fromDepth}
-                    motion={motion}
-                    flip={stack.flips}
-                    isPlaying={isRevealed}
-                  />
-                );
-              })}
-            </div>
-          </div>
-        </div>
-        {/* Scroll distance the sticky grid travels through: one span per step, then it releases. */}
-        {scrollDriven && (
-          <div aria-hidden="true" style={{ height: Math.round(stepSpan * (WORKFLOW_STEPS.length - 0.4)) }} />
-        )}
+            </article>
+          ))}
         </div>
       </div>
     </section>
   );
 };
-
 // --- INTERACTIVE PRODUCT SHOWCASE (REALISTIC WORK DASHBOARD) ---
 const ProductShowcase = () => {
   const [activeNav, setActiveNav] = useState('overview');
@@ -4102,470 +4137,393 @@ type CapabilityFeature = {
 };
 
 const FeaturesSection = () => {
-  const primaryFeatures: CapabilityFeature[] = [
-    {
-      num: '01',
-      title: 'Smart Email Categorization',
-      desc: 'Automatically organize important emails, approvals, and decisions so you can focus on what matters.',
-      badge: 'Signal vs. Noise',
-      icon: Layers,
-    },
-    {
-      num: '02',
-      title: 'Request and Action Detection',
-      desc: 'Turn requests and commitments hidden in emails into structured, trackable actions.',
-      badge: 'Core Intelligence',
-      icon: CheckCircle2,
-    },
-    {
-      num: '03',
-      title: 'Intelligent Deadline Detection',
-      desc: 'Recognize deadlines and convert relative dates into actionable timelines.',
-      badge: 'Time Intelligence',
-      icon: Calendar,
-    },
-    {
-      num: '04',
-      title: 'AI Reply Drafts',
-      desc: 'Generate contextual email responses tailored to conversations, ready for your review and approval.',
-      badge: 'Human-in-the-Loop',
-      icon: Sparkles,
-    },
-    {
-      num: '05',
-      title: 'Follow-up Intelligence',
-      desc: 'Track pending replies and surface conversations that need your attention.',
-      badge: 'Follow-up Tracking',
-      icon: BellRing,
-    },
-    {
-      num: '06',
-      title: 'Ask AI Assistant',
-      desc: 'Ask questions about your mailbox and quickly find relevant information.',
-      badge: 'Private Assistant',
-      icon: Bot,
-    },
+  const features = [
+    { num: '01', title: 'Smart Email Categorization', desc: 'Organize important emails automatically.', icon: Layers },
+    { num: '02', title: 'Request and Action Detection', desc: 'Turn email requests into trackable actions.', icon: CheckCircle2 },
+    { num: '03', title: 'Intelligent Deadline Detection', desc: 'Identify deadlines and important dates.', icon: Calendar },
+    { num: '04', title: 'AI Reply Drafts', desc: 'Generate replies for your approval.', icon: Pencil },
+    { num: '05', title: 'Follow-up Intelligence', desc: 'Track pending replies and follow-ups.', icon: ShieldCheck },
+    { num: '06', title: 'Ask AI Assistant', desc: 'Find answers from your mailbox.', icon: Sparkles },
+    { num: '07', title: 'Reply Completeness Checker', desc: 'Check drafts for unanswered questions.', icon: FileCheck2 },
+    { num: '08', title: 'Commitment Tracker', desc: 'Track promises made in emails.', icon: RefreshCw },
   ];
-
-  const advancedFeatures: CapabilityFeature[] = [
-    {
-      num: '07',
-      title: 'Reply Completeness Checker',
-      desc: 'Verifies that AI drafts address every question and request.',
-      badge: 'Zero Missed Asks',
-      icon: FileCheck2,
-    },
-    {
-      num: '08',
-      title: 'Commitment Tracker',
-      desc: 'Captures promises made in outgoing emails and helps track them.',
-      badge: 'Accountability',
-      icon: BookmarkCheck,
-    },
-    {
-      num: '09',
-      title: 'Related Projects and Decisions',
-      desc: 'Connects related email conversations and important decisions.',
-      badge: 'Context Graph',
-      icon: FolderKanban,
-    },
-    {
-      num: '10',
-      title: 'Blocker and Dependency Detection',
-      desc: 'Highlights approvals, reviews, and missing inputs that could delay work.',
-      badge: 'Risk Radar',
-      icon: AlertTriangle,
-    },
+  const desktopPoints = [
+    [120, 145], [400, 125], [680, 145], [960, 125],
+    [1080, 300], [800, 320], [520, 300], [240, 320],
   ];
-
-  const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
+  const tabletPoints = [
+    [110, 145], [370, 125], [630, 145], [890, 125],
+    [890, 300], [630, 320], [370, 300], [110, 320],
+  ];
+  // Per-item downward nudge (px) of each text block toward its circle: ~12px text→circle gap, capped where the gold line
+  // curves close under the text (measured across each layout's width range).
+  const desktopInfoShift = [30, 12, 30, 12, 4, 21, 4, 35];
+  const tabletInfoShift = [30, 12, 28, 12, 4, 17, 4, 35];
+  const mobilePoints = [44, 132, 220, 308, 396, 484, 572, 660];
   const [isRevealed, setIsRevealed] = useState(false);
+  const [activeFeature, setActiveFeature] = useState<string | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    if (
-      typeof IntersectionObserver === 'undefined' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setIsRevealed(true);
       return;
     }
-
     const section = sectionRef.current;
     if (!section) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setIsRevealed(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setIsRevealed(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.12 });
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
 
-  const renderCapabilityCard = (
-    feature: CapabilityFeature,
-    isVisible: boolean
-  ) => {
+  const renderDesktopItems = () => features.map((feature, index) => {
     const Icon = feature.icon;
-
+    const [x, y] = desktopPoints[index];
+    const [tabletX, tabletY] = tabletPoints[index];
     return (
       <article
+        className={`feature-ribbon-item ${index < 4 ? 'feature-ribbon-item--top' : 'feature-ribbon-item--bottom'}`}
         key={feature.num}
-        className={`capability-card rounded-2xl border p-5 sm:p-6 flex h-full min-h-[190px] flex-col ${
-          isVisible ? 'is-visible' : ''
-        }`}
+        style={{ '--point-x': `${(x / 1200) * 100}%`, '--point-y': `${(y / 390) * 100}%`, '--tablet-point-x': `${(tabletX / 1000) * 100}%`, '--tablet-point-y': `${(tabletY / 390) * 100}%`, '--info-dy': `${desktopInfoShift[index]}px`, '--tablet-info-dy': `${tabletInfoShift[index]}px`, '--feature-delay': `${index * 110}ms` } as React.CSSProperties}
+        onMouseEnter={() => setActiveFeature(feature.num)}
+        onMouseLeave={() => setActiveFeature(null)}
+        onFocus={() => setActiveFeature(feature.num)}
+        onBlur={() => setActiveFeature(null)}
+        tabIndex={0}
+        aria-label={`${feature.num}. ${feature.title}. ${feature.desc}`}
       >
-        <div className="flex items-start justify-between gap-3">
-          <div className="capability-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
-            <Icon className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <span
-            className="rounded-full border px-2.5 py-1 text-[10px] font-mono-code sm:text-[11px]"
-            style={{
-              backgroundColor: 'var(--surface-secondary)',
-              borderColor: 'var(--border-subtle)',
-              color: 'var(--text-secondary)',
-            }}
-          >
-            {feature.badge}
-          </span>
+        <div className="feature-ribbon-info">
+          <span className="feature-ribbon-number">{feature.num}</span>
+          <h3 className="font-display feature-ribbon-title">{feature.title}</h3>
+          <p className="feature-ribbon-desc">{feature.desc}</p>
         </div>
-
-        <div className="mt-6">
-          <div className="flex items-baseline gap-2">
-            <span className="text-xs font-mono-code" style={{ color: 'var(--accent-primary)' }}>
-              {feature.num}
-            </span>
-            <h3 className="font-display text-base font-bold leading-snug" style={{ color: 'var(--text-primary)' }}>
-              {feature.title}
-            </h3>
-          </div>
-          <p className="mt-2.5 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            {feature.desc}
-          </p>
-        </div>
+        <span className="feature-ribbon-icon-surface" aria-hidden="true"><Icon className="feature-ribbon-icon" strokeWidth={2.1} /></span>
       </article>
     );
-  };
+  });
 
   return (
     <section
       id="features"
       ref={sectionRef}
-      className="border-t py-14 lg:py-20"
-      style={{
-        backgroundColor: 'var(--surface-secondary)',
-        borderColor: 'var(--border-subtle)',
-      }}
+      className={`features-ribbon-section border-t py-7 lg:py-9 ${isRevealed ? 'is-revealed' : ''}`}
+      style={{ backgroundColor: 'var(--surface-secondary)', borderColor: 'var(--border-subtle)' }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <span
-            className="text-xs font-mono-code uppercase tracking-widest font-semibold"
-            style={{ color: 'var(--accent-primary)' }}
-          >
-            INTELLIGENCE THAT GETS WORK DONE
-          </span>
-          <h2
-            className="font-display font-bold text-balance text-2xl leading-tight sm:text-3xl lg:text-[2.125rem] mt-2"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            More than an inbox. Your <span className="hl-mark">intelligent</span> work assistant.
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
-            From understanding conversations to tracking commitments, InBoxta turns email
-            intelligence into organized action — with you always in control.
-          </p>
-        </div>
+      <style>{`
+        .features-ribbon-section { --features-ribbon-start: #C9933D; --features-ribbon-mid: #F3B539; --features-ribbon-end: #B78638; overflow: hidden; background-image: radial-gradient(ellipse 52% 40% at 9% 3%, rgba(255, 212, 133, .21), transparent 74%), radial-gradient(ellipse 45% 38% at 94% 96%, rgba(250, 190, 115, .15), transparent 74%); }
+        [data-theme='dark'] .features-ribbon-section { --features-ribbon-start: #A0792D; --features-ribbon-mid: #D5AC4D; --features-ribbon-end: #8F6A2B; background-image: radial-gradient(ellipse 50% 38% at 8% 0%, rgba(181, 128, 48, .09), transparent 74%), radial-gradient(ellipse 44% 38% at 96% 100%, rgba(181, 128, 48, .06), transparent 74%); }
+        .features-ribbon-shell { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .features-ribbon-heading { max-width: 1180px; margin: 0 auto; text-align: center; }
+        .features-ribbon-eyebrow { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--text-primary); /* typography = THE PROBLEM WITH EMAIL label */ font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 600; line-height: 1rem; letter-spacing: 0.1em; text-transform: uppercase; box-shadow: none; }
+        .features-ribbon-eyebrow svg { color: var(--accent-primary); }
+        .features-ribbon-title { margin: 8px 0 0; color: var(--text-primary); white-space: nowrap; }
+        .features-ribbon-title .hl-mark { box-shadow: inset 0 -.76em 0 color-mix(in srgb, var(--accent-fill) 72%, transparent); }
+        .features-ribbon-intro { margin: 6px auto 0; color: var(--text-secondary); font-size: 13px; line-height: 1.45; }
+        .features-ribbon-canvas { position: relative; height: 350px; margin: 3px auto 0; }
+        .features-ribbon-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+        .features-ribbon--tablet, .features-ribbon-mobile { display: none; }
+        .features-ribbon-mobile-list { display: none; }
+        .features-ribbon-underlay { fill: none; stroke: var(--border-subtle); stroke-width: 8; stroke-linecap: round; opacity: .7; }
+        .features-ribbon-glow { fill: none; stroke: url(#featureRibbonGradient); stroke-width: 9; stroke-linecap: round; opacity: .16; filter: url(#featureRibbonBlur); }
+        .features-ribbon--tablet .features-ribbon-glow, .features-ribbon--tablet .features-ribbon-stroke { stroke: url(#featureRibbonGradientTablet); }
+        .features-ribbon-mobile .features-ribbon-glow, .features-ribbon-mobile .features-ribbon-stroke { stroke: url(#featureRibbonGradientMobile); }
+        .features-ribbon-stroke { fill: none; stroke: url(#featureRibbonGradient); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2600; stroke-dashoffset: 2600; transition: stroke-dashoffset 1.8s cubic-bezier(.22,.7,.25,1); }
+        .features-ribbon-highlight { fill: none; stroke: #FFFDF8; stroke-width: .7; stroke-linecap: round; opacity: .8; }
+        [data-theme='dark'] .features-ribbon-highlight { stroke: #FFF3D6; opacity: .22; }
+        .features-ribbon-section.is-revealed .features-ribbon-stroke { stroke-dashoffset: 0; }
+        .feature-ribbon-dot { fill: var(--accent-secondary); stroke: var(--surface-primary); stroke-width: 2; opacity: 0; transform: scale(.55); transform-origin: center; filter: drop-shadow(0 0 4px rgba(238, 171, 47, .45)); }
+        .features-ribbon-section.is-revealed .feature-ribbon-dot { animation: feature-dot-in .36s ease var(--feature-delay, 0ms) both; }
+        .feature-ribbon-dot.is-active { r: 8; fill: var(--accent-fill); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent-primary) 56%, transparent)); }
+        .feature-ribbon-item { position: absolute; z-index: 1; top: 0; left: var(--point-x); width: 0; height: 100%; text-align: center; outline: none; opacity: 0; translate: 0 7px; }
+        .features-ribbon-section.is-revealed .feature-ribbon-item { animation: feature-milestone-in .42s cubic-bezier(.2,.75,.25,1) var(--feature-delay) both; }
+        .feature-ribbon-info { position: absolute; left: 0; width: 168px; transform: translateX(-50%); translate: 0 var(--info-dy, 0px); }
+        .feature-ribbon-item--top .feature-ribbon-info { top: 0; }
+        .feature-ribbon-item--bottom .feature-ribbon-info { top: 47%; }
+        .feature-ribbon-number { display: block; color: #C78108; font: 600 12px/1.15 'JetBrains Mono', monospace; letter-spacing: .06em; }
+        [data-theme='dark'] .feature-ribbon-number { color: var(--accent-primary); }
+        .feature-ribbon-title { margin: 3px 0 0; color: var(--text-primary); font-size: 12px; font-weight: 700; line-height: 1.25; }
+        .feature-ribbon-desc { margin: 3px 0 0; color: var(--text-secondary); font-size: 11px; line-height: 1.38; }
+        .feature-ribbon-icon-surface { position: absolute; z-index: 2; left: 0; top: var(--point-y); display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid color-mix(in srgb, var(--accent-secondary) 58%, white); border-radius: 50%; background: color-mix(in srgb, var(--surface-primary) 94%, white); color: #C78108; box-shadow: 0 7px 16px rgba(94, 64, 16, .13), 0 3px 7px rgba(233, 170, 61, .13), inset 0 1px 0 rgba(255,255,255,.9); transform: translate(-50%, -50%); translate: 0 0; animation: feature-icon-float 6s ease-in-out infinite; animation-delay: calc(var(--feature-delay) * -1); transition: box-shadow .25s ease, color .25s ease, translate .25s ease, scale .25s ease; }
+        [data-theme='dark'] .feature-ribbon-icon-surface { border-color: color-mix(in srgb, var(--accent-soft) 42%, transparent); background: color-mix(in srgb, var(--surface-primary) 94%, #9B722C); color: var(--accent-primary); box-shadow: 0 7px 18px rgba(0,0,0,.35), 0 0 15px rgba(212, 165, 67, .08), inset 0 1px 0 rgba(255,255,255,.06); }
+        .feature-ribbon-icon { width: 21px; height: 21px; }
+        .feature-ribbon-item:hover .feature-ribbon-icon-surface, .feature-ribbon-item:focus-visible .feature-ribbon-icon-surface { color: var(--accent-primary); box-shadow: 0 11px 24px rgba(94, 64, 16, .17), 0 0 18px color-mix(in srgb, var(--accent-primary) 30%, transparent); translate: 0 -4px; scale: 1.045; }
+        .feature-ribbon-item:hover .feature-ribbon-title, .feature-ribbon-item:focus-visible .feature-ribbon-title { color: var(--accent-primary); }
+        @keyframes feature-milestone-in { from { opacity: 0; translate: 0 7px; } to { opacity: 1; translate: 0 0; } }
+        @keyframes feature-dot-in { from { opacity: 0; transform: scale(.55); } to { opacity: .95; transform: scale(1); } }
+        @keyframes feature-icon-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -2.5px; } }
+        @media (min-width: 768px) and (max-width: 1023px) {
+          .features-ribbon-canvas { height: 350px; margin-top: 10px; }
+          .features-ribbon-title { white-space: normal; }
+          .features-ribbon--desktop { display: none; }
+          .features-ribbon--tablet { display: block; }
+          .feature-ribbon-item { --point-x: var(--tablet-point-x); --point-y: var(--tablet-point-y); }
+          .feature-ribbon-info { translate: 0 var(--tablet-info-dy, 0px); }
+          .feature-ribbon-item:nth-of-type(1) { left: 11%; }
+          .feature-ribbon-item:nth-of-type(2) { left: 37%; }
+          .feature-ribbon-item:nth-of-type(3) { left: 63%; }
+          .feature-ribbon-item:nth-of-type(4) { left: 89%; }
+          .feature-ribbon-item:nth-of-type(5) { left: 89%; }
+          .feature-ribbon-item:nth-of-type(6) { left: 63%; }
+          .feature-ribbon-item:nth-of-type(7) { left: 37%; }
+          .feature-ribbon-item:nth-of-type(8) { left: 11%; }
+        }
+        @media (max-width: 767px) {
+          .features-ribbon-shell { padding: 0 20px; }
+          .features-ribbon-title { white-space: normal; }
+          .features-ribbon-intro { font-size: 12px; }
+          .features-ribbon-canvas { height: auto; margin-top: 20px; }
+          .features-ribbon--desktop, .features-ribbon--tablet, .feature-ribbon-item { display: none; }
+          .features-ribbon-mobile { position: absolute; inset: 0 auto 0 0; display: block; width: 42px; height: 100%; overflow: visible; }
+          .features-ribbon-mobile .features-ribbon-underlay { stroke-width: 8; }
+          .features-ribbon-mobile .features-ribbon-glow { stroke-width: 8; }
+          .features-ribbon-mobile .features-ribbon-stroke { stroke-width: 2.5; }
+          .features-ribbon-mobile-list { position: relative; display: flex; flex-direction: column; }
+          .features-ribbon-mobile-item { position: relative; min-height: 88px; display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; gap: 8px; padding: 8px 0; opacity: 0; translate: 0 6px; }
+          .features-ribbon-section.is-revealed .features-ribbon-mobile-item { animation: feature-milestone-in .4s ease var(--feature-delay) both; }
+          .features-ribbon-mobile-icon { position: relative; z-index: 2; display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid color-mix(in srgb, var(--accent-secondary) 58%, white); border-radius: 50%; background: var(--surface-primary); color: #C78108; box-shadow: 0 5px 13px rgba(94,64,16,.13), 0 0 9px rgba(233,170,61,.1); transition: box-shadow .2s ease, transform .2s ease; }
+          [data-theme='dark'] .features-ribbon-mobile-icon { border-color: color-mix(in srgb, var(--accent-soft) 42%, transparent); background: var(--surface-primary); color: var(--accent-primary); box-shadow: 0 5px 13px rgba(0,0,0,.35); }
+          .features-ribbon-mobile-item:hover .features-ribbon-mobile-icon, .features-ribbon-mobile-item:focus-visible .features-ribbon-mobile-icon { transform: translateY(-2px); box-shadow: 0 8px 17px rgba(94,64,16,.18), 0 0 14px color-mix(in srgb, var(--accent-primary) 30%, transparent); }
+          .features-ribbon-mobile-icon svg { width: 20px; height: 20px; }
+          .features-ribbon-mobile-meta { display: flex; align-items: center; gap: 7px; color: #C78108; font: 600 10px/1.2 'JetBrains Mono', monospace; }
+          [data-theme='dark'] .features-ribbon-mobile-meta { color: var(--accent-primary); }
+          .features-ribbon-mobile-title { margin: 3px 0 0; color: var(--text-primary); font: 700 13px/1.3 'Plus Jakarta Sans', sans-serif; }
+          .features-ribbon-mobile-desc { margin: 3px 0 0; color: var(--text-secondary); font-size: 11px; line-height: 1.4; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .features-ribbon-section *, .features-ribbon-section *::before, .features-ribbon-section *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+          .features-ribbon-section .features-ribbon-stroke { stroke-dashoffset: 0 !important; }
+          .features-ribbon-section .feature-ribbon-item, .features-ribbon-section .features-ribbon-mobile-item { opacity: 1 !important; translate: none !important; }
+          .features-ribbon-section .feature-ribbon-dot { opacity: 1 !important; transform: none !important; }
+        }
+      `}</style>
+      <div className="features-ribbon-shell">
+        <header className="features-ribbon-heading">
+          <span className="features-ribbon-eyebrow"><Sparkles size={13} strokeWidth={2} aria-hidden="true" />InBoxta Capabilities</span>
+          <h2 className="font-display features-ribbon-title text-balance text-2xl font-extrabold leading-tight sm:text-3xl lg:text-[2.5rem] lg:leading-[1.15]">More than an inbox. Your <span className="hl-mark">intelligent</span> work assistant.</h2>
+          <p className="features-ribbon-intro">Turn email into organized action with AI.</p>
+        </header>
 
-        <div className="mt-8 grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          {primaryFeatures.map((feature) => renderCapabilityCard(feature, isRevealed))}
-        </div>
+        <div className="features-ribbon-canvas">
+          <svg className="features-ribbon-svg features-ribbon--desktop" viewBox="0 0 1200 390" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="featureRibbonGradient" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse"><stop stopColor="var(--features-ribbon-start)" /><stop offset=".52" stopColor="var(--features-ribbon-mid)" /><stop offset="1" stopColor="var(--features-ribbon-end)" /></linearGradient>
+              <filter id="featureRibbonBlur"><feGaussianBlur stdDeviation="3.2" /></filter>
+            </defs>
+            <path className="features-ribbon-underlay" d="M10 165 C60 165 75 145 120 145 C220 145 295 90 400 125 C490 155 570 175 680 145 C790 115 870 100 960 125 C1050 150 1120 85 1160 160 C1205 243 1160 300 1080 300 C990 300 900 360 800 320 C700 280 620 260 520 300 C420 340 330 245 240 320 C150 395 75 275 10 300" />
+            <path className="features-ribbon-glow" d="M10 165 C60 165 75 145 120 145 C220 145 295 90 400 125 C490 155 570 175 680 145 C790 115 870 100 960 125 C1050 150 1120 85 1160 160 C1205 243 1160 300 1080 300 C990 300 900 360 800 320 C700 280 620 260 520 300 C420 340 330 245 240 320 C150 395 75 275 10 300" />
+            <path className="features-ribbon-stroke" d="M10 165 C60 165 75 145 120 145 C220 145 295 90 400 125 C490 155 570 175 680 145 C790 115 870 100 960 125 C1050 150 1120 85 1160 160 C1205 243 1160 300 1080 300 C990 300 900 360 800 320 C700 280 620 260 520 300 C420 340 330 245 240 320 C150 395 75 275 10 300" />
+            <path className="features-ribbon-highlight" d="M10 165 C60 165 75 145 120 145 C220 145 295 90 400 125 C490 155 570 175 680 145 C790 115 870 100 960 125 C1050 150 1120 85 1160 160 C1205 243 1160 300 1080 300 C990 300 900 360 800 320 C700 280 620 260 520 300 C420 340 330 245 240 320 C150 395 75 275 10 300" />
+            {desktopPoints.map(([x, y], index) => <circle className={`feature-ribbon-dot ${activeFeature === features[index].num ? 'is-active' : ''}`} key={features[index].num} cx={x} cy={y} r="4.5" style={{ '--feature-delay': `${index * 90}ms` } as React.CSSProperties} />)}
+          </svg>
 
-        <div
-          className="mt-6 rounded-3xl border p-5 sm:p-6"
-          style={{
-            backgroundColor: 'var(--surface-primary)',
-            borderColor: 'var(--border-subtle)',
-            boxShadow: 'var(--shadow-sm)',
-          }}
-        >
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="max-w-2xl">
-              <h3 className="font-display text-xl font-bold" style={{ color: 'var(--text-primary)' }}>
-                Advanced Intelligence
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                Go deeper with intelligent capabilities that help you manage complex email workflows.
-              </p>
-            </div>
-            <button
-              type="button"
-              aria-expanded={isAdvancedOpen}
-              aria-controls="advanced-capabilities"
-              onClick={() => setIsAdvancedOpen((open) => !open)}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold cursor-pointer surface-transition hover:opacity-90 focus:outline-none focus-visible:ring-2"
-              style={{
-                backgroundColor: 'var(--surface-secondary)',
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--text-primary)',
-              }}
-            >
-              {isAdvancedOpen ? 'Show fewer capabilities' : 'Explore all 10 capabilities'}
-              <ChevronDown
-                className="capability-chevron h-4 w-4"
-                aria-hidden="true"
-                style={{
-                  color: 'var(--accent-primary)',
-                  transform: isAdvancedOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                }}
-              />
-            </button>
+          <svg className="features-ribbon-svg features-ribbon--tablet" viewBox="0 0 1000 390" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="featureRibbonGradientTablet" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse"><stop stopColor="var(--features-ribbon-start)" /><stop offset=".52" stopColor="var(--features-ribbon-mid)" /><stop offset="1" stopColor="var(--features-ribbon-end)" /></linearGradient>
+              <filter id="featureRibbonBlurTablet"><feGaussianBlur stdDeviation="3.2" /></filter>
+            </defs>
+            <path className="features-ribbon-underlay" d="M10 165 C45 165 70 145 110 145 C220 145 275 90 370 125 C460 155 520 175 630 145 C740 115 800 100 890 125 C960 145 970 220 925 260 C975 300 960 300 890 300 C800 300 730 360 630 320 C530 280 470 260 370 300 C270 340 200 245 110 320 C70 350 45 275 10 300" />
+            <path className="features-ribbon-glow" d="M10 165 C45 165 70 145 110 145 C220 145 275 90 370 125 C460 155 520 175 630 145 C740 115 800 100 890 125 C960 145 970 220 925 260 C975 300 960 300 890 300 C800 300 730 360 630 320 C530 280 470 260 370 300 C270 340 200 245 110 320 C70 350 45 275 10 300" />
+            <path className="features-ribbon-stroke" d="M10 165 C45 165 70 145 110 145 C220 145 275 90 370 125 C460 155 520 175 630 145 C740 115 800 100 890 125 C960 145 970 220 925 260 C975 300 960 300 890 300 C800 300 730 360 630 320 C530 280 470 260 370 300 C270 340 200 245 110 320 C70 350 45 275 10 300" />
+            <path className="features-ribbon-highlight" d="M10 165 C45 165 70 145 110 145 C220 145 275 90 370 125 C460 155 520 175 630 145 C740 115 800 100 890 125 C960 145 970 220 925 260 C975 300 960 300 890 300 C800 300 730 360 630 320 C530 280 470 260 370 300 C270 340 200 245 110 320 C70 350 45 275 10 300" />
+            {tabletPoints.map(([x, y], index) => <circle className={`feature-ribbon-dot ${activeFeature === features[index].num ? 'is-active' : ''}`} key={features[index].num} cx={x} cy={y} r="4.5" style={{ '--feature-delay': `${index * 90}ms` } as React.CSSProperties} />)}
+          </svg>
+
+          <div className="features-ribbon-mobile">
+            <svg className="features-ribbon-svg" viewBox="0 0 42 704" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="featureRibbonGradientMobile" x1="0" y1="0" x2="0" y2="704" gradientUnits="userSpaceOnUse"><stop stopColor="var(--features-ribbon-start)" /><stop offset=".52" stopColor="var(--features-ribbon-mid)" /><stop offset="1" stopColor="var(--features-ribbon-end)" /></linearGradient>
+                <filter id="featureRibbonBlurMobile"><feGaussianBlur stdDeviation="2.5" /></filter>
+              </defs>
+              <path className="features-ribbon-underlay" d="M21 44 C5 65 37 111 21 132 C5 153 37 199 21 220 C5 241 37 287 21 308 C5 329 37 375 21 396 C5 417 37 463 21 484 C5 505 37 551 21 572 C5 593 37 639 21 660" />
+              <path className="features-ribbon-glow" d="M21 44 C5 65 37 111 21 132 C5 153 37 199 21 220 C5 241 37 287 21 308 C5 329 37 375 21 396 C5 417 37 463 21 484 C5 505 37 551 21 572 C5 593 37 639 21 660" />
+              <path className="features-ribbon-stroke" d="M21 44 C5 65 37 111 21 132 C5 153 37 199 21 220 C5 241 37 287 21 308 C5 329 37 375 21 396 C5 417 37 463 21 484 C5 505 37 551 21 572 C5 593 37 639 21 660" />
+              {mobilePoints.map((y, index) => <circle className={`feature-ribbon-dot ${activeFeature === features[index].num ? 'is-active' : ''}`} key={features[index].num} cx="21" cy={y} r="4.5" style={{ '--feature-delay': `${index * 90}ms` } as React.CSSProperties} />)}
+            </svg>
           </div>
 
-          <div
-            id="advanced-capabilities"
-            className={`advanced-capabilities-panel ${isAdvancedOpen ? 'is-open' : ''}`}
-            aria-hidden={!isAdvancedOpen}
-          >
-            <div className="advanced-capabilities-inner">
-              <div className="grid auto-rows-fr grid-cols-1 gap-4 pt-6 sm:grid-cols-2">
-                {advancedFeatures.map((feature) =>
-                  renderCapabilityCard(feature, isRevealed && isAdvancedOpen)
-                )}
-              </div>
-            </div>
+          {renderDesktopItems()}
+          <div className="features-ribbon-mobile-list">
+            {features.map((feature, index) => {
+              const Icon = feature.icon;
+              return (
+                <article className="features-ribbon-mobile-item" key={feature.num} style={{ '--feature-delay': `${index * 90}ms` } as React.CSSProperties} onMouseEnter={() => setActiveFeature(feature.num)} onMouseLeave={() => setActiveFeature(null)} onFocus={() => setActiveFeature(feature.num)} onBlur={() => setActiveFeature(null)} tabIndex={0}>
+                  <span className="features-ribbon-mobile-icon" aria-hidden="true"><Icon strokeWidth={2.1} /></span>
+                  <div><div className="features-ribbon-mobile-meta"><span>{feature.num}</span><span className="features-ribbon-mobile-dot" /></div><h3 className="font-display features-ribbon-mobile-title">{feature.title}</h3><p className="features-ribbon-mobile-desc">{feature.desc}</p></div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>
     </section>
   );
 };
-
 // --- PRIVACY & SECURITY SECTION ---
 const SecuritySection = () => {
-  // Design principles for a product that is still being built. Copy describes intent, not
-  // implemented or verified controls — the section header and panel make that explicit.
   const pillars = [
-    {
-      title: 'Mailbox Ownership',
-      desc: 'Your connected inbox remains under your control, with access governed by the permissions you grant.',
-      icon: UserCheck,
-    },
-    {
-      title: 'Human-Approved Sending',
-      desc: 'Review AI-generated replies and suggested actions before approving anything to be sent or executed.',
-      icon: Send,
-    },
-    {
-      title: 'Role-Based Access',
-      desc: 'Define access permissions by user role, keeping private mailbox information separate from workspace administration.',
-      icon: EyeOff,
-    },
-    {
-      title: 'Organization Isolation',
-      desc: 'Keep workspace settings, projects, and organizational data separated across workspaces.',
-      icon: Building2,
-    },
-    {
-      title: 'Protected Credentials',
-      desc: 'Protect email connection credentials and API keys with appropriate security safeguards.',
-      icon: Lock,
-    },
-    {
-      title: 'Privacy-Conscious AI',
-      desc: 'Use relevant email context to generate actionable suggestions while respecting defined data-access boundaries.',
-      icon: Shield,
-    },
+    { number: '01', title: 'Ownership & Control', desc: 'You control your mailbox and approvals.', note: 'Your mailbox and approval decisions remain yours.', icon: UserCheck },
+    { number: '02', title: 'Secure Workspace', desc: 'Role-based access and organization isolation.', note: 'A guiding principle for workspace boundaries.', icon: ShieldCheck },
+    { number: '03', title: 'Privacy-Conscious AI', desc: 'Responsible use of email context for AI suggestions.', note: 'AI suggestions are intended to use permitted email context.', icon: Sparkles },
   ];
-
   const accessRoles = [
-    { role: 'Mailbox Owner', access: 'Personal mailbox and approval authority.', icon: UserCheck },
-    { role: 'Workspace Admin', access: 'Workspace configuration and team administration.', icon: SlidersHorizontal },
-    { role: 'Super Admin', access: 'Platform-level administration.', icon: Layers },
-    { role: 'InBoxta AI', access: 'Processes permitted email context to prepare suggestions and drafts.', icon: Sparkles },
+    { role: 'Mailbox Owner', access: 'Personal mailbox & approvals.', icon: UserCheck },
+    { role: 'Workspace Admin', access: 'Workspace administration.', icon: SlidersHorizontal },
+    { role: 'Super Admin', access: 'Platform administration.', icon: Layers },
+    { role: 'InBoxta AI', access: 'Permitted email context.', icon: Sparkles },
   ];
 
   return (
-    <section
-      id="security"
-      className="py-14 lg:py-20 border-t"
-      style={{
-        backgroundColor: 'var(--bg-canvas)',
-        borderColor: 'var(--border-subtle)',
-      }}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Banner */}
-        <div
-          className="rounded-2xl border p-5 sm:p-8 mb-8 surface-transition"
-          style={{
-            backgroundColor: 'var(--surface-primary)',
-            borderColor: 'var(--border-subtle)',
-            boxShadow: 'var(--shadow-md)',
-          }}
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div className="lg:col-span-6">
-              <div
-                className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-4"
-                style={{
-                  backgroundColor: 'var(--accent-tint)',
-                  color: 'var(--accent-primary)',
-                }}
-              >
-                <ShieldCheck className="w-4 h-4" />
-                PRIVACY & CONTROL
-              </div>
-              <h2
-                className="font-display font-bold text-balance text-2xl leading-tight sm:text-3xl lg:text-[2.125rem]"
-                style={{ color: 'var(--text-primary)' }}
-              >
-                Your inbox. Your data. Your <span className="hl-mark">control</span>.
-              </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
-                Email conversations contain important information. InBoxta is designed around clear
-                access boundaries, human oversight, and responsible handling of email data.
-              </p>
-            </div>
+    <section id="security" className="privacy-orbit-section border-t py-14 lg:py-20" style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-subtle)' }}>
+      <style>{`
+        .privacy-orbit-section { overflow: hidden; }
+        .privacy-orbit-shell { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+        .privacy-orbit-header { max-width: 760px; margin: 0 auto; text-align: center; }
+        .privacy-orbit-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-primary); font: 600 11px/1.4 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; }
+        .privacy-orbit-eyebrow::before, .privacy-orbit-eyebrow::after { content: ''; width: 18px; height: 1px; background: var(--accent-soft); }
+        .privacy-orbit-heading { margin: 14px 0 0; color: var(--text-primary); /* typography = "Your inbox creates work" heading (24 / 30 / 40px, lh 1.22, -0.015em) */ font-size: 1.5rem; line-height: 1.22; letter-spacing: -0.015em; }
+        @media (min-width: 640px) { .privacy-orbit-heading { font-size: 1.875rem; } }
+        @media (min-width: 1024px) { .privacy-orbit-heading { font-size: 2.5rem; } }
+        .privacy-orbit-intro { max-width: 590px; margin: 16px auto 0; color: var(--text-secondary); font-size: 15px; line-height: 1.7; }
+        .privacy-orbit-stage { position: relative; height: 450px; max-width: 980px; margin: 18px auto 0; isolation: isolate; }
+        .privacy-orbit-ring { position: absolute; top: 48%; left: 50%; border: 1.25px solid color-mix(in srgb, var(--accent-primary) 30%, transparent); border-radius: 50%; pointer-events: none; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent-primary) 16%, transparent)); }
+        .privacy-orbit-ring::after { content: ''; position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-primary); box-shadow: 0 0 14px color-mix(in srgb, var(--accent-primary) 68%, transparent); offset-path: ellipse(50% 50% at 50% 50%); offset-distance: 0%; }
+        .privacy-orbit-ring--outer { width: 690px; height: 300px; margin: -150px 0 0 -345px; transform: rotate(-12deg); }
+        .privacy-orbit-ring--inner { width: 555px; height: 226px; margin: -113px 0 0 -277px; border-color: color-mix(in srgb, var(--accent-primary) 22%, transparent); transform: rotate(12deg); }
+        [data-theme='dark'] .privacy-orbit-section .privacy-orbit-ring--outer { border-color: rgba(242, 197, 96, .48); filter: drop-shadow(0 0 6px rgba(222, 171, 63, .16)); }
+        [data-theme='dark'] .privacy-orbit-section .privacy-orbit-ring--inner { border-color: rgba(242, 197, 96, .32); filter: drop-shadow(0 0 5px rgba(222, 171, 63, .12)); }
+        [data-theme='dark'] .privacy-orbit-section .privacy-orbit-ring::after { background: #F2C560; box-shadow: 0 0 10px rgba(242, 197, 96, .58), 0 0 19px rgba(222, 171, 63, .28); }
+        .privacy-orbit-ring--outer::after { animation: privacy-orbit-glide 19s linear infinite; }
+        .privacy-orbit-ring--inner::after { width: 5px; height: 5px; background: var(--accent-soft); box-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary) 48%, transparent); animation: privacy-orbit-glide 26s linear infinite reverse; }
+        .privacy-orbit-center { position: absolute; top: 48%; left: 50%; z-index: 1; width: 236px; height: 250px; margin: -125px 0 0 -118px; display: grid; place-items: center; }
+        .privacy-orbit-halo { position: absolute; inset: 20px -10px 0; border-radius: 50%; background: radial-gradient(ellipse, color-mix(in srgb, var(--accent-primary) 19%, transparent), transparent 68%); filter: blur(20px); animation: privacy-halo-breathe 7s ease-in-out infinite; }
+        [data-theme='dark'] .privacy-orbit-section .privacy-orbit-halo { background: radial-gradient(ellipse, rgba(222, 171, 63, .27), rgba(222, 171, 63, .08) 42%, transparent 72%); }
+        .privacy-orbit-shadow { position: absolute; bottom: 22px; width: 128px; height: 23px; border-radius: 50%; background: color-mix(in srgb, var(--accent-primary) 20%, transparent); filter: blur(13px); }
+        .privacy-orbit-shield { position: relative; width: 176px; height: 202px; overflow: visible; filter: drop-shadow(0 18px 20px rgba(0,0,0,.16)); animation: privacy-shield-float 6.5s ease-in-out infinite; }
+        [data-theme='dark'] .privacy-orbit-section .privacy-orbit-shield { filter: brightness(1.12) saturate(1.06) drop-shadow(0 0 12px rgba(222, 171, 63, .3)) drop-shadow(0 18px 20px rgba(0,0,0,.3)); }
+        .privacy-orbit-pillar { position: absolute; z-index: 2; width: 250px; outline: none; }
+        .privacy-orbit-pillar--owner { top: 12%; left: 1%; text-align: right; }
+        .privacy-orbit-pillar--workspace { top: 12%; right: 1%; text-align: left; }
+        .privacy-orbit-pillar--ai { bottom: 0; left: 50%; width: 330px; transform: translateX(-50%); text-align: center; }
+        .privacy-orbit-pillar-top { display: flex; align-items: center; gap: 11px; }
+        .privacy-orbit-pillar--owner .privacy-orbit-pillar-top { justify-content: flex-end; }
+        .privacy-orbit-pillar--ai .privacy-orbit-pillar-top { justify-content: center; }
+        .privacy-orbit-icon { display: inline-grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; color: var(--accent-primary); animation: privacy-icon-drift 5s ease-in-out infinite; }
+        .privacy-orbit-pillar--workspace .privacy-orbit-icon { animation-delay: -1.6s; }
+        .privacy-orbit-pillar--ai .privacy-orbit-icon { animation-delay: -3.1s; }
+        .privacy-orbit-number { color: var(--accent-primary); font: 600 11px/1 'JetBrains Mono', monospace; letter-spacing: .12em; }
+        .privacy-orbit-title { margin: 0; color: var(--text-primary); font-size: 15px; font-weight: 700; line-height: 1.35; }
+        .privacy-orbit-desc { margin: 7px 0 0; color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
+        .privacy-orbit-tooltip { position: absolute; z-index: 5; top: calc(100% + 10px); right: 0; width: max-content; max-width: 230px; padding: 8px 11px; border: 1px solid var(--border-subtle); border-radius: 9px; background: var(--surface-primary); color: var(--text-secondary); box-shadow: var(--shadow-sm); font-size: 11px; line-height: 1.45; text-align: left; opacity: 0; visibility: hidden; transform: translateY(-3px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+        .privacy-orbit-pillar--workspace .privacy-orbit-tooltip { left: 0; right: auto; }
+        .privacy-orbit-pillar--ai .privacy-orbit-tooltip { left: 50%; right: auto; transform: translate(-50%, -3px); }
+        .privacy-orbit-pillar:hover .privacy-orbit-tooltip, .privacy-orbit-pillar:focus-visible .privacy-orbit-tooltip { opacity: 1; visibility: visible; transform: translateY(0); }
+        .privacy-orbit-pillar--ai:hover .privacy-orbit-tooltip, .privacy-orbit-pillar--ai:focus-visible .privacy-orbit-tooltip { transform: translate(-50%, 0); }
+        .privacy-boundary { margin: 0 auto; max-width: 1020px; }
+        .privacy-boundary-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle); }
+        .privacy-boundary-title { margin: 0; color: var(--text-primary); font: 700 14px/1.3 'Plus Jakarta Sans', sans-serif; }
+        .privacy-boundary-indicator { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+        .privacy-boundary-indicator span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-primary); box-shadow: 0 0 8px color-mix(in srgb, var(--accent-primary) 50%, transparent); }
+        .privacy-boundary-roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 15px 0 10px; }
+        .privacy-boundary-role { min-width: 0; padding: 0 18px; display: flex; align-items: flex-start; gap: 10px; }
+        .privacy-boundary-role:first-child { padding-left: 0; }
+        .privacy-boundary-role + .privacy-boundary-role { border-left: 1px solid var(--border-subtle); }
+        .privacy-boundary-icon { flex: 0 0 auto; margin-top: 1px; color: var(--accent-primary); }
+        .privacy-boundary-name { color: var(--text-primary); font-size: 11px; font-weight: 700; line-height: 1.4; }
+        .privacy-boundary-access { margin-top: 3px; color: var(--text-secondary); font-size: 11px; line-height: 1.45; }
+        @keyframes privacy-shield-float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
+        @keyframes privacy-icon-drift { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+        @keyframes privacy-halo-breathe { 0%,100% { opacity: .62; transform: scale(.94); } 50% { opacity: .95; transform: scale(1.04); } }
+        @keyframes privacy-orbit-glide { to { offset-distance: 100%; } }
+        @media (max-width: 767px) {
+          .privacy-orbit-shell { padding: 0 20px; }
+          .privacy-orbit-intro { margin-top: 12px; font-size: 14px; }
+          .privacy-orbit-stage { display: flex; height: auto; min-height: 0; flex-direction: column; align-items: center; margin-top: 20px; padding-bottom: 8px; }
+          .privacy-orbit-ring { display: none; }
+          .privacy-orbit-center { position: relative; top: auto; left: auto; width: 190px; height: 206px; margin: 0 auto 4px; }
+          .privacy-orbit-shield { width: 150px; height: 174px; }
+          .privacy-orbit-shadow { bottom: 17px; }
+          .privacy-orbit-pillar, .privacy-orbit-pillar--owner, .privacy-orbit-pillar--workspace, .privacy-orbit-pillar--ai { position: relative; top: auto; right: auto; bottom: auto; left: auto; width: min(100%, 390px); margin: 0; padding: 13px 0; transform: none; text-align: left; border-top: 1px solid var(--border-subtle); }
+          .privacy-orbit-pillar-top, .privacy-orbit-pillar--owner .privacy-orbit-pillar-top, .privacy-orbit-pillar--ai .privacy-orbit-pillar-top { justify-content: flex-start; }
+          .privacy-orbit-pillar-desc { margin-left: 45px; margin-top: -2px; }
+          .privacy-orbit-tooltip { display: none; }
+          .privacy-boundary { margin-top: 24px; }
+          .privacy-boundary-head { align-items: flex-start; flex-direction: column; gap: 7px; }
+          .privacy-boundary-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+          .privacy-boundary-role { padding: 0 10px; }
+          .privacy-boundary-role:nth-child(odd) { padding-left: 0; }
+          .privacy-boundary-role:nth-child(even) { border-left: 1px solid var(--border-subtle); }
+        }
+        @media (max-width: 380px) { .privacy-boundary-roles { grid-template-columns: 1fr; row-gap: 13px; } .privacy-boundary-role { padding: 0 !important; border-left: 0 !important; } }
+        @media (prefers-reduced-motion: reduce) {
+          .privacy-orbit-section *, .privacy-orbit-section *::before, .privacy-orbit-section *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+      `}</style>
+      <div className="privacy-orbit-shell">
+        <header className="privacy-orbit-header">
+          <div className="privacy-orbit-eyebrow">Privacy &amp; Control</div>
+          <h2 className="font-display privacy-orbit-heading">Your inbox. Your data. Your <span className="hl-mark">control.</span></h2>
+          <p className="privacy-orbit-intro">Privacy-focused principles designed to keep email access clear and controlled.</p>
+        </header>
 
-            {/* Data Visibility Boundary — conceptual access model (dashed outline = illustrative) */}
-            <div
-              className="lg:col-span-6 rounded-xl border border-dashed p-4 sm:p-5"
-              style={{
-                backgroundColor: 'var(--surface-secondary)',
-                borderColor: 'var(--accent-soft)',
-              }}
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span
-                  className="text-[10px] font-semibold font-mono-code uppercase tracking-widest"
-                  style={{ color: 'var(--accent-primary)' }}
-                >
-                  Conceptual access model
-                </span>
-                <span
-                  className="inline-flex items-center rounded-full border border-dashed px-2 py-0.5 text-[10px] font-semibold"
-                  style={{ borderColor: 'var(--accent-soft)', color: 'var(--text-secondary)' }}
-                >
-                  Illustrative · Not yet live
-                </span>
-              </div>
-              <h3 className="font-display mt-2 text-base font-bold sm:text-lg" style={{ color: 'var(--text-primary)' }}>
-                Data Visibility Boundary
-              </h3>
-              <p className="mt-0.5 text-xs leading-relaxed sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
-                Who is intended to access what in InBoxta.
-              </p>
-
-              <ul
-                className="mt-4 divide-y rounded-lg border"
-                style={{
-                  backgroundColor: 'var(--surface-primary)',
-                  borderColor: 'var(--border-subtle)',
-                }}
-              >
-                {accessRoles.map(({ role, access, icon: RoleIcon }) => (
-                  <li
-                    key={role}
-                    className="flex items-center gap-3 px-3.5 py-2.5"
-                    style={{ borderColor: 'var(--border-subtle)' }}
-                  >
-                    <span
-                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
-                      style={{ backgroundColor: 'var(--accent-tint)', color: 'var(--accent-primary)' }}
-                    >
-                      <RoleIcon className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="text-sm font-semibold leading-snug" style={{ color: 'var(--text-primary)' }}>
-                        {role}
-                      </div>
-                      <p className="mt-0.5 text-xs leading-relaxed sm:text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-                        {access}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-
-              <p className="mt-3 flex items-start gap-2 text-[11px] leading-relaxed sm:text-xs" style={{ color: 'var(--text-secondary)' }}>
-                <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />
-                <span>
-                  Illustrates the intended permission design. InBoxta is still being built, so these are
-                  not verified, live security controls.
-                </span>
-              </p>
-            </div>
+        <div className="privacy-orbit-stage">
+          <div className="privacy-orbit-ring privacy-orbit-ring--outer" aria-hidden="true" />
+          <div className="privacy-orbit-ring privacy-orbit-ring--inner" aria-hidden="true" />
+          <div className="privacy-orbit-center" aria-hidden="true">
+            <div className="privacy-orbit-halo" />
+            <div className="privacy-orbit-shadow" />
+            <svg className="privacy-orbit-shield" viewBox="0 0 220 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="privacyShieldFace" x1="30" y1="20" x2="195" y2="220" gradientUnits="userSpaceOnUse"><stop stopColor="#FFF3C4" /><stop offset=".42" stopColor="#E8B84F" /><stop offset="1" stopColor="#9B6822" /></linearGradient>
+                <linearGradient id="privacyShieldSide" x1="110" y1="28" x2="190" y2="220" gradientUnits="userSpaceOnUse"><stop stopColor="#F7D77F" /><stop offset="1" stopColor="#6F4A1D" /></linearGradient>
+                <linearGradient id="privacyLockFace" x1="75" y1="115" x2="146" y2="190" gradientUnits="userSpaceOnUse"><stop stopColor="#FFFDF4" /><stop offset="1" stopColor="#D9CDAE" /></linearGradient>
+                <filter id="privacyShieldBlur" x="25" y="22" width="170" height="205" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="8" /></filter>
+              </defs>
+              <path d="M110 24 180 52v58c0 47-29 83-70 108-41-25-70-61-70-108V52l70-28Z" fill="#DFAF47" opacity=".26" filter="url(#privacyShieldBlur)" />
+              <path d="m110 20 68 27v60c0 45-26 79-68 104-42-25-68-59-68-104V47l68-27Z" fill="#65491F" opacity=".6" transform="translate(0 7)" />
+              <path d="m110 14 68 27v60c0 45-26 79-68 104-42-25-68-59-68-104V41l68-27Z" fill="url(#privacyShieldFace)" stroke="#FFE6A0" strokeWidth="2.5" />
+              <path d="m110 14 68 27v60c0 45-26 79-68 104V14Z" fill="url(#privacyShieldSide)" opacity=".48" />
+              <path d="m110 29 54 21v51c0 36-20 64-54 86-34-22-54-50-54-86V50l54-21Z" stroke="#FFF3CF" strokeOpacity=".68" strokeWidth="1.5" />
+              <path d="M86 105V91a24 24 0 0 1 48 0v14" stroke="#71511F" strokeWidth="11" strokeLinecap="round" />
+              <path d="M86 105V91a24 24 0 0 1 48 0v14" stroke="#FFF9E9" strokeWidth="7" strokeLinecap="round" />
+              <rect x="72" y="106" width="76" height="64" rx="14" fill="#9B702C" opacity=".34" transform="translate(0 5)" />
+              <rect x="72" y="101" width="76" height="64" rx="14" fill="url(#privacyLockFace)" stroke="#FFF8E6" strokeWidth="2" />
+              <circle cx="110" cy="127" r="7" fill="#8B6429" /><path d="M110 133v13" stroke="#8B6429" strokeWidth="5" strokeLinecap="round" />
+              <path d="m88 157 22 7 22-7" stroke="#B98A3C" strokeOpacity=".55" strokeWidth="2" strokeLinecap="round" />
+            </svg>
           </div>
+          {pillars.map(({ number, title, desc, note, icon: PillarIcon }, index) => (
+            <article className={`privacy-orbit-pillar ${index === 0 ? 'privacy-orbit-pillar--owner' : index === 1 ? 'privacy-orbit-pillar--workspace' : 'privacy-orbit-pillar--ai'}`} key={number} tabIndex={0} aria-label={`${number}. ${title}. ${desc}`}>
+              <div className="privacy-orbit-pillar-top"><span className="privacy-orbit-icon"><PillarIcon size={21} strokeWidth={1.6} aria-hidden="true" /></span><span className="privacy-orbit-number">{number}</span></div>
+              <h3 className="font-display privacy-orbit-title">{title}</h3>
+              <p className="privacy-orbit-desc">{desc}</p>
+              <span className="privacy-orbit-tooltip" role="tooltip">{note} Illustrative, not a verified live control.</span>
+            </article>
+          ))}
         </div>
 
-        {/* Design principles — six cards */}
-        <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
-          <div>
-            <span
-              className="text-[11px] font-semibold font-mono-code uppercase tracking-widest"
-              style={{ color: 'var(--accent-primary)' }}
-            >
-              Design principles
-            </span>
-            <h3 className="font-display mt-1 text-lg font-bold sm:text-xl" style={{ color: 'var(--text-primary)' }}>
-              How InBoxta is being built to protect your inbox
-            </h3>
+        <div className="privacy-boundary">
+          <div className="privacy-boundary-head">
+            <h3 className="privacy-boundary-title">Data Visibility Boundary</h3>
+            <span className="privacy-boundary-indicator"><span aria-hidden="true" />Illustrative – Not Yet Live</span>
           </div>
-          <p className="text-xs leading-relaxed sm:max-w-xs sm:text-right" style={{ color: 'var(--text-secondary)' }}>
-            Principles that guide the product design, not certified or independently verified controls.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-4 lg:gap-5">
-          {pillars.map((pillar, idx) => {
-            const Icon = pillar.icon;
-            return (
-              <article
-                key={pillar.title}
-                className="security-card surface-transition flex h-full flex-col rounded-2xl border p-5 sm:p-6"
-                style={{
-                  backgroundColor: 'var(--surface-primary)',
-                  borderColor: 'var(--border-subtle)',
-                  boxShadow: 'var(--shadow-sm)',
-                }}
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center"
-                    style={{
-                      backgroundColor: 'var(--accent-tint)',
-                      color: 'var(--accent-primary)',
-                    }}
-                  >
-                    <Icon className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <span className="text-[11px] font-semibold font-mono-code tracking-wider" style={{ color: 'var(--accent-primary)' }}>
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                </div>
-                <h3 className="font-display mt-4 font-bold text-base leading-snug" style={{ color: 'var(--text-primary)' }}>
-                  {pillar.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  {pillar.desc}
-                </p>
-              </article>
-            );
-          })}
+          <div className="privacy-boundary-roles" role="list" aria-label="Conceptual data visibility roles">
+            {accessRoles.map(({ role, access, icon: RoleIcon }) => (
+              <div className="privacy-boundary-role" role="listitem" key={role}>
+                <RoleIcon className="privacy-boundary-icon" size={17} strokeWidth={1.7} aria-hidden="true" />
+                <div><div className="privacy-boundary-name">{role}</div><p className="privacy-boundary-access">{access}</p></div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   );
 };
-
 // --- PRICING SECTION ---
 const PricingSection = ({ onOpenModal }) => {
   const plans = [
