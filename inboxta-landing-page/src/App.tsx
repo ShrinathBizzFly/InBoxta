@@ -1453,14 +1453,13 @@ const Navbar = ({ theme, toggleTheme, onOpenModal }) => {
         {/* Right: Actions + Theme Toggle */}
         <div className="hidden md:flex items-center gap-3">
           <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
-          <button
-            type="button"
-            onClick={() => onOpenModal('login')}
+          <a
+            href="/login"
             className="px-3.5 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2"
             style={{ color: 'var(--text-primary)' }}
           >
             Log In
-          </button>
+          </a>
           <button
             type="button"
             onClick={() => onOpenModal('signup')}
@@ -1516,12 +1515,9 @@ const Navbar = ({ theme, toggleTheme, onOpenModal }) => {
             className="pt-3 border-t flex flex-col sm:flex-row gap-2.5"
             style={{ borderColor: 'var(--border-subtle)' }}
           >
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenModal('login');
-              }}
+            <a
+              href="/login"
+              onClick={() => setMobileMenuOpen(false)}
               className="w-full py-2.5 px-4 rounded-lg border text-sm font-medium text-center cursor-pointer focus:outline-none focus-visible:ring-2"
               style={{
                 backgroundColor: 'var(--surface-secondary)',
@@ -1530,7 +1526,7 @@ const Navbar = ({ theme, toggleTheme, onOpenModal }) => {
               }}
             >
               Log In
-            </button>
+            </a>
             <button
               type="button"
               onClick={() => {
